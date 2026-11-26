@@ -35,3 +35,6 @@ dist-ssr
 # Local test outputs & temporary captures
 screenshots/
 
+# Optional local soundtrack (not redistributed in repo)
+public/assets/persona3/audio/bgm/colour-your-night.mp3
+

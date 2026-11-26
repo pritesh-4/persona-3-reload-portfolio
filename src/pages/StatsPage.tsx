@@ -186,10 +186,6 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
         const headers: HeadersInit = {
           Accept: 'application/vnd.github.v3+json',
         };
-        const token = import.meta.env.VITE_GITHUB_TOKEN;
-        if (token) {
-          headers['Authorization'] = `Bearer ${token}`;
-        }
 
         const userRes = await fetch('https://api.github.com/users/pritesh-4', { headers });
         if (!userRes.ok) throw new Error(`User API HTTP ${userRes.status}`);

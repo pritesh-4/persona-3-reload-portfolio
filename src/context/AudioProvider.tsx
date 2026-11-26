@@ -58,30 +58,41 @@ export const AudioProvider: FC<{ children: ReactNode }> = ({ children }) => {
 
     const handleLoadedMetadata = () => {
       if (audio.src.includes('colour-your-night.mp3')) {
-        setTrackInfo(prev => ({
-          ...prev,
-          isMissing: false,
+        setTrackInfo({
+          id: PERSONA_AUDIO.bgm.primary.id,
+          name: PERSONA_AUDIO.bgm.primary.name,
+          artist: PERSONA_AUDIO.bgm.primary.artist,
+          album: PERSONA_AUDIO.bgm.primary.album,
+          path: PERSONA_AUDIO.bgm.primary.path,
+          fallbackPath: PERSONA_AUDIO.bgm.primary.fallbackPath,
           isFallback: false,
+          isMissing: false,
           errorMessage: undefined,
-        }));
+        });
       }
     };
 
     const handleError = () => {
-      // If primary track (colour-your-night.mp3) is not present locally,
-      // gracefully failover to the procedural ambient test bed without crashing
+      // If optional primary track (colour-your-night.mp3) is not present locally,
+      // gracefully failover to the procedural ambient track and update displayed metadata honestly
       if (audio.src.includes('colour-your-night.mp3')) {
         console.info(
-          '[AudioProvider] Primary track "Colour Your Night" not found on local path. Engaging verified procedural ambient fallback.'
+          '[AudioProvider] Optional track colour-your-night.mp3 not present; engaging original procedural ambient track.'
         );
-        setTrackInfo(prev => ({
-          ...prev,
+        const fb = PERSONA_AUDIO.bgm.fallback;
+        setTrackInfo({
+          id: fb.id,
+          name: fb.name,
+          artist: fb.artist,
+          album: fb.album,
+          path: fb.path,
+          fallbackPath: fb.fallbackPath,
           isMissing: true,
           isFallback: true,
           errorMessage:
-            'Local file public/assets/persona3/audio/bgm/colour-your-night.mp3 required; using ambient test bed.',
-        }));
-        audio.src = PERSONA_AUDIO.bgm.primary.fallbackPath;
+            'Optional OST track not bundled in this build; playing original procedural ambient loop.',
+        });
+        audio.src = fb.path;
         audio.load();
         if (wasPlayingRef.current) {
           audio.play().catch(() => {});
@@ -148,6 +159,7 @@ export const AudioProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const toggleBgm = useCallback(() => {
     setSettings(prev => {
       const nextEnabled = !prev.bgmEnabled;
+      wasPlayingRef.current = nextEnabled;
       if (!nextEnabled) {
         if (bgmRef.current) {
           bgmRef.current.pause();

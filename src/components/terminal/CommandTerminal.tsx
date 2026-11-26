@@ -174,7 +174,7 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
       id: 'action-music',
       category: 'ACTION',
       label: 'AUDIO // TOGGLE BACKGROUND MUSIC',
-      sublabel: 'Play or pause the authentic Persona 3 Reload "Colour Your Night" BGM stream.',
+      sublabel: 'Play or pause the active portfolio background music stream.',
       badge: 'AUDIO',
       icon: '♪',
       keywords: ['music', 'audio', 'sound', 'bgm', 'song', 'volume', 'mute'],

@@ -163,5 +163,6 @@ src/
 
 All characters, trademarks, logos, and visual designs of **Persona 3 Reload** are the intellectual property of **ATLUS Co., Ltd.** and **SEGA Corporation**.
 
-- **Character Artwork**: Acquired from the public SEGA Asia website for local portfolio evaluation & non-commercial demonstration under `REFERENCE ONLY` classification.
-- **Audio Compliance**: The primary background track is a locally hosted MP3 (`public/assets/persona3/audio/bgm/colour-your-night.mp3`) that is not committed for redistribution; when the file is absent the app automatically falls back to the original synthesized ambient test loop. UI sound cues are procedurally generated.
+- **Character Artwork & Backdrops**: Official character renders and background compositions remain local for non-commercial portfolio demonstration under `REFERENCE ONLY` attribution; replacement with original commissioned illustrations can be performed cleanly via [`src/config/personaAssets.ts`](./src/config/personaAssets.ts).
+- **Social Share Artwork**: `public/og-image.png` is an original composition using project theme tokens and the developer's own portrait asset (`public/assets/profile/`).
+- **Audio Compliance**: `public/assets/persona3/audio/bgm/colour-your-night.mp3` is gitignored and NOT distributed in this repository. When absent, `AudioProvider` automatically switches to the original synthesized ambient track (`bgm-ambient-test.wav`) and updates displayed track metadata accordingly. UI sound cues are original procedural WAVs.

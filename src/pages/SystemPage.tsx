@@ -63,17 +63,18 @@ export const SystemPage: FC<SystemPageProps> = ({ onNavigate, onBackToMenu }) =>
                 AUDIO CALIBRATION
               </h2>
 
-              {/* Primary Soundtrack Status */}
+              {/* Active Soundtrack Status */}
               <div className="p3r-config-row">
                 <div className="p3r-config-meta">
-                  <span className="p3r-config-name">PRIMARY SOUNDTRACK</span>
+                  <span className="p3r-config-name">BACKGROUND SOUNDTRACK</span>
                   <span className="p3r-config-desc">
                     <b>{trackInfo.name}</b> &bull; {trackInfo.artist}
+                    {trackInfo.errorMessage ? ` — ${trackInfo.errorMessage}` : ''}
                   </span>
                 </div>
                 <div className="p3r-config-control">
                   <span className={`p3r-audio-status-pill ${trackInfo.isFallback ? 'fallback' : 'verified'}`}>
-                    {trackInfo.isFallback ? 'PROCEDURAL SYNTH' : 'OFFICIAL OST'}
+                    {trackInfo.isFallback ? 'ORIGINAL AMBIENT' : 'LOCAL OST'}
                   </span>
                 </div>
               </div>
