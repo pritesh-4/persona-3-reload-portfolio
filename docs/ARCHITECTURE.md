@@ -6,18 +6,18 @@ This document provides an in-depth breakdown of the engineering design, mathemat
 
 ## 1. Master Application State Machine
 
-The top-level application ([`src/App.tsx`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/src/App.tsx)) is modeled as a deterministic state machine managing the user journey from initial boot to interactive menu navigation:
+The top-level application ([`src/App.tsx`](../src/App.tsx)) is modeled as a deterministic state machine managing the user journey from initial boot (or direct deep link) to interactive menu navigation and lazy-loaded internal routes:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> BootSequence: App Mount
+    [*] --> BootSequence: App Mount at /
+    [*] --> InternalPage: Deep link or repeat session
     BootSequence --> TitleScreen: Assets Preloaded / Skipped
-    TitleScreen --> DiagonalSlashTransition: Enter / Space / Click
-    DiagonalSlashTransition --> MainMenu: BGM Starts & Screen Mounts
-    MainMenu --> DiagonalSlashTransition: ESC Pressed
-    DiagonalSlashTransition --> TitleScreen: Return to Title
-    MainMenu --> SelectionModal: Item Confirmed (Enter / Click)
-    SelectionModal --> MainMenu: Modal Closed (ESC / Enter)
+    TitleScreen --> DiagonalSlashTransition: Enter / Space / Click / Quick Profile
+    DiagonalSlashTransition --> MainMenu: BGM Starts & /menu Mounts
+    DiagonalSlashTransition --> InternalPage: Quick Profile (/recruiter)
+    MainMenu --> DiagonalSlashTransition: Section Confirmed or ESC to Title
+    DiagonalSlashTransition --> InternalPage: Section / CommandTerminal Route
 ```
 
 ### State Definitions
@@ -78,12 +78,12 @@ $$X_{\text{screen}} = x(t) \times \frac{W_{\text{container}}}{420}, \quad Y_{\te
 
 ## 3. Audio Engine & Singleton Pool Pattern
 
-The audio subsystem ([`src/hooks/useAudio.ts`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/src/hooks/useAudio.ts)) is architected for zero latency and browser autoplay compliance:
+The audio subsystem ([`src/context/AudioProvider.tsx`](../src/context/AudioProvider.tsx), consumed via [`src/hooks/useAudioContext.ts`](../src/hooks/useAudioContext.ts)) is architected for zero latency and browser autoplay compliance:
 
 ### A. Singleton SFX Pool
 Rapid user interaction (holding Arrow Down or hovering across items) can trigger dozens of audio events per second. Creating new `Audio` instances causes memory leaks and playback stutter. 
 
-The engine maintains a module-scoped singleton cache:
+The engine maintains a module-scoped singleton cache with hover/select throttling (`70ms` / `45ms`):
 ```typescript
 const sfxPool: Record<string, HTMLAudioElement> = {};
 
@@ -98,9 +98,9 @@ When a cue is triggered, `currentTime = 0` resets the track instantaneously befo
 
 ### B. Background Music Autoplay Management
 - Browsers block unprompted audible audio playback on page load.
-- The `useAudio` hook mounts the audio element in paused state.
+- `AudioProvider` mounts the audio element in a paused state and loads the optional primary track (`colour-your-night.mp3`), switching seamlessly to the bundled synthesized fallback (`bgm-ambient-test.wav`) if the file is absent at runtime.
 - Playback is triggered on the user's first intentional entry action (`handleTitleEnter`).
-- Mute state and volume changes are synchronized smoothly via React `useEffect` hooks.
+- Mute state, independent BGM/SFX gain levels, and reduced motion preferences persist via `localStorage` and synchronize with `<MotionConfig>` via [`src/context/MotionConfigBridge.tsx`](../src/context/MotionConfigBridge.tsx).
 
 ---
 
@@ -110,14 +110,12 @@ The interface uses strict CSS stacking context separation to achieve atmospheric
 
 | Z-Index Layer | Components | Purpose |
 |---|---|---|
-| `z-index: 0` | `CharacterBackdrop` (Wallpaper + Gradient + Grid) | Full-screen presentation artwork |
-| `z-index: 10` | `CharacterBackdrop` (Character Cutout Stage) | Focal character cutout aligned on right |
-| `z-index: 20` | `ArcNavigation` | SVG guide path and slanted selection plates |
-| `z-index: 40` | `ContextPanel` | Selected command descriptions |
-| `z-index: 50` | `ProfileStatus`, `MusicControl`, `ControlHints` | Surrounding HUD interface components |
-| `z-index: 1000` | `BootSequence` | Full-screen loading preloader |
-| `z-index: 1500` | `SelectionModal` | Focus modal for category overviews |
-| `z-index: 3000` | `ScreenTransition` | High-velocity diagonal slash wipe |
+| Base backdrop | `CharacterBackdrop` (Wallpaper + Gradient + Grid) | Full-screen presentation artwork and per-section scene switching |
+| Character stage | `CharacterBackdrop` (Character Cutout Stage) | Section character cutout anchored cleanly clear of text plates |
+| Arc navigation | `ArcNavigation` & `MenuItem` | Vertical SVG quadratic Bézier curve, red marker, and slanted command plates |
+| Minimal HUD | `MenuSectionIndicator`, `MenuStatusHud`, `SystemGearButton`, `MusicControl`, `ControlHints` | Top-left audio/system controls, top-right telemetry/clock/Quick Profile trigger, active index & keycap bar |
+| Overlays | `DeveloperStatusPanel`, `CommandTerminal`, `BootSequence` | Personnel status drawer, `Ctrl+K` / `Cmd+K` palette, and initial asset preloader |
+| Topmost transition | `ScreenTransition` | High-velocity diagonal slash wipe between routes |
 
 ### Skew Geometry
 To maintain the Persona diagonal aesthetic without distorting text:

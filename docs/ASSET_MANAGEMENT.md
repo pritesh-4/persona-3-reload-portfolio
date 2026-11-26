@@ -6,7 +6,7 @@ This document details the acquisition, provenance, binary validation, and intell
 
 ## 1. Asset Storage & Structure
 
-All production media files reside under [`public/assets/persona3/`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/public/assets/persona3) and are copied into `dist/assets/persona3/` during the Vite build:
+All production media files reside under [`public/assets/persona3/`](../public/assets/persona3/) and are copied into `dist/assets/persona3/` during the Vite build:
 
 ```text
 public/assets/persona3/
@@ -56,7 +56,7 @@ Each image was verified with VP8/VP8X header parsers to ensure non-empty, uncorr
 ## 4. Audio Architecture & Rights Clearance
 
 ### A. Procedural Audio Test Suite (Approved for Website Use)
-All audio files bundled in the repository were generated via procedural mathematical synthesis ([`generate_placeholder_audio.py`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/Design/tools/generate_placeholder_audio.py)):
+All audio files bundled in the repository were generated via procedural mathematical synthesis (offline generation scripts are omitted from the distributed source tree):
 - **Sample Rate**: 22,050 Hz
 - **Format**: 16-bit Linear PCM Mono WAV
 - **BGM Test Loop**: 24.0-second ambient chord progression (Am &bull; F &bull; G &bull; Em) with loop-boundary fading.
@@ -68,8 +68,8 @@ All audio files bundled in the repository were generated via procedural mathemat
   - `ui-transition.wav`: White-noise + descending sine sweep (0.48s)
 
 ### B. Strict Soundtrack Clearance Policy
-- **No Commercial Game Music is Bundled**: Commercial game recordings (*Burn My Dread*, *Color Your Night*, *When the Moon's Reaching Out Stars*) are protected by exclusive master recording and synchronization copyrights owned by ATLUS Co., Ltd.
-- **Future Integration**: The audio service ([`src/config/personaAssets.ts`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/src/config/personaAssets.ts)) is designed to accept an official sync-licensed stream or embedded player without altering component logic.
+- **No Commercial Game Music is Distributed**: Commercial game recordings (*Burn My Dread*, *Color Your Night*, *When the Moon's Reaching Out Stars*) are protected by exclusive master recording and synchronization copyrights owned by ATLUS Co., Ltd. `public/assets/persona3/audio/bgm/colour-your-night.mp3` is gitignored so it is never tracked or shipped in version control.
+- **Automatic Fallback & Future Integration**: The audio registry ([`src/config/personaAssets.ts`](../src/config/personaAssets.ts)) and `AudioProvider` automatically fall back to the bundled original synthesized track (`bgm-ambient-test.wav`) when a local MP3 is absent at runtime and update UI track metadata accordingly.
 
 ---
 
@@ -81,12 +81,11 @@ All audio files bundled in the repository were generated via procedural mathemat
 | **Key Visuals** | 2 PNG/JPG | Local | `PERMISSION REQUIRED` | SEGA press server assets; permissible for prototype evaluation. |
 | **Synthesized Audio** | 7 WAV | Local | `APPROVED FOR WEBSITE USE` | Original procedural synthesis; safe for public hosting. |
 | **UI References** | 3 PNG/JPG | Local | `USER-PROVIDED / REFERENCE ONLY` | Layout targets only. |
-| **Game Soundtrack** | 0 Files | Omitted | `PERMISSION REQUIRED` | Commercial sync license required. |
+| **Game Soundtrack** | 0 Tracked Files | Gitignored (Optional local playback) | `PERMISSION REQUIRED` | Excluded from Git/distribution; runtime defaults cleanly to synthesized ambient WAV when absent. |
 
 ---
 
-## 6. Offline Asset Backup
+## 6. Archive Note
 
-A standalone archive containing all 44 verified media assets is available at:
-[`Projects/Persona_port/Persona3_Reload_Acquired_Assets.zip`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/Persona3_Reload_Acquired_Assets.zip) (5.3 MB).
+Standalone offline asset archives are not committed to the Git repository; all tracked media assets live directly under [`public/assets/persona3/`](../public/assets/persona3/) alongside [`public/og-image.png`](../public/og-image.png) and [`public/assets/profile/`](../public/assets/profile/).
 
