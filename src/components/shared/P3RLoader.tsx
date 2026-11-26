@@ -50,11 +50,6 @@ export const P3RLoader: FC = () => {
           INITIALIZING SECTOR PROTOCOL...
         </span>
       </div>
-      <style>{`
-        @keyframes p3rSpin {
-          to { transform: rotate(360deg); }
-        }
-      `}</style>
     </div>
   );
 };

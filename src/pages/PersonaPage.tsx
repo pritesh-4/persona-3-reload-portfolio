@@ -1,5 +1,6 @@
 import { type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { PERSONA_CHARACTERS } from '../config/personaAssets';
 import { PROFILE_DATA } from '../data/profileData';
 import { useAudioContext } from '../hooks/useAudioContext';
 import '../styles/pages/persona.css';
@@ -63,15 +64,17 @@ export const PersonaPage: FC<PersonaPageProps> = ({ onNavigate, onBackToMenu }) 
           <div className="p3r-persona-hero-portrait-card" aria-label="Personnel Portrait Composition">
             <div className="p3r-portrait-frame">
               <img
-                src="/assets/persona3/characters/makoto-yuki.webp"
+                src={PERSONA_CHARACTERS.makoto.path}
                 alt="Makoto Yuki — S.E.E.S. Leader"
                 className="p3r-portrait-char-art"
+                decoding="async"
               />
               <div className="p3r-portrait-inset-badge">
                 <img
                   src="/assets/profile/pritesh-profile.webp"
                   alt="Pritesh Kumar Jena"
                   className="p3r-portrait-inset-photo"
+                  decoding="async"
                 />
                 <div className="p3r-portrait-inset-meta">
                   <span className="p3r-portrait-inset-tag">VERIFIED RECORD</span>

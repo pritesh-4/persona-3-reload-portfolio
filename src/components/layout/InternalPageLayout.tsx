@@ -78,6 +78,10 @@ export const InternalPageLayout: FC<InternalPageLayoutProps> = ({
 
   return (
     <div className="p3r-internal-page" role="region" aria-label={`${title} Screen`}>
+      <a href="#main" className="p3r-skip-link">
+        SKIP TO MAIN CONTENT
+      </a>
+
       <CharacterBackdrop
         characterId={characterId}
         backgroundPath={backgroundPath}
@@ -133,7 +137,7 @@ export const InternalPageLayout: FC<InternalPageLayoutProps> = ({
         </div>
       </header>
 
-      <main className="p3r-internal-stage">
+      <main id="main" tabIndex={-1} className="p3r-internal-stage">
         {children}
       </main>
 

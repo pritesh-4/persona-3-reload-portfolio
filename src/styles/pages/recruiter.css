@@ -3,8 +3,11 @@
    ================================================================ */
 
 .p3r-recruiter-page {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
   background: 
     radial-gradient(ellipse at 80% 20%, rgba(21, 88, 214, 0.18) 0%, transparent 60%),
     linear-gradient(180deg, #030b19 0%, #061321 40%, #030b19 100%);
@@ -796,12 +799,24 @@
    PRINT STYLESHEET (PDF Export / Browser Print)
    ================================================================ */
 @media print {
+  @page {
+    margin: 12mm;
+  }
+
   .no-print {
     display: none !important;
   }
 
+  html,
   body,
+  #root,
+  .p3r-root-viewport,
   .p3r-recruiter-page {
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: auto !important;
+    position: static !important;
     background: #ffffff !important;
     color: #111827 !important;
   }
@@ -812,23 +827,54 @@
     gap: 16px !important;
   }
 
+  .p3r-recruiter-sec-head {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
   .p3r-recruiter-hero-plate,
+  .p3r-recruiter-status-card,
   .p3r-recruiter-edu-box,
   .p3r-recruiter-project-card,
   .p3r-skill-cat-card,
-  .p3r-exp-summary-card {
+  .p3r-exp-summary-card,
+  .p3r-recruiter-footer {
     background: #f9fafb !important;
     border: 1px solid #d1d5db !important;
     color: #111827 !important;
     box-shadow: none !important;
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
+  .p3r-recruiter-contact-card {
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    color: #111827 !important;
+  }
+
+  .p3r-rstatus-val,
+  .p3r-rstatus-tag,
+  .p3r-contact-card-title,
+  .p3r-contact-link,
   .p3r-recruiter-name,
   .p3r-rproject-title,
   .p3r-recruiter-sec-title,
-  .p3r-edu-inst {
+  .p3r-edu-inst,
+  .p3r-exp-role,
+  .p3r-rfoot-name {
     color: #111827 !important;
+  }
+
+  .p3r-rstatus-desc,
+  .p3r-contact-key,
+  .p3r-contact-text,
+  .p3r-edu-degree,
+  .p3r-rproject-role,
+  .p3r-rfoot-meta,
+  .p3r-exp-headline,
+  .p3r-exp-bullet-points {
+    color: #374151 !important;
   }
 
   .p3r-recruiter-role-title,

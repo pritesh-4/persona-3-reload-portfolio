@@ -57,6 +57,7 @@ export const CharacterBackdrop: FC<CharacterBackdropProps> = ({
             alt=""
             className="p3r-backdrop-wallpaper"
             loading="eager"
+            decoding="async"
             style={{
               '--p3r-bg-pos-desktop': bgPositionDesktop ?? config?.bgPositionDesktop ?? 'center',
               '--p3r-bg-pos-mobile': bgPositionMobile ?? config?.bgPositionMobile ?? 'center',
@@ -93,8 +94,9 @@ export const CharacterBackdrop: FC<CharacterBackdropProps> = ({
         <img
           key={char.id}
           src={char.path}
-          alt={char.name}
+          alt=""
           className="p3r-backdrop-char-img"
+          decoding="async"
           style={{
             objectPosition: char.objectPosition,
             transform: config ? `scale(${config.characterScaleDesktop})` : undefined,

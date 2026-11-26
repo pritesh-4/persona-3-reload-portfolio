@@ -93,7 +93,7 @@ export const CaptureLightbox: FC<CaptureLightboxProps> = ({
         </div>
 
         <figure className="p3r-lightbox-figure">
-          <img src={capture.src} alt={capture.alt} />
+          <img src={capture.src} alt={capture.alt} decoding="async" />
           <figcaption className="p3r-lightbox-caption">{capture.alt}</figcaption>
         </figure>
 

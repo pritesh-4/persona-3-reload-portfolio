@@ -178,3 +178,31 @@ button {
   white-space: nowrap;
   border-width: 0;
 }
+
+.p3r-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 2500;
+  padding: 10px 18px;
+  background: var(--p3r-ink);
+  color: var(--p3r-ice);
+  border: 2px solid var(--p3r-cyan);
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.p3r-skip-link:focus {
+  left: 16px;
+  outline: 2px solid var(--p3r-cyan);
+  outline-offset: 2px;
+}
+
+@keyframes p3rSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

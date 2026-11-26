@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { PERSONA_CHARACTERS } from '../config/personaAssets';
 import {
   HOARDSPACE_EXPERIENCE,
   GSSOC_EXPERIENCE,
@@ -149,9 +150,10 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
           <div className="p3r-exp-portrait-card" aria-label="Field Operations Personnel Card">
             <div className="p3r-exp-portrait-art-wrap">
               <img
-                src="/assets/persona3/characters/mitsuru-kirijo.webp"
+                src={PERSONA_CHARACTERS.mitsuru.path}
                 alt="Mitsuru Kirijo — Field Operations"
                 className="p3r-exp-portrait-img"
+                decoding="async"
               />
             </div>
             <div className="p3r-exp-portrait-footer">

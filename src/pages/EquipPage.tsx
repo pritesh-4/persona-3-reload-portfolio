@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { PERSONA_CHARACTERS } from '../config/personaAssets';
 import { PROGRESSION_TIMELINE, type ProgressionMilestone } from '../data/experienceData';
 import { PROJECTS_DATA, type ProjectMission, getImplementationBadge } from '../data/projectsData';
 import { useAudioContext } from '../hooks/useAudioContext';
@@ -128,9 +129,10 @@ export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => {
           <div className="p3r-edu-portrait-card" aria-label="Progression Personnel Record">
             <div className="p3r-edu-portrait-art-wrap">
               <img
-                src="/assets/persona3/characters/shinjiro-aragaki.webp"
+                src={PERSONA_CHARACTERS.shinjiro.path}
                 alt="Shinjiro Aragaki — Progression Archetype"
                 className="p3r-edu-portrait-img"
+                decoding="async"
               />
             </div>
             <div className="p3r-edu-portrait-footer">

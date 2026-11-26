@@ -66,6 +66,10 @@ export const RecruiterPage: FC<RecruiterPageProps> = ({ onNavigate, onBackToMenu
 
   return (
     <div className="p3r-recruiter-page" role="region" aria-label="Recruiter Quick Profile">
+      <a href="#main" className="p3r-skip-link no-print">
+        SKIP TO MAIN CONTENT
+      </a>
+
       {/* Top Banner Navigation Bar */}
       <header className="p3r-recruiter-header no-print">
         <div className="p3r-recruiter-brand">
@@ -109,7 +113,7 @@ export const RecruiterPage: FC<RecruiterPageProps> = ({ onNavigate, onBackToMenu
       </header>
 
       {/* Main Dossier Container */}
-      <main className="p3r-recruiter-container">
+      <main id="main" tabIndex={-1} className="p3r-recruiter-container">
         {/* Candidate Summary Hero */}
         <section className="p3r-recruiter-hero-plate">
           <div className="p3r-recruiter-hero-left">

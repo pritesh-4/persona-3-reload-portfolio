@@ -322,6 +322,7 @@ export const QuestPage: FC<QuestPageProps> = ({ onNavigate, onBackToMenu }) => {
                         alt={capture.alt}
                         className="p3r-dossier-screenshot"
                         loading="lazy"
+                        decoding="async"
                       />
                       <span className="p3r-dossier-capture-hint" aria-hidden="true">
                         ⛶ INSPECT

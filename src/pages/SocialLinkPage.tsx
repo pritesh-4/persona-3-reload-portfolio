@@ -1,5 +1,6 @@
 import { useState, useCallback, type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { PERSONA_CHARACTERS } from '../config/personaAssets';
 import { VERIFIED_CHANNELS, PRIMARY_CONTACT } from '../data/socialLinksData';
 import { useAudioContext } from '../hooks/useAudioContext';
 import '../styles/pages/social.css';
@@ -184,9 +185,10 @@ export const SocialLinkPage: FC<SocialLinkPageProps> = ({ onNavigate, onBackToMe
         <div className="p3r-social-portrait-card" aria-label="Communication Officer Card">
           <div className="p3r-social-portrait-art-wrap">
             <img
-              src="/assets/persona3/characters/yukari-takeba.webp"
+              src={PERSONA_CHARACTERS.yukari.path}
               alt="Yukari Takeba — Communication Link"
               className="p3r-social-portrait-img"
+              decoding="async"
             />
           </div>
           <div className="p3r-social-portrait-footer">

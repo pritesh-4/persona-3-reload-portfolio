@@ -66,6 +66,7 @@ export const TitleScreen: FC<TitleScreenProps> = ({
               src={PERSONA_BACKGROUNDS.keyArt.path}
               alt="Persona 3 Reload Presentation Key Art"
               fetchPriority="high"
+              decoding="async"
             />
             <div className="title-bg-overlay" />
             <div className="title-bg-vignette" />
