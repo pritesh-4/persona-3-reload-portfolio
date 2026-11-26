@@ -113,7 +113,7 @@ export const MenuStatusHud: FC<MenuStatusHudProps> = ({
           <span className="p3r-hud-quick-profile-inner">
             <span className="p3r-hud-quick-keycap" aria-hidden="true">CV</span>
             <span className="p3r-hud-quick-label">QUICK PROFILE</span>
-            <span className="p3r-hud-quick-arrow" aria-hidden="true">&nearr;</span>
+            <span className="p3r-hud-quick-arrow" aria-hidden="true">{'\u2197'}</span>
           </span>
         </button>
       )}

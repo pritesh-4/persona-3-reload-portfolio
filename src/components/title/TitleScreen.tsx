@@ -109,7 +109,7 @@ export const TitleScreen: FC<TitleScreenProps> = ({
               className="title-prompt"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
+              transition={{ delay: 0.4, duration: 0.45 }}
             >
               <button
                 type="button"
@@ -129,7 +129,7 @@ export const TitleScreen: FC<TitleScreenProps> = ({
                 className="title-quick-profile-wrap"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.95, duration: 0.5 }}
+                transition={{ delay: 0.5, duration: 0.45 }}
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
@@ -142,7 +142,7 @@ export const TitleScreen: FC<TitleScreenProps> = ({
                     <span className="title-quick-keycap" aria-hidden="true">CV</span>
                     <span className="title-quick-label">QUICK PROFILE</span>
                     <span className="title-quick-sub">RECRUITER DOSSIER</span>
-                    <span className="title-quick-arrow" aria-hidden="true">&nearr;</span>
+                    <span className="title-quick-arrow" aria-hidden="true">{'\u2197'}</span>
                   </span>
                 </button>
               </motion.div>
