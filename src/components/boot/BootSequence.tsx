@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, type FC } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { PERSONA_BACKGROUNDS, PERSONA_CHARACTERS } from '../../config/personaAssets';
 import '../../styles/boot.css';
 
 interface BootSequenceProps {
@@ -22,8 +23,8 @@ export const BootSequence: FC<BootSequenceProps> = ({ onComplete }) => {
   // Preload critical assets
   useEffect(() => {
     const imagesToPreload = [
-      '/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png',
-      '/assets/persona3/characters/makoto-yuki.webp',
+      PERSONA_BACKGROUNDS.keyArt.path,
+      PERSONA_CHARACTERS.makoto.path,
       '/assets/persona3/characters/thumbnails/makoto-yuki-thumb.webp',
     ];
 

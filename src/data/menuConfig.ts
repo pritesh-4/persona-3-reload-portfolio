@@ -9,6 +9,10 @@ export interface MenuItemConfig {
   bgKey: string;
 }
 
+/**
+ * Primary 7 destinations positioned along the curved arc menu (001–007).
+ * Kept at exactly 7 items to preserve verified Bézier plate spacing across desktop & mobile.
+ */
 export const MENU_ITEMS: MenuItemConfig[] = [
   {
     id: 'persona',
@@ -51,6 +55,16 @@ export const MENU_ITEMS: MenuItemConfig[] = [
     bgKey: 'mainVisual',
   },
   {
+    id: 'quest',
+    label: 'QUEST',
+    sublabel: 'PROJECT ARCHIVE & MISSION DOSSIERS',
+    description: 'Inspect flagship software systems, AI orchestration tools, and independent research mission dossiers.',
+    icon: '✦',
+    route: '/projects',
+    characterId: 'junpei',
+    bgKey: 'promoGroup',
+  },
+  {
     id: 'stats',
     label: 'STATS',
     sublabel: 'DEVELOPER PERFORMANCE',
@@ -70,16 +84,26 @@ export const MENU_ITEMS: MenuItemConfig[] = [
     characterId: 'yukari',
     bgKey: 'keyArt',
   },
-  {
-    id: 'system',
-    label: 'SYSTEM',
-    sublabel: 'SETTINGS & AUDIO',
-    description: 'Configure audio preferences, visual settings, and system information for the portfolio interface.',
-    icon: '⚙',
-    route: '/system',
-    characterId: 'koromaru',
-    bgKey: 'keyArt',
-  },
+];
+
+/**
+ * Section 008 (SYSTEM) exposed via a persistent compact HUD gear shortcut and Command Terminal
+ * so all 8 canonical destinations remain one interaction away while the arc stays at 7 plates.
+ */
+export const SYSTEM_MENU_ITEM: MenuItemConfig = {
+  id: 'system',
+  label: 'SYSTEM',
+  sublabel: 'SETTINGS & AUDIO',
+  description: 'Configure audio preferences, visual settings, and system information for the portfolio interface.',
+  icon: '⚙',
+  route: '/system',
+  characterId: 'koromaru',
+  bgKey: 'keyArt',
+};
+
+export const ALL_MENU_DESTINATIONS: MenuItemConfig[] = [
+  ...MENU_ITEMS,
+  SYSTEM_MENU_ITEM,
 ];
 
 // Route to canonical screen art identity mapping

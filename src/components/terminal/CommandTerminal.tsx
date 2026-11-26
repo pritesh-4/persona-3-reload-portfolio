@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo, type FC } from 'react';
-import { MENU_ITEMS } from '../../data/menuConfig';
+import { ALL_MENU_DESTINATIONS } from '../../data/menuConfig';
 import { PROJECTS_DATA } from '../../data/projectsData';
 import { PRIMARY_CONTACT } from '../../data/socialLinksData';
 import { useAudioContext } from '../../hooks/useAudioContext';
@@ -41,7 +41,7 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
     const items: CommandItem[] = [];
 
     // 1. Destinations (8 Sections)
-    MENU_ITEMS.forEach((menuItem, idx) => {
+    ALL_MENU_DESTINATIONS.forEach((menuItem, idx) => {
       items.push({
         id: `dest-${menuItem.id}`,
         category: 'DESTINATION',

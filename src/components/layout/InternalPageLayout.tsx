@@ -2,6 +2,7 @@ import { useEffect, useCallback, type FC, type ReactNode } from 'react';
 import { MENU_ITEMS, ROUTE_TO_SCREEN_ID } from '../../data/menuConfig';
 import { CharacterBackdrop } from '../shared/CharacterBackdrop';
 import { MusicControl } from '../hud/MusicControl';
+import { SystemGearButton } from '../hud/SystemGearButton';
 import { useAudioContext } from '../../hooks/useAudioContext';
 import '../../styles/layout/internalLayout.css';
 import '../../styles/editorial.css';
@@ -124,6 +125,11 @@ export const InternalPageLayout: FC<InternalPageLayoutProps> = ({
 
         <div className="p3r-header-right">
           <MusicControl />
+          <SystemGearButton
+            variant="header"
+            active={currentRoute === '/system'}
+            onNavigate={onNavigate}
+          />
         </div>
       </header>
 

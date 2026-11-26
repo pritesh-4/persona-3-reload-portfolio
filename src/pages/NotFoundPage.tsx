@@ -1,5 +1,6 @@
 import { type FC, useEffect, useState } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { ALL_MENU_DESTINATIONS } from '../data/menuConfig';
 import { useAudioContext } from '../hooks/useAudioContext';
 
 interface NotFoundPageProps {
@@ -126,16 +127,39 @@ export const NotFoundPage: FC<NotFoundPageProps> = ({ onNavigate, onBackToMenu }
               <div style={{ marginTop: '20px', textAlign: 'left', maxWidth: '500px' }}>
                 <div style={{ background: 'rgba(0, 210, 255, 0.05)', border: '1px solid rgba(0, 210, 255, 0.2)', borderRadius: '6px', padding: '16px' }}>
                   <h4 style={{ color: 'var(--p3r-cyan)', fontSize: '1.1rem', marginBottom: '12px' }}>AVAILABLE PORTFOLIO SECTIONS</h4>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', fontSize: '0.85rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '8px', fontSize: '0.85rem' }}>
+                    {ALL_MENU_DESTINATIONS.map((dest) => (
+                      <button
+                        key={dest.id}
+                        type="button"
+                        onClick={() => {
+                          playSfx('confirm');
+                          onNavigate(dest.route);
+                        }}
+                        style={{
+                          background: 'rgba(0, 210, 255, 0.1)',
+                          border: '1px solid rgba(0, 210, 255, 0.3)',
+                          borderRadius: '4px',
+                          padding: '8px 12px',
+                          color: 'var(--p3r-ice)',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                          transition: 'background 0.2s'
+                        }}
+                        onMouseEnter={() => playSfx('hover')}
+                      >
+                        <span>{dest.icon} {dest.label}</span>
+                      </button>
+                    ))}
                     <button
                       type="button"
                       onClick={() => {
                         playSfx('confirm');
-                        onNavigate('/about');
+                        onNavigate('/recruiter');
                       }}
                       style={{
-                        background: 'rgba(0, 210, 255, 0.1)',
-                        border: '1px solid rgba(0, 210, 255, 0.3)',
+                        background: 'rgba(240, 25, 91, 0.14)',
+                        border: '1px solid var(--p3r-red)',
                         borderRadius: '4px',
                         padding: '8px 12px',
                         color: 'var(--p3r-ice)',
@@ -145,154 +169,7 @@ export const NotFoundPage: FC<NotFoundPageProps> = ({ onNavigate, onBackToMenu }
                       }}
                       onMouseEnter={() => playSfx('hover')}
                     >
-                      <span>♠ PERSONA (Profile)</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playSfx('confirm');
-                        onNavigate('/skills');
-                      }}
-                      style={{
-                        background: 'rgba(0, 210, 255, 0.1)',
-                        border: '1px solid rgba(0, 210, 255, 0.3)',
-                        borderRadius: '4px',
-                        padding: '8px 12px',
-                        color: 'var(--p3r-ice)',
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                        transition: 'background 0.2s'
-                      }}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <span>⚔ SKILL (Abilities)</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playSfx('confirm');
-                        onNavigate('/resume');
-                      }}
-                      style={{
-                        background: 'rgba(0, 210, 255, 0.1)',
-                        border: '1px solid rgba(0, 210, 255, 0.3)',
-                        borderRadius: '4px',
-                        padding: '8px 12px',
-                        color: 'var(--p3r-ice)',
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                        transition: 'background 0.2s'
-                      }}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <span>★ EQUIP (Resume)</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playSfx('confirm');
-                        onNavigate('/stats');
-                      }}
-                      style={{
-                        background: 'rgba(0, 210, 255, 0.1)',
-                        border: '1px solid rgba(0, 210, 255, 0.3)',
-                        borderRadius: '4px',
-                        padding: '8px 12px',
-                        color: 'var(--p3r-ice)',
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                        transition: 'background 0.2s'
-                      }}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <span>◆ STATS (Telemetry)</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playSfx('confirm');
-                        onNavigate('/projects');
-                      }}
-                      style={{
-                        background: 'rgba(0, 210, 255, 0.1)',
-                        border: '1px solid rgba(0, 210, 255, 0.3)',
-                        borderRadius: '4px',
-                        padding: '8px 12px',
-                        color: 'var(--p3r-ice)',
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                        transition: 'background 0.2s'
-                      }}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <span>✦ QUEST (Projects)</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playSfx('confirm');
-                        onNavigate('/tools');
-                      }}
-                      style={{
-                        background: 'rgba(0, 210, 255, 0.1)',
-                        border: '1px solid rgba(0, 210, 255, 0.3)',
-                        borderRadius: '4px',
-                        padding: '8px 12px',
-                        color: 'var(--p3r-ice)',
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                        transition: 'background 0.2s'
-                      }}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <span>♥ ITEM (Tools)</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playSfx('confirm');
-                        onNavigate('/contact');
-                      }}
-                      style={{
-                        background: 'rgba(0, 210, 255, 0.1)',
-                        border: '1px solid rgba(0, 210, 255, 0.3)',
-                        borderRadius: '4px',
-                        padding: '8px 12px',
-                        color: 'var(--p3r-ice)',
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                        transition: 'background 0.2s'
-                      }}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <span>◈ SOCIAL LINK (Contact)</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playSfx('confirm');
-                        onNavigate('/system');
-                      }}
-                      style={{
-                        background: 'rgba(0, 210, 255, 0.1)',
-                        border: '1px solid rgba(0, 210, 255, 0.3)',
-                        borderRadius: '4px',
-                        padding: '8px 12px',
-                        color: 'var(--p3r-ice)',
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                        transition: 'background 0.2s'
-                      }}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <span>⚙ SYSTEM (Config)</span>
+                      <span>★ QUICK PROFILE</span>
                     </button>
                   </div>
 

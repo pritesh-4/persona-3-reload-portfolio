@@ -8,7 +8,9 @@ import { MenuStatusHud } from './MenuStatusHud';
 import { ControlHints } from '../hud/ControlHints';
 import { ThemeIndicator } from '../hud/ThemeIndicator';
 import { MusicControl } from '../hud/MusicControl';
+import { SystemGearButton } from '../hud/SystemGearButton';
 import { CharacterBackdrop } from '../shared/CharacterBackdrop';
+import { PERSONA_BACKGROUNDS, PERSONA_CHARACTERS } from '../../config/personaAssets';
 import { MENU_SECTION_ART_CONFIG, DARK_HOUR_THEME_OVERRIDE } from '../../config/menuArtConfig';
 import '../../styles/menu.css';
 
@@ -18,17 +20,18 @@ interface MainMenuProps {
 }
 
 const PRELOAD_ASSETS = [
-  '/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png',
-  '/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png',
-  '/assets/persona3/backgrounds/promotional-art/persona3-reload-promo-group.jpg',
-  '/assets/persona3/backgrounds/title/title-screen-composition.jpg',
-  '/assets/persona3/characters/makoto-yuki.webp',
-  '/assets/persona3/characters/aigis.webp',
-  '/assets/persona3/characters/akihiko-sanada.webp',
-  '/assets/persona3/characters/mitsuru-kirijo.webp',
-  '/assets/persona3/characters/fuuka-yamagishi.webp',
-  '/assets/persona3/characters/yukari-takeba.webp',
-  '/assets/persona3/characters/koromaru.webp',
+  PERSONA_BACKGROUNDS.keyArt.path,
+  PERSONA_BACKGROUNDS.mainVisual.path,
+  PERSONA_BACKGROUNDS.promoGroup.path,
+  PERSONA_BACKGROUNDS.titleComposition.path,
+  PERSONA_CHARACTERS.makoto.path,
+  PERSONA_CHARACTERS.aigis.path,
+  PERSONA_CHARACTERS.akihiko.path,
+  PERSONA_CHARACTERS.mitsuru.path,
+  PERSONA_CHARACTERS.junpei.path,
+  PERSONA_CHARACTERS.fuuka.path,
+  PERSONA_CHARACTERS.yukari.path,
+  PERSONA_CHARACTERS.koromaru.path,
 ];
 
 export const MainMenu: FC<MainMenuProps> = ({
@@ -86,6 +89,15 @@ export const MainMenu: FC<MainMenuProps> = ({
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('[role="dialog"]')) {
+        return;
+      }
+
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
+        return;
+      }
+
       if (e.key === 'Escape') {
         e.preventDefault();
         if (isDarkHour) {
@@ -99,6 +111,11 @@ export const MainMenu: FC<MainMenuProps> = ({
         e.preventDefault();
         toggleBgm();
       } else if (e.key === 'Enter' || e.key === ' ') {
+        const interactiveTarget = target?.closest('button, a');
+        if (interactiveTarget && !interactiveTarget.classList.contains('p3r-menu-item-btn')) {
+          // Let focused HUD buttons handle their own Enter / Space activation
+          return;
+        }
         e.preventDefault();
         handleConfirm();
       }
@@ -153,11 +170,15 @@ export const MainMenu: FC<MainMenuProps> = ({
         gradientOverlay={effectiveGradientOverlay}
       />
 
-      <MusicControl />
+      <div className="p3r-hud-top-left">
+        <MusicControl variant="compact" className="p3r-music-toggle--inline" />
+        {onNavigate && <SystemGearButton variant="menu" onNavigate={onNavigate} />}
+      </div>
 
       <MenuStatusHud
         isDarkHour={isDarkHour}
         onToggleDarkHour={handleToggleDarkHour}
+        onNavigate={onNavigate}
       />
 
       <MenuSectionIndicator

@@ -47,9 +47,18 @@ export const App: FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // If visitor arrives directly at a deep link (/about, /skills, /recruiter, etc.), skip boot sequence
+  const SESSION_BOOT_KEY = 'p3r_boot_completed';
+  // If visitor arrives directly at a deep link (/about, /skills, /recruiter, etc.)
+  // or already completed/skipped boot in this session, skip boot sequence
   const isDirectInternal = location.pathname !== '/' && location.pathname !== '/menu';
-  const [bootCompleted, setBootCompleted] = useState<boolean>(() => isDirectInternal);
+  const [bootCompleted, setBootCompleted] = useState<boolean>(() => {
+    if (isDirectInternal) return true;
+    try {
+      return sessionStorage.getItem(SESSION_BOOT_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [isStatusOpen, setIsStatusOpen] = useState(false);
@@ -80,6 +89,11 @@ export const App: FC = () => {
   );
 
   const handleBootComplete = useCallback(() => {
+    try {
+      sessionStorage.setItem(SESSION_BOOT_KEY, '1');
+    } catch {
+      // Ignore storage errors in restricted browser contexts
+    }
     setBootCompleted(true);
   }, []);
 
@@ -124,6 +138,7 @@ export const App: FC = () => {
                 <TitleScreen
                   visible={!isTransitioning}
                   onEnter={handleTitleEnter}
+                  onOpenQuickProfile={() => handleNavigateTo('/recruiter')}
                 />
               )
             }

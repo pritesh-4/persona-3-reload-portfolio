@@ -628,7 +628,9 @@
   right: clamp(24px, 4vw, 56px);
   z-index: 50;
   display: inline-flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
 }
 
 .p3r-hud-container {
@@ -830,8 +832,9 @@
 
 @media (max-width: 899px) {
   .p3r-section-indicator {
-    left: 20px;
+    left: 16px;
     top: clamp(68px, 10vh, 88px);
+    max-width: calc(100vw - 196px);
     z-index: 20;
   }
 

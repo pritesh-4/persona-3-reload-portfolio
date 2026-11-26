@@ -1,4 +1,4 @@
-import { useState, useCallback, type FC } from 'react';
+import { useState, useCallback, useEffect, type FC } from 'react';
 import { PROFILE_DATA } from '../data/profileData';
 import { PROJECTS_DATA, type ProjectMission, getImplementationBadge } from '../data/projectsData';
 import { INVENTORY_ITEMS } from '../data/inventoryData';
@@ -34,6 +34,19 @@ export const RecruiterPage: FC<RecruiterPageProps> = ({ onNavigate, onBackToMenu
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
   }, [playSfx]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('[role="dialog"]')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        playSfx('back');
+        onBackToMenu();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onBackToMenu, playSfx]);
 
   const handlePrintResume = useCallback(() => {
     playSfx('confirm');

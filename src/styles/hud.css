@@ -101,6 +101,162 @@
   position: static;
 }
 
+.p3r-music-toggle--inline {
+  position: static;
+}
+
+/* Main Menu Top-Left HUD Cluster (Music Toggle + System Gear) */
+.p3r-hud-top-left {
+  position: absolute;
+  top: clamp(16px, 3vh, 32px);
+  left: clamp(24px, 4vw, 56px);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Persistent Compact HUD System Gear Button (reuses music toggle slanted plate aesthetic) */
+.p3r-system-gear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--p3r-panel);
+  border: 1px solid var(--p3r-panel-border);
+  border-left: 3px solid var(--p3r-cyan);
+  color: var(--p3r-snow);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  transform: skewX(-12deg);
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
+  user-select: none;
+}
+
+.p3r-system-gear-btn > * {
+  transform: skewX(12deg);
+}
+
+.p3r-system-gear-icon {
+  font-size: 15px;
+  line-height: 1;
+  color: var(--p3r-cyan);
+}
+
+.p3r-system-gear-label {
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.p3r-system-gear-btn:hover {
+  background: var(--p3r-navy);
+  border-color: var(--p3r-cyan);
+  transform: skewX(-12deg) scale(1.03);
+}
+
+.p3r-system-gear-btn.active {
+  background: var(--p3r-red);
+  border-color: var(--p3r-red);
+  color: var(--p3r-snow);
+}
+
+.p3r-system-gear-btn.active .p3r-system-gear-icon {
+  color: var(--p3r-snow);
+}
+
+@media (max-width: 600px) {
+  .p3r-hud-top-left {
+    left: 12px;
+    top: 14px;
+    gap: 8px;
+  }
+
+  .p3r-system-gear--menu {
+    padding: 8px 10px;
+  }
+
+  .p3r-system-gear--menu .p3r-system-gear-label {
+    display: none;
+  }
+
+  .p3r-music-toggle--inline .p3r-music-toggle-btn {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+}
+
+/* Main Menu HUD Quick Profile Shortcut (/recruiter) */
+.p3r-hud-quick-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  background: var(--p3r-panel);
+  border: 1px solid var(--p3r-panel-border);
+  border-left: 3px solid var(--p3r-red);
+  color: var(--p3r-ice);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  transform: skewX(-12deg);
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
+  user-select: none;
+}
+
+.p3r-hud-quick-profile-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transform: skewX(12deg);
+}
+
+.p3r-hud-quick-keycap {
+  padding: 2px 6px;
+  background: var(--p3r-snow);
+  color: var(--p3r-ink);
+  border-radius: 2px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.p3r-hud-quick-label {
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.p3r-hud-quick-arrow {
+  color: var(--p3r-cyan);
+  line-height: 1;
+}
+
+.p3r-hud-quick-profile-btn:hover {
+  background: var(--p3r-navy);
+  border-color: var(--p3r-cyan);
+  color: var(--p3r-snow);
+  transform: skewX(-12deg) scale(1.03);
+}
+
 .p3r-music-toggle-btn {
   display: inline-flex;
   align-items: center;

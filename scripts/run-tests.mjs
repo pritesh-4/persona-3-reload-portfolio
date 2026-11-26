@@ -116,11 +116,14 @@ assert('Social Links contain authentic email terminal', socialFile.includes('pri
 assert('Social Links contain authentic LinkedIn URL', socialFile.includes('https://www.linkedin.com/in/pritesh-jena'));
 
 const menuFile = fs.readFileSync(path.join(rootDir, 'src', 'data', 'menuConfig.ts'), 'utf8');
-const canonicalMenuRoutes = ['/about', '/tools', '/resume', '/stats', '/projects', '/contact', '/system'];
+const canonicalMenuRoutes = ['/about', '/tools', '/resume', '/experience', '/projects', '/stats', '/contact', '/system'];
 canonicalMenuRoutes.forEach((route) => {
   assert(`Menu config routes to ${route}`, menuFile.includes(`'${route}'`) || menuFile.includes(`"${route}"`));
 });
-assert('Menu config defines exactly 7 canonical destinations', (menuFile.match(/id:\s*['"][a-z0-9_-]+['"]/g) || []).length === 7);
+assert('Menu config defines 8 canonical destinations (7 arc plates + SYSTEM HUD shortcut)', (menuFile.match(/id:\s*['"][a-z0-9_-]+['"]/g) || []).length === 8);
+
+const menuArtFile = fs.readFileSync(path.join(rootDir, 'src', 'config', 'menuArtConfig.ts'), 'utf8');
+assert('Menu art config defines dedicated artwork mapping for QUEST (junpei)', menuArtFile.includes("id: 'quest'") && menuArtFile.includes("characterId: 'junpei'"));
 
 // 3. Routing & Structural Component Integrity
 console.log('\n[3/4] Verifying Application Route Tree & Layout Contracts...');

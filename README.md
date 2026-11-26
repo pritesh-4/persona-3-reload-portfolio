@@ -33,16 +33,15 @@ An interactive, game-inspired developer portfolio built with **React 19**, **Typ
 - **Cinematic Boot Sequence**: Atmospheric system initialization with scanlines, real asset preloading, progress indicator, and skippable prompt.
 - **Title / Entry Screen**: Full-screen 1080p promotional key art composition with metadata badges, atmospheric vignette, and interactive entry prompt (`PRESS ENTER TO INITIALIZE`).
 - **Cinematic Screen Transition**: High-velocity diagonal slash wipe with Persona crimson red, magenta, cyan, and white gradient.
-- **Curved Arc Navigation**: Menu items positioned dynamically along an SVG quadratic Bézier curve:
+- **Vertical Curved Arc Navigation**: 7 primary menu destinations (`PERSONA`, `SKILL`, `EQUIP`, `EXPERIENCE`, `QUEST`, `STATS`, `SOCIAL LINK`) positioned along a vertical SVG quadratic Bézier curve:
   $$\mathbf{B}(t) = (1-t)^2 P_0 + 2(1-t)t P_1 + t^2 P_2$$
-  featuring slanted active plates (`skewX(-14deg)`), crimson offset accents, and travelling SVG arc markers.
-- **Dynamic Character & Presentation Artwork**: Seamlessly coordinates 10 official SEGA character renders with high-resolution promotional artwork.
+  featuring horizontal skewed plates (`skewX(-14deg)`), crimson offset accents, and a travelling SVG arc marker, while the 8th destination (`SYSTEM`) sits cleanly in a persistent compact HUD gear button.
+- **Dynamic Character & Presentation Artwork**: Coordinates official character renders with per-section cropped artwork across all sections plus a Dark Hour theme toggle.
 - **Surrounding HUD System**:
-  - Upper-right `YOU (DEV) LV. 99` status panel with HP/SP-styled DEV and EXP meters.
-  - Contextual command description card.
-  - Compact HUD music controller with real-time animated wave bars.
-  - Game-style control keycap hints.
-  - Theme status badge (`THEME: P3R`).
+  - Top-right S.E.E.S. Archive status bar (`08 SECTIONS`, live clock, Dark Hour `☾ MOON` trigger) paired with a visible `QUICK PROFILE` shortcut (`/recruiter`).
+  - Top-left `MusicControl` toggle alongside the persistent `SYSTEM` (`008`) HUD gear button.
+  - Minimal editorial section indicator (`MenuSectionIndicator`) displaying active index, title, accent rule, and category sublabel.
+  - Game-style control keycap hints and theme status badge (`THEME: P3R`).
 
 ### 2. Eight Internal Portfolio Destinations
 Every section is built with its own distinctive Persona 3 Reload interface concept:

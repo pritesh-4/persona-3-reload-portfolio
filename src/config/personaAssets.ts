@@ -175,6 +175,15 @@ export const PERSONA_BACKGROUNDS: Record<string, PersonaBackground> = {
     height: 720,
     role: 'Cast Overview Backdrop',
     rightsStatus: 'reference-only'
+  },
+  titleComposition: {
+    id: 'titleComposition',
+    name: 'Persona 3 Reload Title Screen Moonlit Window',
+    path: '/assets/persona3/backgrounds/title/title-screen-composition.jpg',
+    width: 1280,
+    height: 720,
+    role: 'Architectural Window & Full Moon Composition',
+    rightsStatus: 'reference-only'
   }
 };
 

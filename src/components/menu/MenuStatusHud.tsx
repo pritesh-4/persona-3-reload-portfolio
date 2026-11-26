@@ -1,14 +1,19 @@
 import { useState, useEffect, type FC } from 'react';
+import { ALL_MENU_DESTINATIONS } from '../../data/menuConfig';
+import { useAudioContext } from '../../hooks/useAudioContext';
 
 interface MenuStatusHudProps {
   isDarkHour: boolean;
   onToggleDarkHour: () => void;
+  onNavigate?: (route: string) => void;
 }
 
 export const MenuStatusHud: FC<MenuStatusHudProps> = ({
   isDarkHour,
   onToggleDarkHour,
+  onNavigate,
 }) => {
+  const { playSfx } = useAudioContext();
   const [currentTime, setCurrentTime] = useState<Date>(() => new Date());
 
   useEffect(() => {
@@ -27,11 +32,12 @@ export const MenuStatusHud: FC<MenuStatusHudProps> = ({
   const month = String(currentTime.getMonth() + 1).padStart(2, '0');
   const day = String(currentTime.getDate()).padStart(2, '0');
   const dateStr = `${year}.${month}.${day}`;
+  const sectionCountStr = String(ALL_MENU_DESTINATIONS.length).padStart(2, '0');
 
   return (
     <aside
       className={`p3r-menu-status-hud ${isDarkHour ? 'is-dark-hour' : ''}`}
-      aria-label="Portfolio Archive Telemetry and Status"
+      aria-label="Portfolio Archive Telemetry and Quick Actions"
     >
       <div className="p3r-hud-container">
         {/* Left Telemetry Cluster: Status & Records */}
@@ -45,7 +51,7 @@ export const MenuStatusHud: FC<MenuStatusHudProps> = ({
         <div className="p3r-hud-divider" aria-hidden="true" />
 
         <div className="p3r-hud-cell p3r-hud-cell--records">
-          <span className="p3r-hud-records-count">07</span>
+          <span className="p3r-hud-records-count">{sectionCountStr}</span>
           <span className="p3r-hud-records-label">SECTIONS</span>
         </div>
 
@@ -94,6 +100,23 @@ export const MenuStatusHud: FC<MenuStatusHudProps> = ({
           </span>
         </button>
       </div>
+
+      {onNavigate && (
+        <button
+          type="button"
+          className="p3r-hud-quick-profile-btn"
+          onClick={() => onNavigate('/recruiter')}
+          onMouseEnter={() => playSfx('hover')}
+          aria-label="Open Quick Profile Recruiter Summary (/recruiter)"
+          title="Recruiter & Technical Summary (/recruiter)"
+        >
+          <span className="p3r-hud-quick-profile-inner">
+            <span className="p3r-hud-quick-keycap" aria-hidden="true">CV</span>
+            <span className="p3r-hud-quick-label">QUICK PROFILE</span>
+            <span className="p3r-hud-quick-arrow" aria-hidden="true">&nearr;</span>
+          </span>
+        </button>
+      )}
     </aside>
   );
 };
