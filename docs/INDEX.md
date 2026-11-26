@@ -12,6 +12,7 @@ Welcome to the documentation hub for the **Persona 3 Reload Portfolio** project.
 | [`/AGENTS.md`](../AGENTS.md) | AI Agent operational manual, coding rules, directory map & conventions | AI Coding Assistants &bull; Maintainers |
 | [`docs/ARCHITECTURE.md`](./ARCHITECTURE.md) | System architecture, state machine, curve math & component hierarchy | Frontend Engineers &bull; UI Architects |
 | [`docs/ASSET_MANAGEMENT.md`](./ASSET_MANAGEMENT.md) | Asset provenance, acquisition notes, copyright clearance & audio policy | Asset Pipeline Engineers &bull; Legal |
+| [`docs/REVIEW_PASS_REPORT.md`](./REVIEW_PASS_REPORT.md) | Engineering review pass changes, test evidence & decision proposals | Maintainers &bull; Portfolio Owner |
 | [`ASSET_VALIDATION_REPORT.md`](../public/assets/persona3/manifests/ASSET_VALIDATION_REPORT.md) | Automated binary verification report for bundled physical media assets | Pipeline Verification &bull; QA |
 
 ---
