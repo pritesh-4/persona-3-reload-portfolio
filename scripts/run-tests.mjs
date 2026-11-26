@@ -165,6 +165,17 @@ assert('GitHub Actions workflow runs on ubuntu-latest with Node 22', workflowYml
 assert('GitHub Actions workflow includes lint step', workflowYml.includes('npm run lint'));
 assert('GitHub Actions workflow includes type-check step', workflowYml.includes('npm run type-check'));
 
+const sitemapXml = fs.readFileSync(path.join(rootDir, 'public', 'sitemap.xml'), 'utf8');
+const robotsTxt = fs.readFileSync(path.join(rootDir, 'public', 'robots.txt'), 'utf8');
+assert('sitemap.xml uses canonical persona-3-reload-portfolio path and excludes /skills',
+  sitemapXml.includes('https://pritesh-4.github.io/persona-3-reload-portfolio/experience') &&
+  sitemapXml.includes('https://pritesh-4.github.io/persona-3-reload-portfolio/recruiter') &&
+  sitemapXml.includes('https://pritesh-4.github.io/persona-3-reload-portfolio/tools') &&
+  !sitemapXml.includes('Person-3-Reload-Portfolio') &&
+  !sitemapXml.includes('/skills'));
+assert('robots.txt uses canonical persona-3-reload-portfolio sitemap URL',
+  robotsTxt.includes('https://pritesh-4.github.io/persona-3-reload-portfolio/sitemap.xml'));
+
 console.log('\n============================================================');
 console.log(`  TEST RESULTS: ${passedTests}/${totalTests} PASSED (${failedTests} FAILED)`);
 console.log('============================================================\n');
