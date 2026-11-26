@@ -35,13 +35,12 @@
 .p3r-keycap {
   font-family: var(--font-ui);
   font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   padding: 4px 8px;
   background: var(--p3r-snow);
   color: var(--p3r-ink);
-  border-radius: 2px;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
   transform: skewX(-8deg);
 }
 
@@ -53,10 +52,9 @@
 .p3r-hint-text {
   font-family: var(--font-ui);
   font-size: 12px;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.08em;
   color: var(--p3r-white);
-  opacity: 0.8;
-  text-transform: uppercase;
+  opacity: 0.78;
 }
 
 /* Theme Indicator */
@@ -70,18 +68,18 @@
   gap: 8px;
   font-family: var(--font-ui);
   font-size: 12px;
-  letter-spacing: 0.2em;
-  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .p3r-theme-badge {
   padding: 2px 8px;
-  background: rgba(0, 212, 255, 0.15);
+  background: rgba(0, 212, 255, 0.12);
   color: var(--p3r-cyan);
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  border-radius: 2px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  border-radius: 4px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
 /* Music Control Panel (Bottom / Center-Right) */
@@ -131,17 +129,15 @@
   color: var(--p3r-snow);
   font-family: var(--font-ui);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   transform: skewX(-12deg);
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(10px);
   transition:
-    background-color var(--duration-fast) ease,
-    border-color var(--duration-fast) ease,
-    color var(--duration-fast) ease,
-    transform var(--duration-fast) ease;
+    background-color var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-fast) var(--ease-out-expo);
   user-select: none;
 }
 
@@ -150,20 +146,24 @@
 }
 
 .p3r-system-gear-icon {
-  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
   color: var(--p3r-cyan);
 }
 
 .p3r-system-gear-label {
   line-height: 1;
-  text-transform: uppercase;
 }
 
 .p3r-system-gear-btn:hover {
   background: var(--p3r-navy);
   border-color: var(--p3r-cyan);
-  transform: skewX(-12deg) scale(1.03);
+}
+
+.p3r-system-gear-btn:active {
+  transform: skewX(-12deg) scale(0.98);
 }
 
 .p3r-system-gear-btn.active {
@@ -202,23 +202,21 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 6px 14px;
+  padding: 8px 16px;
   background: var(--p3r-panel);
   border: 1px solid var(--p3r-panel-border);
   border-left: 3px solid var(--p3r-red);
   color: var(--p3r-ice);
   font-family: var(--font-ui);
-  font-size: 12px;
-  letter-spacing: 0.14em;
+  font-size: 13px;
+  letter-spacing: 0.08em;
   transform: skewX(-12deg);
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(10px);
   transition:
-    background-color var(--duration-fast) ease,
-    border-color var(--duration-fast) ease,
-    color var(--duration-fast) ease,
-    transform var(--duration-fast) ease;
+    background-color var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-fast) var(--ease-out-expo);
   user-select: none;
 }
 
@@ -233,19 +231,20 @@
   padding: 2px 6px;
   background: var(--p3r-snow);
   color: var(--p3r-ink);
-  border-radius: 2px;
+  border-radius: 4px;
   font-family: var(--font-ui);
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   line-height: 1;
 }
 
 .p3r-hud-quick-label {
   white-space: nowrap;
-  text-transform: uppercase;
 }
 
 .p3r-hud-quick-arrow {
+  display: inline-flex;
+  align-items: center;
   color: var(--p3r-cyan);
   line-height: 1;
 }
@@ -254,31 +253,32 @@
   background: var(--p3r-navy);
   border-color: var(--p3r-cyan);
   color: var(--p3r-snow);
-  transform: skewX(-12deg) scale(1.03);
+}
+
+.p3r-hud-quick-profile-btn:active {
+  transform: skewX(-12deg) scale(0.98);
 }
 
 .p3r-music-toggle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding: 8px 16px;
-  background: rgba(6, 19, 33, 0.92);
-  border: 1px solid rgba(0, 212, 255, 0.35);
+  background: rgba(6, 19, 33, 0.94);
+  border: 1px solid rgba(222, 232, 242, 0.16);
   border-left: 3px solid var(--p3r-cyan);
   color: var(--p3r-snow);
   font-family: var(--font-ui);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   transform: skewX(-12deg);
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(10px);
-  transition: 
-    background-color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-fast) var(--ease-out-expo);
   user-select: none;
 }
 
@@ -289,8 +289,10 @@
 .p3r-music-toggle-btn:hover {
   background: rgba(10, 30, 56, 0.98);
   border-color: var(--p3r-cyan);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
-  transform: skewX(-12deg) scale(1.03);
+}
+
+.p3r-music-toggle-btn:active {
+  transform: skewX(-12deg) scale(0.98);
 }
 
 .p3r-music-toggle-btn.is-enabled {

@@ -3,6 +3,7 @@ import { ALL_MENU_DESTINATIONS } from '../../data/menuConfig';
 import { PROJECTS_DATA } from '../../data/projectsData';
 import { PRIMARY_CONTACT } from '../../data/socialLinksData';
 import { useAudioContext } from '../../hooks/useAudioContext';
+import { ArchiveIcon, type ArchiveIconName } from '../shared/ArchiveIcons';
 import '../../styles/terminal.css';
 
 export interface CommandItem {
@@ -11,7 +12,7 @@ export interface CommandItem {
   label: string;
   sublabel: string;
   badge?: string;
-  icon?: string;
+  iconName: ArchiveIconName;
   keywords: string[];
   onSelect: () => void;
 }
@@ -41,6 +42,17 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
     const items: CommandItem[] = [];
 
     // 1. Destinations (8 Sections)
+    const destIcons: Record<string, ArchiveIconName> = {
+      persona: 'user',
+      skill: 'terminal',
+      equip: 'file',
+      experience: 'award',
+      quest: 'folder',
+      stats: 'compass',
+      social: 'mail',
+      system: 'gear',
+    };
+
     ALL_MENU_DESTINATIONS.forEach((menuItem, idx) => {
       items.push({
         id: `dest-${menuItem.id}`,
@@ -48,7 +60,7 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
         label: `${menuItem.label} // ${menuItem.sublabel}`,
         sublabel: menuItem.description,
         badge: `[00${idx + 1}]`,
-        icon: menuItem.icon,
+        iconName: destIcons[menuItem.id] || 'chevron-right',
         keywords: [
           menuItem.label.toLowerCase(),
           menuItem.sublabel.toLowerCase(),
@@ -71,7 +83,7 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
         label: `${mission.code} // ${mission.title}`,
         sublabel: `${mission.subtitle} • ${mission.implementationStatus}`,
         badge: mission.difficulty,
-        icon: '◈',
+        iconName: 'folder',
         keywords: [
           mission.code.toLowerCase(),
           mission.title.toLowerCase(),
@@ -95,8 +107,8 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
       category: 'ACTION',
       label: 'QUICK RECRUITER ACCESS // SUMMARY DOSSIER',
       sublabel: 'Executive professional summary with education, skills, key projects and direct resume download.',
-      badge: 'RECOMMENDED',
-      icon: '★',
+      badge: 'SUMMARY',
+      iconName: 'star',
       keywords: ['recruiter', 'recruiting', 'hire', 'quick', 'summary', 'profile', 'resume', 'cv', 'job', 'interview'],
       onSelect: () => {
         onNavigate('/recruiter');
@@ -110,7 +122,7 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
         label: 'DEVELOPER PERSONNEL STATUS // ACTIVE FOCUS',
         sublabel: 'Inspect currently building, exploring, research pursuits, and verified availability.',
         badge: 'STATUS',
-        icon: '◆',
+        iconName: 'compass',
         keywords: ['status', 'availability', 'exploring', 'building', 'current', 'focus'],
         onSelect: () => {
           onOpenStatusPanel();
@@ -122,9 +134,9 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
       id: 'action-resume',
       category: 'ACTION',
       label: 'EQUIP // RESUME & PROGRESSION TIMELINE',
-      sublabel: 'Full academic history, verified achievements, and interactive progression loadout.',
+      sublabel: 'Full academic history, achievements, and interactive progression loadout.',
       badge: 'RESUME',
-      icon: '⚔',
+      iconName: 'file',
       keywords: ['resume', 'cv', 'education', 'nit rourkela', 'progression', 'experience'],
       onSelect: () => {
         onNavigate('/resume');
@@ -136,8 +148,8 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
       category: 'ACTION',
       label: 'GITHUB PROFILE // @pritesh-4',
       sublabel: 'External source code repositories, commit activity, and open-source contributions.',
-      badge: 'EXTERNAL ↗',
-      icon: '↗',
+      badge: 'EXTERNAL',
+      iconName: 'arrow-up-right',
       keywords: ['github', 'code', 'source', 'git', 'pritesh-4', 'repo'],
       onSelect: () => {
         window.open(PRIMARY_CONTACT.githubUrl, '_blank', 'noopener,noreferrer');
@@ -149,8 +161,8 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
       category: 'ACTION',
       label: 'LINKEDIN // PRITESH JENA',
       sublabel: 'Professional network, career updates, and engineering connections.',
-      badge: 'EXTERNAL ↗',
-      icon: '↗',
+      badge: 'EXTERNAL',
+      iconName: 'arrow-up-right',
       keywords: ['linkedin', 'connect', 'network', 'career', 'contact'],
       onSelect: () => {
         window.open(PRIMARY_CONTACT.linkedinUrl, '_blank', 'noopener,noreferrer');
@@ -163,7 +175,7 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
       label: `DIRECT EMAIL // ${PRIMARY_CONTACT.email}`,
       sublabel: 'Send direct email correspondence regarding opportunities and technical collaborations.',
       badge: 'MAIL',
-      icon: '✉',
+      iconName: 'mail',
       keywords: ['email', 'mail', 'contact', 'message', 'inquiry'],
       onSelect: () => {
         window.location.href = PRIMARY_CONTACT.mailtoUrl;
@@ -176,7 +188,7 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
       label: 'AUDIO // TOGGLE BACKGROUND MUSIC',
       sublabel: 'Play or pause the active portfolio background music stream.',
       badge: 'AUDIO',
-      icon: '♪',
+      iconName: 'music',
       keywords: ['music', 'audio', 'sound', 'bgm', 'song', 'volume', 'mute'],
       onSelect: () => {
         toggleBgm();
@@ -282,14 +294,16 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
               onClick={handleClose}
               aria-label="Close Command Terminal"
             >
-              ✕
+              <ArchiveIcon name="close" size={16} />
             </button>
           </div>
         </div>
 
         {/* Search Input Bar */}
         <div className="p3r-cmd-input-bar">
-          <span className="p3r-cmd-prompt-glyph" aria-hidden="true">&gt;</span>
+          <span className="p3r-cmd-prompt-glyph" aria-hidden="true">
+            <ArchiveIcon name="terminal" size={15} />
+          </span>
           <input
             ref={inputRef}
             type="text"
@@ -300,7 +314,7 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
               setSelectedIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Type a command, destination, project code, or skill..."
+            placeholder="Search pages, projects, or actions"
             aria-autocomplete="list"
             aria-controls="p3r-cmd-results-list"
             aria-activedescendant={
@@ -332,12 +346,14 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
         >
           {filteredCommands.length === 0 ? (
             <div className="p3r-cmd-empty-state">
-              <span className="p3r-cmd-empty-glyph">◈</span>
+              <span className="p3r-cmd-empty-glyph" aria-hidden="true">
+                <ArchiveIcon name="terminal" size={20} />
+              </span>
               <p className="p3r-cmd-empty-text">
-                NO COMMAND IDENTIFIED FOR &ldquo;{query}&rdquo;
+                No command matched &ldquo;{query}&rdquo;
               </p>
               <span className="p3r-cmd-empty-sub">
-                Try searching for &ldquo;salvus&rdquo;, &ldquo;recruiter&rdquo;, &ldquo;resume&rdquo;, &ldquo;stats&rdquo;, or &ldquo;skills&rdquo;.
+                Try &ldquo;salvus&rdquo;, &ldquo;recruiter&rdquo;, &ldquo;resume&rdquo;, &ldquo;stats&rdquo;, or &ldquo;skills&rdquo;
               </span>
             </div>
           ) : (
@@ -359,7 +375,9 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
                   }}
                 >
                   <div className="p3r-cmd-item-left">
-                    <span className="p3r-cmd-item-icon" aria-hidden="true">{item.icon || '◈'}</span>
+                    <span className="p3r-cmd-item-icon" aria-hidden="true">
+                      <ArchiveIcon name={item.iconName} size={16} />
+                    </span>
                     <div className="p3r-cmd-item-text">
                       <div className="p3r-cmd-item-label-row">
                         <span className="p3r-cmd-item-label">{item.label}</span>

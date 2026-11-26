@@ -1,5 +1,6 @@
 import { useCallback, type FC, type MouseEvent } from 'react';
 import { useAudioContext } from '../../hooks/useAudioContext';
+import { ArchiveIcon } from '../shared/ArchiveIcons';
 import '../../styles/hud.css';
 
 export interface MusicControlProps {
@@ -35,7 +36,9 @@ export const MusicControl: FC<MusicControlProps> = ({
         aria-label={bgmEnabled ? 'Disable Background Music (Key: M)' : 'Enable Background Music (Key: M)'}
         title={bgmEnabled ? 'BGM: ON (Press M to toggle)' : 'BGM: OFF (Press M to toggle)'}
       >
-        <span className="p3r-music-toggle-icon" aria-hidden="true">♪</span>
+        <span className="p3r-music-toggle-icon" aria-hidden="true">
+          <ArchiveIcon name="music" size={16} />
+        </span>
         <span className="p3r-music-toggle-label">
           MUSIC {bgmEnabled ? 'ON' : 'OFF'}
         </span>

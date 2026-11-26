@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo, useEffect, useRef, type FC } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { ArchiveIcon } from '../components/shared/ArchiveIcons';
 import {
   PROJECTS_DATA,
   type ProjectMission,
@@ -325,7 +326,8 @@ export const QuestPage: FC<QuestPageProps> = ({ onNavigate, onBackToMenu }) => {
                         decoding="async"
                       />
                       <span className="p3r-dossier-capture-hint" aria-hidden="true">
-                        ⛶ INSPECT
+                        <ArchiveIcon name="inspect" size={14} />
+                        <span>Inspect</span>
                       </span>
                     </button>
                   </figure>
@@ -336,7 +338,7 @@ export const QuestPage: FC<QuestPageProps> = ({ onNavigate, onBackToMenu }) => {
             {selectedMission.limitations.length > 0 && (
               <div className="p3r-dossier-limitations-box" data-chapter="07">
                 <div className="p3r-limitations-heading">
-                  <span>07 · LIMITATIONS & CURRENT BOUNDARIES</span>
+                  <span>07 · LIMITATIONS &amp; CURRENT BOUNDARIES</span>
                 </div>
                 {selectedMission.limitations.map((lim, idx) => (
                   <div key={idx} className="p3r-limitation-item">
@@ -354,7 +356,8 @@ export const QuestPage: FC<QuestPageProps> = ({ onNavigate, onBackToMenu }) => {
                 className="p3r-quest-action-btn"
                 onMouseEnter={() => playSfx('hover')}
               >
-                <span>SOURCE REPOSITORY ↗</span>
+                <span>Source repository</span>
+                <ArchiveIcon name="arrow-up-right" size={14} />
               </a>
               {selectedMission.demoUrl && (
                 <a
@@ -364,7 +367,8 @@ export const QuestPage: FC<QuestPageProps> = ({ onNavigate, onBackToMenu }) => {
                   className="p3r-quest-action-btn p3r-quest-action-live"
                   onMouseEnter={() => playSfx('hover')}
                 >
-                  <span>LIVE DEPLOYMENT ↗</span>
+                  <span>Live deployment</span>
+                  <ArchiveIcon name="arrow-up-right" size={14} />
                 </a>
               )}
             </div>

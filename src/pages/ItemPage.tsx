@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo, type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { ArchiveIcon } from '../components/shared/ArchiveIcons';
 import {
   INVENTORY_ITEMS,
   INVENTORY_CATEGORIES,
@@ -7,6 +8,14 @@ import {
 } from '../data/inventoryData';
 import { useAudioContext } from '../hooks/useAudioContext';
 import '../styles/pages/item.css';
+
+function summarizeAtWord(text: string, maxLength: number): string {
+  if (text.length <= maxLength) return text;
+  const slice = text.slice(0, maxLength);
+  const lastSpace = slice.lastIndexOf(' ');
+  const trimmed = lastSpace > 40 ? slice.slice(0, lastSpace) : slice;
+  return `${trimmed.replace(/[,;:.]+$/, '')}...`;
+}
 
 interface ItemPageProps {
   onNavigate: (route: string) => void;
@@ -71,8 +80,8 @@ export const ItemPage: FC<ItemPageProps> = ({ onNavigate, onBackToMenu }) => {
           {/* COLUMN 1: CATEGORY INDEX */}
           <nav className="p3r-skill-cat-column" aria-label="Skill Categories">
             <div className="p3r-cat-col-header">
-              <span className="p3r-cat-col-tag">CATEGORY INDEX</span>
-              <span className="p3r-cat-col-count">{filteredItems.length} SKILLS</span>
+              <span className="p3r-cat-col-tag">Category Index</span>
+              <span className="p3r-cat-col-count">{filteredItems.length} skills</span>
             </div>
 
             <div className="p3r-cat-btn-list" role="tablist">
@@ -96,8 +105,7 @@ export const ItemPage: FC<ItemPageProps> = ({ onNavigate, onBackToMenu }) => {
           {/* COLUMN 2: SKILLS AND TECHNOLOGY LIST */}
           <section className="p3r-skill-list-column" aria-label="Technologies List">
             <div className="p3r-skill-list-header">
-              <span className="p3r-skill-list-title">REGISTERED COMPETENCIES</span>
-              <span className="p3r-skill-list-sub">HOVER TO PREVIEW</span>
+              <span className="p3r-skill-list-title">Registered Competencies</span>
             </div>
 
             <div
@@ -138,10 +146,12 @@ export const ItemPage: FC<ItemPageProps> = ({ onNavigate, onBackToMenu }) => {
                       <span className="p3r-skill-row-cat">{item.categoryLabel}</span>
                     </div>
                     <span className="p3r-skill-row-desc">
-                      {item.whatItIsUsedFor.slice(0, 75)}...
+                      {summarizeAtWord(item.whatItIsUsedFor, 88)}
                     </span>
                   </div>
-                  <span className="p3r-skill-row-arrow">▸</span>
+                  <span className="p3r-skill-row-arrow" aria-hidden="true">
+                    <ArchiveIcon name="chevron-right" size={16} />
+                  </span>
                 </div>
               ))}
             </div>
@@ -154,7 +164,7 @@ export const ItemPage: FC<ItemPageProps> = ({ onNavigate, onBackToMenu }) => {
               <div className="p3r-inspector-head">
                 <div className="p3r-inspector-meta-row">
                   <span className="p3r-inspector-cat-tag">{selectedItem.categoryLabel}</span>
-                  <span className="p3r-inspector-verified-tag">VERIFIED PRODUCTION STACK</span>
+                  <span className="p3r-inspector-verified-tag">Production Stack</span>
                 </div>
                 <div className="p3r-inspector-title-row">
                   <span className="p3r-inspector-hero-icon" aria-hidden="true">{selectedItem.icon}</span>
@@ -166,23 +176,23 @@ export const ItemPage: FC<ItemPageProps> = ({ onNavigate, onBackToMenu }) => {
               <div className="p3r-inspector-body">
                 {/* 1. ACTUAL PURPOSE */}
                 <div className="p3r-inspector-section">
-                  <h3 className="p3r-inspector-sec-label">ACTUAL PURPOSE &amp; UTILITY</h3>
+                  <h3 className="p3r-inspector-sec-label">Actual purpose</h3>
                   <p className="p3r-inspector-text">{selectedItem.whatItIsUsedFor}</p>
                 </div>
 
                 {/* 2. HOW IT HAS BEEN USED */}
                 <div className="p3r-inspector-section">
-                  <h3 className="p3r-inspector-sec-label">ENGINEERING IMPLEMENTATION NOTES</h3>
-                  <p className="p3r-inspector-quote">&ldquo;{selectedItem.flavorText}&rdquo;</p>
+                  <h3 className="p3r-inspector-sec-label">Implementation notes</h3>
+                  <p className="p3r-inspector-quote">{selectedItem.flavorText}</p>
                 </div>
 
                 {/* 3. RELEVANT PROJECTS */}
                 <div className="p3r-inspector-section">
-                  <h3 className="p3r-inspector-sec-label">SHIPPED PROJECT DEPLOYMENTS</h3>
+                  <h3 className="p3r-inspector-sec-label">Project deployments</h3>
                   <div className="p3r-inspector-projects-wrap">
                     {selectedItem.relevantProjects.map((proj, pIdx) => (
                       <span key={pIdx} className="p3r-inspector-project-badge">
-                        ◈ {proj}
+                        {proj}
                       </span>
                     ))}
                   </div>
@@ -198,7 +208,8 @@ export const ItemPage: FC<ItemPageProps> = ({ onNavigate, onBackToMenu }) => {
                       className="p3r-inspector-doc-btn"
                       onClick={() => playSfx('confirm')}
                     >
-                      <span>OFFICIAL DOCUMENTATION ↗</span>
+                      <span>Official documentation</span>
+                      <ArchiveIcon name="arrow-up-right" size={16} />
                     </a>
                   </div>
                 )}

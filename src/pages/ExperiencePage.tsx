@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { ArchiveIcon } from '../components/shared/ArchiveIcons';
 import { PERSONA_CHARACTERS } from '../config/personaAssets';
 import {
   HOARDSPACE_EXPERIENCE,
@@ -19,12 +20,12 @@ interface ExperiencePageProps {
 }
 
 const SECTION_NAV = [
-  { id: 'sec-industry', label: 'INDUSTRY', code: '01' },
-  { id: 'sec-opensource', label: 'OPEN SOURCE', code: '02' },
-  { id: 'sec-leadership', label: 'LEADERSHIP', code: '03' },
-  { id: 'sec-sponsorship', label: 'PARTNERSHIPS', code: '04' },
-  { id: 'sec-research', label: 'RESEARCH', code: '05' },
-  { id: 'sec-beyond', label: 'BEYOND ENGINEERING', code: '06' },
+  { id: 'sec-industry', label: 'Industry', code: '01' },
+  { id: 'sec-opensource', label: 'Open Source', code: '02' },
+  { id: 'sec-leadership', label: 'Leadership', code: '03' },
+  { id: 'sec-sponsorship', label: 'Partnerships', code: '04' },
+  { id: 'sec-research', label: 'Research', code: '05' },
+  { id: 'sec-beyond', label: 'Chess & Focus', code: '06' },
 ] as const;
 
 export const ExperiencePage: FC<ExperiencePageProps> = ({
@@ -193,7 +194,7 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                 <div className="p3r-entry-spec-row">
                   <span className="p3r-entry-spec-badge">SPECIALISATION</span>
                   <span className="p3r-entry-spec-text">{HOARDSPACE_EXPERIENCE.headline}</span>
-                  <span className="p3r-entry-loc">◈ {HOARDSPACE_EXPERIENCE.location}</span>
+                  <span className="p3r-entry-loc">· {HOARDSPACE_EXPERIENCE.location}</span>
                 </div>
                 <p className="p3r-entry-summary">{HOARDSPACE_EXPERIENCE.summary}</p>
               </div>
@@ -212,7 +213,8 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                       onClick={() => playSfx('confirm')}
                       onMouseEnter={() => playSfx('hover')}
                     >
-                      <span>{link.label} ↗</span>
+                      <span>{link.label}</span>
+                      <ArchiveIcon name="arrow-up-right" size={14} />
                     </a>
                   ))}
                 </div>
@@ -335,12 +337,12 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                   aria-controls="hoardspace-tech-content"
                 >
                   <span className="p3r-btn-arrow">
-                    {expanded['hoardspace-tech'] ? '▲' : '▼'}
+                    <ArchiveIcon name={expanded['hoardspace-tech'] ? 'chevron-up' : 'chevron-down'} size={14} />
                   </span>
                   <span>
                     {expanded['hoardspace-tech']
-                      ? 'COLLAPSE DETAILED TECHNICAL RESPONSIBILITIES'
-                      : 'VIEW DETAILED TECHNICAL RESPONSIBILITIES & SKILLS'}
+                      ? 'Collapse detailed technical responsibilities'
+                      : 'View detailed technical responsibilities & skills'}
                   </span>
                 </button>
 
@@ -349,7 +351,9 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                     <ul className="p3r-drawer-checklist">
                       {HOARDSPACE_EXPERIENCE.responsibilities.map((resp, i) => (
                         <li key={i}>
-                          <span className="p3r-list-bullet">▸</span>
+                          <span className="p3r-list-bullet" aria-hidden="true">
+                            <ArchiveIcon name="chevron-right" size={14} />
+                          </span>
                           <span>{resp}</span>
                         </li>
                       ))}
@@ -375,12 +379,12 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                   aria-controls="hoardspace-privacy-content"
                 >
                   <span className="p3r-btn-arrow">
-                    {expanded['hoardspace-privacy'] ? '▲' : '▼'}
+                    <ArchiveIcon name={expanded['hoardspace-privacy'] ? 'chevron-up' : 'chevron-down'} size={14} />
                   </span>
                   <span>
                     {expanded['hoardspace-privacy']
-                      ? 'COLLAPSE ARCHITECTURE & PRIVACY SAFEGUARDS'
-                      : 'ARCHITECTURE & PRIVACY SAFEGUARDS'}
+                      ? 'Collapse architecture & privacy safeguards'
+                      : 'Architecture & privacy safeguards'}
                   </span>
                 </button>
 
@@ -389,7 +393,9 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                     <ul className="p3r-drawer-checklist">
                       {HOARDSPACE_EXPERIENCE.privacySafeguards?.map((safe, i) => (
                         <li key={i}>
-                          <span className="p3r-list-bullet shield">◈</span>
+                          <span className="p3r-list-bullet shield" aria-hidden="true">
+                            <ArchiveIcon name="chevron-right" size={14} />
+                          </span>
                           <span>{safe}</span>
                         </li>
                       ))}
@@ -450,7 +456,8 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                       onClick={() => playSfx('confirm')}
                       onMouseEnter={() => playSfx('hover')}
                     >
-                      <span>{link.label} ↗</span>
+                      <span>{link.label}</span>
+                      <ArchiveIcon name="arrow-up-right" size={14} />
                     </a>
                   ))}
                 </div>
@@ -467,22 +474,24 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                 aria-controls="gssoc-record-content"
               >
                 <span className="p3r-btn-arrow">
-                  {expanded['gssoc-record'] ? '▲' : '▼'}
+                  <ArchiveIcon name={expanded['gssoc-record'] ? 'chevron-up' : 'chevron-down'} size={14} />
                 </span>
                 <span>
                   {expanded['gssoc-record']
-                    ? 'COLLAPSE CONTRIBUTION RECORD'
-                    : 'EXPAND CONTRIBUTION RECORD'}
+                    ? 'Collapse contribution record'
+                    : 'Expand contribution record'}
                 </span>
               </button>
 
               {expanded['gssoc-record'] && (
                 <div id="gssoc-record-content" className="p3r-disclosure-drawer">
-                  <h4 className="p3r-drawer-subtitle">✦ COLLABORATIVE CONTRIBUTIONS &amp; PRACTICES</h4>
+                  <h4 className="p3r-drawer-subtitle">Collaborative Contributions &amp; Practices</h4>
                   <ul className="p3r-drawer-checklist">
                     {GSSOC_EXPERIENCE.responsibilities.map((item, idx) => (
                       <li key={idx}>
-                        <span className="p3r-list-bullet">▸</span>
+                        <span className="p3r-list-bullet" aria-hidden="true">
+                          <ArchiveIcon name="chevron-right" size={14} />
+                        </span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -555,7 +564,8 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                       onClick={() => playSfx('confirm')}
                       onMouseEnter={() => playSfx('hover')}
                     >
-                      <span>{link.label} ↗</span>
+                      <span>{link.label}</span>
+                      <ArchiveIcon name="arrow-up-right" size={14} />
                     </a>
                   ))}
                 </div>
@@ -572,22 +582,24 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                 aria-controls="hacknitr-record-content"
               >
                 <span className="p3r-btn-arrow">
-                  {expanded['hacknitr-record'] ? '▲' : '▼'}
+                  <ArchiveIcon name={expanded['hacknitr-record'] ? 'chevron-up' : 'chevron-down'} size={14} />
                 </span>
                 <span>
                   {expanded['hacknitr-record']
-                    ? 'COLLAPSE ORGANISING RECORD'
-                    : 'EXPAND ORGANISING RECORD'}
+                    ? 'Collapse organising record'
+                    : 'Expand organising record'}
                 </span>
               </button>
 
               {expanded['hacknitr-record'] && (
                 <div id="hacknitr-record-content" className="p3r-disclosure-drawer">
-                  <h4 className="p3r-drawer-subtitle">✦ KEY ORGANISING RESPONSIBILITIES &amp; LOGISTICS</h4>
+                  <h4 className="p3r-drawer-subtitle">Organising Responsibilities &amp; Logistics</h4>
                   <ul className="p3r-drawer-checklist">
                     {HACKNITR_EXPERIENCE.responsibilities.map((item, idx) => (
                       <li key={idx}>
-                        <span className="p3r-list-bullet">▸</span>
+                        <span className="p3r-list-bullet" aria-hidden="true">
+                          <ArchiveIcon name="chevron-right" size={14} />
+                        </span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -653,22 +665,24 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                 aria-controls="sponsorship-record-content"
               >
                 <span className="p3r-btn-arrow">
-                  {expanded['sponsorship-record'] ? '▲' : '▼'}
+                  <ArchiveIcon name={expanded['sponsorship-record'] ? 'chevron-up' : 'chevron-down'} size={14} />
                 </span>
                 <span>
                   {expanded['sponsorship-record']
-                    ? 'COLLAPSE PARTNERSHIP CONTRIBUTIONS'
-                    : 'VIEW PARTNERSHIP CONTRIBUTIONS'}
+                    ? 'Collapse partnership notes'
+                    : 'View partnership contributions'}
                 </span>
               </button>
 
               {expanded['sponsorship-record'] && (
                 <div id="sponsorship-record-content" className="p3r-disclosure-drawer">
-                  <h4 className="p3r-drawer-subtitle">✦ OUTREACH EXECUTION &amp; PARTNER FULFILLMENT</h4>
+                  <h4 className="p3r-drawer-subtitle">Outreach Execution &amp; Partner Fulfillment</h4>
                   <ul className="p3r-drawer-checklist">
                     {SPONSORSHIP_EXPERIENCE.responsibilities.map((resp, i) => (
                       <li key={i}>
-                        <span className="p3r-list-bullet">▸</span>
+                        <span className="p3r-list-bullet" aria-hidden="true">
+                          <ArchiveIcon name="chevron-right" size={14} />
+                        </span>
                         <span>{resp}</span>
                       </li>
                     ))}
@@ -752,7 +766,8 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                   }}
                   onMouseEnter={() => playSfx('hover')}
                 >
-                  <span>EXPLORE PROJECT AETHON ↗</span>
+                  <span>Explore Project AETHON</span>
+                  <ArchiveIcon name="arrow-up-right" size={14} />
                 </button>
               </div>
 
@@ -766,22 +781,24 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                   aria-controls="astrophysics-notes-content"
                 >
                   <span className="p3r-btn-arrow">
-                    {expanded['astrophysics-notes'] ? '▲' : '▼'}
+                    <ArchiveIcon name={expanded['astrophysics-notes'] ? 'chevron-up' : 'chevron-down'} size={14} />
                   </span>
                   <span>
                     {expanded['astrophysics-notes']
-                      ? 'COLLAPSE ASTROPHYSICS FIELD NOTES'
-                      : 'VIEW ASTROPHYSICS FIELD NOTES'}
+                      ? 'Collapse astrophysics field notes'
+                      : 'View astrophysics field notes'}
                   </span>
                 </button>
 
                 {expanded['astrophysics-notes'] && (
                   <div id="astrophysics-notes-content" className="p3r-disclosure-drawer cosmic">
-                    <h4 className="p3r-drawer-subtitle">✦ RESEARCH METHODOLOGIES &amp; SIGNAL PIPELINES</h4>
+                    <h4 className="p3r-drawer-subtitle">Research Methodologies &amp; Signal Pipelines</h4>
                     <ul className="p3r-drawer-checklist">
                       {ASTROPHYSICS_RESEARCH.responsibilities.map((item, idx) => (
                         <li key={idx}>
-                          <span className="p3r-list-bullet cosmic">✦</span>
+                          <span className="p3r-list-bullet cosmic" aria-hidden="true">
+                            <ArchiveIcon name="chevron-right" size={14} />
+                          </span>
                           <span>{item}</span>
                         </li>
                       ))}
@@ -849,7 +866,8 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                     onClick={() => playSfx('confirm')}
                     onMouseEnter={() => playSfx('hover')}
                   >
-                    <span>{link.label} ↗</span>
+                    <span>{link.label}</span>
+                    <ArchiveIcon name="arrow-up-right" size={14} />
                   </a>
                 ))}
               </div>
@@ -864,22 +882,24 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
                   aria-controls="iasc-notes-content"
                 >
                   <span className="p3r-btn-arrow">
-                    {expanded['iasc-notes'] ? '▲' : '▼'}
+                    <ArchiveIcon name={expanded['iasc-notes'] ? 'chevron-up' : 'chevron-down'} size={14} />
                   </span>
                   <span>
                     {expanded['iasc-notes']
-                      ? 'COLLAPSE OBSERVATIONAL CAMPAIGN NOTES'
-                      : 'VIEW OBSERVATIONAL CAMPAIGN NOTES'}
+                      ? 'Collapse observational campaign notes'
+                      : 'View observational campaign notes'}
                   </span>
                 </button>
 
                 {expanded['iasc-notes'] && (
                   <div id="iasc-notes-content" className="p3r-disclosure-drawer cosmic">
-                    <h4 className="p3r-drawer-subtitle">✦ ASTROMETRICA WORKFLOW &amp; MPC REPORTING</h4>
+                    <h4 className="p3r-drawer-subtitle">Astrometrica Workflow &amp; MPC Reporting</h4>
                     <ul className="p3r-drawer-checklist">
                       {IASC_EXPERIENCE.responsibilities.map((item, idx) => (
                         <li key={idx}>
-                          <span className="p3r-list-bullet cosmic">✦</span>
+                          <span className="p3r-list-bullet cosmic" aria-hidden="true">
+                            <ArchiveIcon name="chevron-right" size={14} />
+                          </span>
                           <span>{item}</span>
                         </li>
                       ))}
@@ -915,9 +935,11 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
           <article className="p3r-chess-compact-strip">
             {/* Rating Metric Column */}
             <div className="p3r-chess-rating-box">
-              <span className="p3r-chess-crown" aria-hidden="true">♚</span>
+              <span className="p3r-chess-crown" aria-hidden="true">
+                <ArchiveIcon name="award" size={20} />
+              </span>
               <span className="p3r-chess-val">~1350</span>
-              <span className="p3r-chess-label">CHESS.COM RATING</span>
+              <span className="p3r-chess-label">Chess.com rating</span>
             </div>
 
             {/* Description & Strategic Insight */}

@@ -1,5 +1,6 @@
 import { type FC } from 'react';
 import { useAudioContext } from '../../hooks/useAudioContext';
+import { ArchiveIcon } from '../shared/ArchiveIcons';
 import '../../styles/hud.css';
 
 interface SystemGearButtonProps {
@@ -34,7 +35,7 @@ export const SystemGearButton: FC<SystemGearButtonProps> = ({
       title="SYSTEM // Settings & Audio (/system)"
     >
       <span className="p3r-system-gear-icon" aria-hidden="true">
-        &#9881;
+        <ArchiveIcon name="gear" size={16} />
       </span>
       <span className="p3r-system-gear-label">SYSTEM</span>
     </button>

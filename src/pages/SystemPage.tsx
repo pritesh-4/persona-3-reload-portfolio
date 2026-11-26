@@ -1,5 +1,6 @@
 import { useState, useCallback, type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { ArchiveIcon } from '../components/shared/ArchiveIcons';
 import { SYSTEM_INFO } from '../data/systemConfig';
 import { useAudioContext } from '../hooks/useAudioContext';
 import '../styles/pages/system.css';
@@ -224,11 +225,17 @@ export const SystemPage: FC<SystemPageProps> = ({ onNavigate, onBackToMenu }) =>
                 onClick={handleReset}
                 onMouseEnter={() => playSfx('hover')}
               >
-                <span>
-                  {isConfirmingReset
-                    ? '⚠ CLICK AGAIN TO CONFIRM RESTORE'
-                    : '↺ RESTORE FACTORY CONFIGURATION'}
-                </span>
+                {isConfirmingReset ? (
+                  <>
+                    <ArchiveIcon name="alert" size={16} />
+                    <span>Click again to confirm restore</span>
+                  </>
+                ) : (
+                  <>
+                    <ArchiveIcon name="reset" size={16} />
+                    <span>Restore factory defaults</span>
+                  </>
+                )}
               </button>
             </div>
           </div>

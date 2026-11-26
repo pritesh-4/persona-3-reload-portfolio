@@ -47,17 +47,17 @@
 .p3r-back-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 6px;
+  gap: 8px;
+  padding: 4px 8px;
   background: none;
   border: none;
   color: var(--ed-text-2);
   font-family: var(--font-ui);
   font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   cursor: pointer;
-  transition: color 150ms ease;
+  transition: color 150ms var(--ease-out-expo);
   flex-shrink: 0;
 }
 
@@ -76,15 +76,15 @@
 
 .p3r-back-key-tag {
   font-family: var(--font-body);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 1px 4px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
   border: 1px solid var(--ed-divider-strong);
   color: var(--ed-text-2);
   background: rgba(222, 232, 242, 0.04);
   line-height: 1;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 /* Vertical divider separating back action from heading group */
@@ -109,8 +109,8 @@
 .p3r-header-title {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  letter-spacing: 0.05em;
-  font-style: italic;
+  letter-spacing: 0.02em;
+  font-style: normal;
   line-height: 1;
   color: var(--ed-text);
   margin: 0;
@@ -120,25 +120,25 @@
 .p3r-header-id-tag {
   font-family: var(--font-mono, monospace);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--ed-red);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   white-space: nowrap;
 }
 
 .p3r-header-sep {
   font-size: 0.68rem;
   color: var(--ed-blue-muted);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .p3r-header-sublabel {
   font-family: var(--font-body);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--ed-text-2);
-  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -148,7 +148,7 @@
 .p3r-header-nav-pills {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   overflow-x: auto;
   scrollbar-width: none;
   max-width: 680px;
@@ -165,13 +165,13 @@
   padding: 6px 0;
   font-family: var(--font-ui);
   font-size: 0.88rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   color: var(--ed-text-2);
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
   cursor: pointer;
-  transition: color 150ms ease, border-color 150ms ease;
+  transition: color 150ms var(--ease-out-expo), border-color 150ms var(--ease-out-expo);
   white-space: nowrap;
   line-height: 1;
 }

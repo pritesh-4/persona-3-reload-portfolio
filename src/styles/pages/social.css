@@ -50,7 +50,7 @@
   flex: 1 1 0;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #101923 0%, #192a3d 100%);
+  background: radial-gradient(ellipse at 65% 48%, #3c5068 0%, #243447 72%, #182433 100%);
 }
 
 .p3r-social-portrait-img {
@@ -62,7 +62,7 @@
   object-fit: contain;
   object-position: bottom right;
   mix-blend-mode: multiply;
-  opacity: 0.95;
+  opacity: 0.96;
   pointer-events: none;
 }
 
@@ -70,23 +70,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 14px;
+  padding: 8px 16px;
   background: var(--ed-elevated);
   border-top: 1px solid var(--ed-divider);
   font-family: var(--font-body);
-  font-size: 0.6rem;
-  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
   color: var(--ed-text-2);
 }
 
 .p3r-social-portrait-tag {
   color: var(--ed-text-2);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .p3r-social-portrait-arcana {
   color: var(--ed-red);
-  font-weight: 700;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ================================================================
@@ -95,8 +96,8 @@
 .p3r-social-hero-plate {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 6px 0 0;
+  gap: 8px;
+  padding: 4px 0 0;
 }
 
 .p3r-social-hero-meta {
@@ -107,17 +108,18 @@
 
 .p3r-social-hero-tag {
   font-family: var(--font-body);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.28em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   color: var(--ed-text-2);
 }
 
 .p3r-social-hero-heading {
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 4.8vw, 4rem);
-  font-style: italic;
-  letter-spacing: 0.04em;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--ed-text);
   line-height: 1;
   margin: 0;
@@ -139,10 +141,11 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 22px 24px;
+  padding: 24px;
   background: var(--ed-surface);
   border: 1px solid var(--ed-divider);
   border-left: 3px solid var(--ed-red);
+  border-radius: 4px;
   position: relative;
 }
 
@@ -155,11 +158,10 @@
 
 .p3r-email-card-tag {
   font-family: var(--font-body);
-  font-size: 0.58rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.04em;
   color: var(--ed-text-2);
-  text-transform: uppercase;
 }
 
 .p3r-email-card-status {
@@ -167,9 +169,9 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-body);
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--ed-text-2);
 }
 
@@ -218,17 +220,17 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--ed-bg);
   background: var(--ed-text);
   border: 1px solid var(--ed-text);
-  padding: 9px 18px;
+  border-radius: 4px;
+  padding: 10px 18px;
   text-decoration: none;
   cursor: pointer;
-  transition: background 180ms ease, color 180ms ease;
+  transition: background-color 160ms var(--ease-out-expo), border-color 160ms var(--ease-out-expo), color 160ms var(--ease-out-expo);
 }
 
 .p3r-email-send-button:hover {
@@ -247,16 +249,16 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--ed-text);
   background: transparent;
   border: 1px solid var(--ed-divider-strong);
-  padding: 9px 16px;
+  border-radius: 4px;
+  padding: 10px 16px;
   cursor: pointer;
-  transition: background 180ms ease, border-color 180ms ease;
+  transition: background-color 160ms var(--ease-out-expo), border-color 160ms var(--ease-out-expo);
 }
 
 .p3r-email-copy-button:hover {
@@ -270,19 +272,24 @@
 }
 
 .p3r-button-arrow {
-  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
   line-height: 1;
 }
 
 .p3r-social-copy-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono, monospace);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
   color: #8FCDA8;
-  padding: 5px 8px;
+  padding: 8px 12px;
   background: rgba(143, 205, 168, 0.08);
   border: 1px solid rgba(143, 205, 168, 0.25);
-  animation: p3r-toast-in 200ms ease;
+  border-radius: 4px;
+  animation: p3r-toast-in 200ms var(--ease-out-expo);
 }
 
 @keyframes p3r-toast-in {
@@ -302,24 +309,23 @@
 .p3r-social-minimal-channels {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   padding-top: 4px;
 }
 
 .p3r-channels-header {
   display: flex;
   align-items: center;
-  padding-bottom: 6px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--ed-divider);
 }
 
 .p3r-channels-section-label {
   font-family: var(--font-body);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.04em;
   color: var(--ed-text-2);
-  text-transform: uppercase;
 }
 
 .p3r-minimal-links-list {
@@ -332,15 +338,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 10px;
+  padding: 12px;
   text-decoration: none;
   border-bottom: 1px solid var(--ed-divider);
-  transition: background 160ms ease, padding-left 160ms ease;
+  transition: background-color 160ms var(--ease-out-expo);
 }
 
 .p3r-minimal-channel-link:hover {
-  background: rgba(25, 36, 50, 0.4);
-  padding-left: 14px;
+  background: rgba(25, 36, 50, 0.45);
 }
 
 .p3r-minimal-channel-link:focus-visible {

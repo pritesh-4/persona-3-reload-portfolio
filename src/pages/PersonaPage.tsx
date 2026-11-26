@@ -1,5 +1,6 @@
 import { type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { ArchiveIcon } from '../components/shared/ArchiveIcons';
 import { PERSONA_CHARACTERS } from '../config/personaAssets';
 import { PROFILE_DATA } from '../data/profileData';
 import { useAudioContext } from '../hooks/useAudioContext';
@@ -156,7 +157,9 @@ export const PersonaPage: FC<PersonaPageProps> = ({ onNavigate, onBackToMenu }) 
                   <ul className="p3r-interest-items">
                     {card.supportingInfo.map((info, iIdx) => (
                       <li key={iIdx} className="p3r-interest-item">
-                        <span className="p3r-interest-bullet">✦</span>
+                        <span className="p3r-interest-bullet" aria-hidden="true">
+                          <ArchiveIcon name="chevron-right" size={14} />
+                        </span>
                         <span>{info}</span>
                       </li>
                     ))}

@@ -1,5 +1,6 @@
 import { useEffect, useCallback, type FC } from 'react';
 import { useAudioContext } from '../../hooks/useAudioContext';
+import { ArchiveIcon } from '../shared/ArchiveIcons';
 
 /**
  * Fullscreen inspection overlay for QUEST dossier capture galleries.
@@ -88,7 +89,8 @@ export const CaptureLightbox: FC<CaptureLightboxProps> = ({
               onClose();
             }}
           >
-            ✕ ESC
+            <ArchiveIcon name="close" size={14} />
+            <span>ESC</span>
           </button>
         </div>
 

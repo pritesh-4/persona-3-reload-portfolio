@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { ArchiveIcon } from '../components/shared/ArchiveIcons';
 import { PERSONA_CHARACTERS } from '../config/personaAssets';
 import { PROGRESSION_TIMELINE, type ProgressionMilestone } from '../data/experienceData';
 import { PROJECTS_DATA, type ProjectMission, getImplementationBadge } from '../data/projectsData';
@@ -119,9 +120,9 @@ export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => {
                 aria-label="RESUME (opens Google Drive document in new tab)"
               >
                 <span>RESUME</span>
-                <span className="p3r-resume-arrow">↗</span>
+                <ArchiveIcon name="arrow-up-right" size={14} className="p3r-resume-arrow" />
               </a>
-              <span className="p3r-resume-note">VERIFIED CREDENTIALS // OFFICIAL DOSSIER</span>
+              <span className="p3r-resume-note">Official resume document</span>
             </div>
           </div>
 
@@ -189,7 +190,9 @@ export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => {
                       <ul className="p3r-contrib-list">
                         {item.achievements.map((ach, aIdx) => (
                           <li key={aIdx} className="p3r-contrib-item">
-                            <span className="p3r-contrib-bullet">✦</span>
+                            <span className="p3r-contrib-bullet" aria-hidden="true">
+                              <ArchiveIcon name="chevron-right" size={14} />
+                            </span>
                             <span>{ach}</span>
                           </li>
                         ))}
@@ -215,8 +218,8 @@ export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => {
                           onMouseEnter={() => playSfx('hover')}
                           aria-label={`Explore technical dossier for ${item.organization}`}
                         >
-                          <span>EXPLORE PROJECT</span>
-                          <span className="p3r-explore-arrow" aria-hidden="true">↗</span>
+                          <span>Explore project</span>
+                          <ArchiveIcon name="arrow-up-right" size={14} className="p3r-explore-arrow" />
                         </button>
                       </div>
                     )}
@@ -261,7 +264,7 @@ export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => {
                   onClick={handleCloseProjectDossier}
                   aria-label="Close Project Dossier"
                 >
-                  ✕
+                  <ArchiveIcon name="close" size={16} />
                 </button>
               </div>
 
@@ -301,8 +304,8 @@ export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => {
                       rel="noopener noreferrer"
                       className="p3r-dossier-action-btn"
                     >
-                      <span>VIEW CODEBASE</span>
-                      <span>↗</span>
+                      <span>View codebase</span>
+                      <ArchiveIcon name="arrow-up-right" size={14} />
                     </a>
                   )}
                   {activeProject.demoUrl && (
@@ -312,8 +315,8 @@ export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => {
                       rel="noopener noreferrer"
                       className="p3r-dossier-action-btn live"
                     >
-                      <span>LIVE DEMO</span>
-                      <span>↗</span>
+                      <span>Live demo</span>
+                      <ArchiveIcon name="arrow-up-right" size={14} />
                     </a>
                   )}
                 </div>

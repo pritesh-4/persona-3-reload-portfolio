@@ -130,26 +130,17 @@
 .title-prompt-text {
   font-family: var(--font-ui);
   font-size: 16px;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   color: var(--p3r-snow);
   transform: skewX(10deg);
-  animation: p3rPromptGlow 2.4s ease-in-out infinite;
-}
-
-@keyframes p3rPromptGlow {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
 }
 
 .title-prompt-line {
   flex: 1;
-  max-width: 260px;
+  max-width: 240px;
   height: 2px;
-  background: linear-gradient(90deg, var(--p3r-cyan), transparent);
+  background: var(--p3r-cyan);
+  opacity: 0.6;
 }
 
 /* Title Screen Quick Profile Pill */

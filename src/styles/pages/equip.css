@@ -55,23 +55,22 @@
 
 .p3r-edu-tag {
   font-family: var(--font-body);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--ed-text-2);
-  text-transform: uppercase;
 }
 
 .p3r-edu-status-badge {
   font-family: var(--font-body);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: #8FCDA8;
   background: rgba(143, 205, 168, 0.08);
   border: 1px solid rgba(143, 205, 168, 0.25);
+  border-radius: 4px;
   padding: 2px 8px;
-  text-transform: uppercase;
 }
 
 .p3r-edu-title-row {
@@ -84,8 +83,9 @@
 .p3r-edu-degree {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 3.8vw, 3.2rem);
-  font-style: italic;
-  letter-spacing: 0.04em;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--ed-text);
   line-height: 1;
   margin: 0;
@@ -93,13 +93,13 @@
 
 .p3r-edu-tier-pill {
   font-family: var(--font-body);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--ed-cyan);
-  text-transform: uppercase;
   border: 1px solid var(--ed-divider-strong);
-  padding: 3px 8px;
+  border-radius: 4px;
+  padding: 4px 10px;
   background: var(--ed-elevated);
 }
 
@@ -195,7 +195,7 @@
   flex: 1 1 0;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #101923 0%, #192a3d 100%);
+  background: radial-gradient(ellipse at 65% 48%, #3c5068 0%, #243447 72%, #182433 100%);
 }
 
 .p3r-edu-portrait-img {
@@ -261,8 +261,9 @@
 .p3r-journey-header h2 {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  letter-spacing: 0.06em;
-  font-style: italic;
+  letter-spacing: 0.02em;
+  font-style: normal;
+  font-weight: 400;
   color: var(--ed-text);
   margin: 0;
   line-height: 1;
@@ -270,9 +271,10 @@
 
 .p3r-journey-count {
   font-family: var(--font-body);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
   color: var(--ed-cyan);
 }
 
