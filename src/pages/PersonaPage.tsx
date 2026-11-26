@@ -71,8 +71,10 @@ export const PersonaPage: FC<PersonaPageProps> = ({ onNavigate, onBackToMenu }) 
               />
               <div className="p3r-portrait-inset-badge">
                 <img
-                  src="/assets/profile/pritesh-profile.webp"
+                  src="/assets/profile/pritesh-profile-inset.webp"
                   alt="Pritesh Kumar Jena"
+                  width={36}
+                  height={44}
                   className="p3r-portrait-inset-photo"
                   decoding="async"
                 />
