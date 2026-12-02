@@ -19,7 +19,7 @@ CI (`.github/workflows/deploy.yml`) runs in this exact order: `lint → type-che
 
 `scripts/run-tests.mjs` asserts on raw file contents — no framework. It fails the build if you:
 
-- Rename/remove assets under `public/assets/persona3/` (it checks exact filenames and minimum file sizes, including the 10 character WebPs, key backgrounds, and all 6 WAVs; `bgm/colour-your-night.mp3` is gitignored and validated only when present on disk).
+- Rename/remove assets under `public/assets/persona3/` (it checks exact filenames and minimum file sizes, including the 10 character WebPs, key backgrounds, all 6 WAVs, and `bgm/colour-your-night.mp3`).
 - Change repo URLs in `src/data/projectsData.ts`, or drop below 7 `quest-*` ids there (ids are intentionally non-contiguous: quest-01…05, quest-08, quest-09).
 - Change route paths in `src/data/menuConfig.ts` or `src/App.tsx`.
 - Change SEO meta in `index.html`, the SPA rewrite/`immutable` cache rule in `vercel.json`, or the `node-version: 22` / lint / type-check steps in `deploy.yml`.
@@ -60,5 +60,5 @@ This portfolio represents a real person: an undergraduate at NIT Rourkela. Never
 
 ## Docs & quirks
 
-- Documentation lives in `README.md`, `AGENTS.md`, and `docs/` (`INDEX.md`, `ARCHITECTURE.md`, `ASSET_MANAGEMENT.md`), all using relative repository links.
+- Real documentation lives in `docs/` (`INDEX.md`, `ARCHITECTURE.md`, `ASSET_MANAGEMENT.md`). README links to several release/QA reports that are **not present in the repo** — don't chase those links; check `docs/` instead.
 - `scripts/capture-viewports.mjs` and friends are ad-hoc Playwright screenshot tools; Playwright is not a dependency of this repo (the old workflow set `NODE_PATH` to a sibling project's `node_modules`). Skip them unless asked to update `screenshots/`.
