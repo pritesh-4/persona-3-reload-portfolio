@@ -41,6 +41,6 @@ export const SYSTEM_INFO = {
   engine: 'React 19 + Vite 8 + Framer Motion',
   developer: 'Pritesh Kumar Jena',
   legalNotice: 'Persona 3 Reload and related trademarks, artwork, and audio cues are intellectual property of SEGA / ATLUS. This portfolio is an independent non-commercial personal tribute demonstrating frontend engineering capabilities.',
-  audioSpecs: '16-bit 44.1kHz Stereo PCM'
+  audioSpecs: 'Web Audio / HTMLAudio (22.05 kHz 16-bit WAV fallback)'
 };
 

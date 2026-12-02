@@ -1,6 +1,7 @@
 import { useEffect, useCallback, type FC } from 'react';
 import { DEVELOPER_STATUS } from '../../data/developerStatusData';
 import { useAudioContext } from '../../hooks/useAudioContext';
+import { ArchiveIcon } from '../shared/ArchiveIcons';
 import '../../styles/hud.css';
 
 interface DeveloperStatusPanelProps {
@@ -74,7 +75,8 @@ export const DeveloperStatusPanel: FC<DeveloperStatusPanelProps> = ({
             onClick={handleClose}
             aria-label="Close Developer Status Terminal"
           >
-            ✕ ESC
+            <ArchiveIcon name="close" size={14} />
+            <span>ESC</span>
           </button>
         </div>
 
@@ -100,7 +102,8 @@ export const DeveloperStatusPanel: FC<DeveloperStatusPanelProps> = ({
                     className="p3r-status-proj-link"
                     onClick={() => handleNavigateProject(DEVELOPER_STATUS.currentlyBuilding.missionId)}
                   >
-                    OPEN MISSION DOSSIER ↗
+                    <span>Open mission dossier</span>
+                    <ArchiveIcon name="arrow-up-right" size={14} />
                   </button>
                 )}
               </div>

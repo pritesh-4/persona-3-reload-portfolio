@@ -175,6 +175,15 @@ export const PERSONA_BACKGROUNDS: Record<string, PersonaBackground> = {
     height: 720,
     role: 'Cast Overview Backdrop',
     rightsStatus: 'reference-only'
+  },
+  titleComposition: {
+    id: 'titleComposition',
+    name: 'Persona 3 Reload Title Screen Moonlit Window',
+    path: '/assets/persona3/backgrounds/title/title-screen-composition.jpg',
+    width: 1280,
+    height: 720,
+    role: 'Architectural Window & Full Moon Composition',
+    rightsStatus: 'reference-only'
   }
 };
 
@@ -202,8 +211,20 @@ export const PERSONA_AUDIO = {
       fallbackPath: '/assets/persona3/audio/bgm/bgm-ambient-test.wav',
       durationSeconds: 228,
       loop: true,
-      rightsStatus: 'local-asset-required',
-      note: 'Primary startup soundtrack. Requires locally hosted authorized MP3 at public/assets/persona3/audio/bgm/colour-your-night.mp3'
+      rightsStatus: 'optional-local-asset',
+      note: 'Optional local startup track. Automatically falls back to the original synthesized ambient track when omitted.'
+    } as PersonaBgmTrack,
+    fallback: {
+      id: 'ambient-test-bed',
+      name: 'Midnight Ambient Loop (Original Synth)',
+      artist: 'Original Procedural Synthesis',
+      album: 'Portfolio Ambient Audio Suite',
+      path: '/assets/persona3/audio/bgm/bgm-ambient-test.wav',
+      fallbackPath: '/assets/persona3/audio/bgm/bgm-ambient-test.wav',
+      durationSeconds: 24,
+      loop: true,
+      rightsStatus: 'approved-for-website-use',
+      note: 'Original procedural ambient chord progression played when the optional external OST file is not present.'
     } as PersonaBgmTrack
   },
   sfx: {

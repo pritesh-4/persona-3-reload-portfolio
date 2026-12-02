@@ -1,5 +1,6 @@
 import { useState, useCallback, type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { ArchiveIcon } from '../components/shared/ArchiveIcons';
 import { SYSTEM_INFO } from '../data/systemConfig';
 import { useAudioContext } from '../hooks/useAudioContext';
 import '../styles/pages/system.css';
@@ -63,17 +64,18 @@ export const SystemPage: FC<SystemPageProps> = ({ onNavigate, onBackToMenu }) =>
                 AUDIO CALIBRATION
               </h2>
 
-              {/* Primary Soundtrack Status */}
+              {/* Active Soundtrack Status */}
               <div className="p3r-config-row">
                 <div className="p3r-config-meta">
-                  <span className="p3r-config-name">PRIMARY SOUNDTRACK</span>
+                  <span className="p3r-config-name">BACKGROUND SOUNDTRACK</span>
                   <span className="p3r-config-desc">
                     <b>{trackInfo.name}</b> &bull; {trackInfo.artist}
+                    {trackInfo.errorMessage ? ` — ${trackInfo.errorMessage}` : ''}
                   </span>
                 </div>
                 <div className="p3r-config-control">
                   <span className={`p3r-audio-status-pill ${trackInfo.isFallback ? 'fallback' : 'verified'}`}>
-                    {trackInfo.isFallback ? 'PROCEDURAL SYNTH' : 'OFFICIAL OST'}
+                    {trackInfo.isFallback ? 'ORIGINAL AMBIENT' : 'LOCAL OST'}
                   </span>
                 </div>
               </div>
@@ -223,11 +225,17 @@ export const SystemPage: FC<SystemPageProps> = ({ onNavigate, onBackToMenu }) =>
                 onClick={handleReset}
                 onMouseEnter={() => playSfx('hover')}
               >
-                <span>
-                  {isConfirmingReset
-                    ? '⚠ CLICK AGAIN TO CONFIRM RESTORE'
-                    : '↺ RESTORE FACTORY CONFIGURATION'}
-                </span>
+                {isConfirmingReset ? (
+                  <>
+                    <ArchiveIcon name="alert" size={16} />
+                    <span>Click again to confirm restore</span>
+                  </>
+                ) : (
+                  <>
+                    <ArchiveIcon name="reset" size={16} />
+                    <span>Restore factory defaults</span>
+                  </>
+                )}
               </button>
             </div>
           </div>

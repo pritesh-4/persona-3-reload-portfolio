@@ -18,9 +18,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: 
-    radial-gradient(ellipse at 30% 40%, rgba(0, 100, 255, 0.08) 0%, transparent 60%),
-    radial-gradient(ellipse at 70% 60%, rgba(0, 212, 255, 0.05) 0%, transparent 60%);
+  background: var(--p3r-ink);
   pointer-events: none;
 }
 
@@ -97,7 +95,7 @@
 
 .boot-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--p3r-cyan), var(--p3r-royal));
+  background: var(--p3r-cyan);
   border-radius: 2px;
   transition: width 220ms var(--ease-out-expo);
 }

@@ -6,32 +6,33 @@ Welcome to the documentation hub for the **Persona 3 Reload Portfolio** project.
 
 ## 1. Primary Documentation Hub
 
-| Document | Purpose | Target Audience |
-|---|---|---|
-| [`/README.md`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/README.md) | Project overview, features, installation & quick start guide | Everyone &bull; Developers &bull; Visitors |
-| [`/AGENT.md`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/AGENT.md) | AI Agent operational manual, coding rules, directory map & conventions | AI Coding Assistants &bull; Maintainers |
-| [`docs/ARCHITECTURE.md`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/docs/ARCHITECTURE.md) | System architecture, state machine, curve math & component hierarchy | Frontend Engineers &bull; UI Architects |
-| [`docs/ASSET_MANAGEMENT.md`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/docs/ASSET_MANAGEMENT.md) | Asset provenance, download scripts, copyright clearance & audio policy | Asset Pipeline Engineers &bull; Legal |
-| [`/ASSET_VALIDATION_REPORT.md`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/ASSET_VALIDATION_REPORT.md) | Automated binary verification report for all 44 physical media assets | Pipeline Verification &bull; QA |
+| Document                                                                                       | Purpose                                                                 | Target Audience                            |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------ |
+| [`/README.md`](../README.md)                                                                   | Project overview, features, installation & quick start guide            | Everyone &bull; Developers &bull; Visitors |
+| [`/AGENTS.md`](../AGENTS.md)                                                                   | AI Agent operational manual, coding rules, directory map & conventions  | AI Coding Assistants &bull; Maintainers    |
+| [`docs/ARCHITECTURE.md`](./ARCHITECTURE.md)                                                    | System architecture, state machine, curve math & component hierarchy    | Frontend Engineers &bull; UI Architects    |
+| [`docs/ASSET_MANAGEMENT.md`](./ASSET_MANAGEMENT.md)                                            | Asset provenance, acquisition notes, copyright clearance & audio policy | Asset Pipeline Engineers &bull; Legal      |
+| [`docs/REVIEW_PASS_REPORT.md`](./REVIEW_PASS_REPORT.md)                                        | Engineering review pass changes, test evidence & decision proposals     | Maintainers &bull; Portfolio Owner         |
+| [`ASSET_VALIDATION_REPORT.md`](../public/assets/persona3/manifests/ASSET_VALIDATION_REPORT.md) | Automated binary verification report for bundled physical media assets  | Pipeline Verification &bull; QA            |
 
 ---
 
 ## 2. Media Manifests & Rights Registers
 
-All production media is stored locally in [`public/assets/persona3/`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/public/assets/persona3).
+All production media is stored locally in [`public/assets/persona3/`](../public/assets/persona3/).
 
-| Manifest File | Format | Description |
-|---|---|---|
-| [`public/assets/persona3/manifests/assets.json`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/public/assets/persona3/manifests/assets.json) | JSON | Machine-readable registry of all characters, backgrounds, and audio files |
-| [`public/assets/persona3/manifests/asset-inventory.csv`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/public/assets/persona3/manifests/asset-inventory.csv) | CSV | Spreadsheet inventory recording byte sizes, resolutions, formats, and URLs |
-| [`public/assets/persona3/manifests/rights-register.md`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/public/assets/persona3/manifests/rights-register.md) | Markdown | Intellectual property ownership, SEGA guidelines, and usage boundaries |
-| [`public/assets/persona3/asset-gallery.html`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/public/assets/persona3/asset-gallery.html) | HTML | Live media browser for inspecting all acquired artwork and audio in browser |
+| Manifest File                                                                                                     | Format   | Description                                                                 |
+| ----------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------- |
+| [`public/assets/persona3/manifests/assets.json`](../public/assets/persona3/manifests/assets.json)                 | JSON     | Machine-readable registry of all characters, backgrounds, and audio files   |
+| [`public/assets/persona3/manifests/asset-inventory.csv`](../public/assets/persona3/manifests/asset-inventory.csv) | CSV      | Spreadsheet inventory recording byte sizes, resolutions, formats, and URLs  |
+| [`public/assets/persona3/manifests/rights-register.md`](../public/assets/persona3/manifests/rights-register.md)   | Markdown | Intellectual property ownership, SEGA guidelines, and usage boundaries      |
+| [`public/assets/persona3/asset-gallery.html`](../public/assets/persona3/asset-gallery.html)                       | HTML     | Live media browser for inspecting all acquired artwork and audio in browser |
 
 ---
 
 ## 3. Original Design Archive (`Design/`)
 
-The [`Design/`](file:///c:/Users/HP/Documents/c_programm/Projects/Persona_port/Design) folder contains the initial planning kit and handoff specifications:
+The [`Design/`](../Design/) folder contains the initial planning kit and handoff specifications:
 
 - **`Design/IMPLEMENTATION_BLUEPRINT.md`**: Master blueprint detailing design rules, component architecture, and acceptance criteria.
 - **`Design/ARC_AND_SCENE_PLAN.md`**: Geometric specification of the quadratic Bézier arc navigation curve and wallpaper policy.
@@ -48,4 +49,3 @@ All application screens and responsive states are validated with automated end-t
 
 - **Route Coverage**: Boot sequence, Title screen, Main menu, Persona, Skill, Equip (Timeline & Loadout), Stats, Quest, Item, Social Link, System, and 404 Anomaly.
 - **Git Hygiene**: Local temporary test screenshots are gitignored under `screenshots/` to prevent repository bloat and ensure fast deployment.
-

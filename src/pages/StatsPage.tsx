@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { ArchiveIcon } from '../components/shared/ArchiveIcons';
 import {
   CHARACTER_ATTRIBUTES,
   type CharacterAttribute,
@@ -51,7 +52,7 @@ const BENCHMARK_FALLBACK_STATS: StatsState = {
   forksCount: 2,
   isCached: true,
   cacheSource: 'BENCHMARK',
-  cachedTimestamp: 'OCTOBER 2026 (BENCHMARK ARCHIVE)',
+  cachedTimestamp: 'Oct 2026',
   repos: [
     {
       id: 1,
@@ -186,10 +187,6 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
         const headers: HeadersInit = {
           Accept: 'application/vnd.github.v3+json',
         };
-        const token = import.meta.env.VITE_GITHUB_TOKEN;
-        if (token) {
-          headers['Authorization'] = `Bearer ${token}`;
-        }
 
         const userRes = await fetch('https://api.github.com/users/pritesh-4', { headers });
         if (!userRes.ok) throw new Error(`User API HTTP ${userRes.status}`);
@@ -355,7 +352,7 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
               className={`p3r-stats-tab-btn ${activeTab === 'TELEMETRY' ? 'active' : ''}`}
               onClick={() => handleTabChange('TELEMETRY')}
             >
-              <span>TELEMETRY &amp; GITHUB STATUS</span>
+              <span>Telemetry &amp; GitHub Status</span>
             </button>
             <button
               type="button"
@@ -364,7 +361,7 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
               className={`p3r-stats-tab-btn ${activeTab === 'CALENDAR' ? 'active' : ''}`}
               onClick={() => handleTabChange('CALENDAR')}
             >
-              <span>DEVELOPMENT CALENDAR</span>
+              <span>Development Calendar</span>
             </button>
           </div>
 
@@ -372,19 +369,19 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
           <div className="p3r-telemetry-badge-box">
             {stats.loading ? (
               <span className="p3r-stat-status-pill loading">
-                <span className="p3r-status-dot pulsing" aria-hidden="true" /> CONNECTING TO GITHUB TELEMETRY...
+                <span className="p3r-status-dot" aria-hidden="true" /> Connecting to GitHub
               </span>
             ) : stats.cacheSource === 'LIVE' ? (
               <span className="p3r-stat-status-pill live">
-                <span className="p3r-status-dot active" aria-hidden="true" /> LIVE TELEMETRY // @pritesh-4 (FETCHED: {stats.cachedTimestamp})
+                <span className="p3r-status-dot active" aria-hidden="true" /> Live Telemetry · @pritesh-4 · {stats.cachedTimestamp}
               </span>
             ) : stats.cacheSource === 'LOCAL_CACHE' ? (
               <span className="p3r-stat-status-pill cached">
-                <span className="p3r-status-dot warning" aria-hidden="true" /> CACHED TELEMETRY // LOCAL STORAGE (UPDATED: {stats.cachedTimestamp})
+                <span className="p3r-status-dot warning" aria-hidden="true" /> Cached Telemetry · {stats.cachedTimestamp}
               </span>
             ) : (
               <span className="p3r-stat-status-pill cached">
-                <span className="p3r-status-dot warning" aria-hidden="true" /> ARCHIVAL BENCHMARK ({stats.cachedTimestamp || 'OCTOBER 2026'})
+                <span className="p3r-status-dot warning" aria-hidden="true" /> Archival Benchmark · {stats.cachedTimestamp || 'Oct 2026'}
               </span>
             )}
           </div>
@@ -398,35 +395,35 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
             {/* Top Stat Numerals Bar */}
             <div className="p3r-metric-numerals-strip">
               <div className="p3r-numeral-plate">
-                <span className="p3r-numeral-tag">PUBLIC REPOSITORIES</span>
+                <span className="p3r-numeral-tag">Public Repositories</span>
                 <span className="p3r-numeral-val">{stats.publicRepos}</span>
-                <span className="p3r-numeral-sub">VERIFIED PUBLIC REPOS</span>
+                <span className="p3r-numeral-sub">GitHub account total</span>
               </div>
               <div className="p3r-numeral-plate">
-                <span className="p3r-numeral-tag">COMMUNITY NETWORK</span>
+                <span className="p3r-numeral-tag">Community Network</span>
                 <span className="p3r-numeral-val">
                   {stats.followers}
                   <span className="p3r-numeral-inline-sub"> / {stats.following}</span>
                 </span>
-                <span className="p3r-numeral-sub">FOLLOWERS &amp; FOLLOWING</span>
+                <span className="p3r-numeral-sub">Followers · Following</span>
               </div>
               <div className="p3r-numeral-plate">
-                <span className="p3r-numeral-tag">STARS COLLECTED</span>
+                <span className="p3r-numeral-tag">Stars Collected</span>
                 <span className="p3r-numeral-val">{stats.starsCount}</span>
-                <span className="p3r-numeral-sub">COMMUNITY APPRECIATION</span>
+                <span className="p3r-numeral-sub">Across public repos</span>
               </div>
               <div className="p3r-numeral-plate">
-                <span className="p3r-numeral-tag">TOTAL FORKS</span>
+                <span className="p3r-numeral-tag">Total Forks</span>
                 <span className="p3r-numeral-val">{stats.forksCount}</span>
-                <span className="p3r-numeral-sub">COLLABORATIVE FORKS</span>
+                <span className="p3r-numeral-sub">Community forks</span>
               </div>
             </div>
 
             {/* Language Distribution Bar */}
             <div className="p3r-lang-distribution-plate">
               <div className="p3r-lang-head">
-                <span className="p3r-lang-label">LANGUAGE DISTRIBUTION PROFILE</span>
-                <span className="p3r-lang-meta">DERIVED FROM REPOSITORY CODEBASE BYTE COUNTS</span>
+                <span className="p3r-lang-label">Language Distribution</span>
+                <span className="p3r-lang-meta">Calculated from repository codebase byte counts</span>
               </div>
 
               <div className="p3r-lang-bar-track">
@@ -459,14 +456,15 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
               {/* Repositories Activity Index */}
               <section className="p3r-repos-column">
                 <div className="p3r-section-header-row">
-                  <h3 className="p3r-sec-title">ACTIVE REPOSITORY ARCHIVE</h3>
+                  <h3 className="p3r-sec-title">Recent Repositories</h3>
                   <a
                     href="https://github.com/pritesh-4"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p3r-gh-profile-link"
                   >
-                    VIEW ALL ON GITHUB ↗
+                    <span>View all on GitHub</span>
+                    <ArchiveIcon name="arrow-up-right" size={14} />
                   </a>
                 </div>
 
@@ -490,9 +488,15 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
                         {repo.description || 'Public software engineering repository.'}
                       </p>
                       <div className="p3r-repo-meta">
-                        <span>★ {repo.stargazers_count}</span>
-                        <span>⑂ {repo.forks_count}</span>
-                        <span>UPDATED: {repo.updated_at.slice(0, 10)}</span>
+                        <span className="p3r-repo-meta-item">
+                          <ArchiveIcon name="star" size={14} />
+                          <span>{repo.stargazers_count}</span>
+                        </span>
+                        <span className="p3r-repo-meta-item">
+                          <ArchiveIcon name="fork" size={14} />
+                          <span>{repo.forks_count}</span>
+                        </span>
+                        <span>Updated {repo.updated_at.slice(0, 10)}</span>
                       </div>
                     </a>
                   ))}
@@ -502,8 +506,8 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
               {/* Technical Domain Focus Areas (Evidence-based, no fake S-rank) */}
               <aside className="p3r-focus-column">
                 <div className="p3r-section-header-row">
-                  <h3 className="p3r-sec-title">TECHNICAL DOMAIN FOCUS</h3>
-                  <span className="p3r-sec-sub">EVIDENCE-BACKED COMPETENCIES</span>
+                  <h3 className="p3r-sec-title">Technical Domain Focus</h3>
+                  <span className="p3r-sec-sub">Evidence-backed competencies</span>
                 </div>
 
                 <div className="p3r-focus-tabs-row">

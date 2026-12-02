@@ -76,8 +76,15 @@ expectedAudio.forEach((snd) => {
 });
 
 const primaryBgm = path.join(publicAssets, 'audio', 'bgm', 'colour-your-night.mp3');
-const hasPrimaryBgm = fs.existsSync(primaryBgm) && fs.statSync(primaryBgm).size > 1000000;
-assert(`Primary OST soundtrack present & valid: bgm/colour-your-night.mp3 (${(fs.statSync(primaryBgm).size / (1024 * 1024)).toFixed(2)} MB)`, hasPrimaryBgm);
+if (fs.existsSync(primaryBgm)) {
+  const hasPrimaryBgm = fs.statSync(primaryBgm).size > 1000000;
+  assert(`Optional local OST soundtrack valid when present: bgm/colour-your-night.mp3 (${(fs.statSync(primaryBgm).size / (1024 * 1024)).toFixed(2)} MB)`, hasPrimaryBgm);
+} else {
+  assert('Optional local OST soundtrack absent (gitignored); fallback bgm-ambient-test.wav available', true);
+}
+
+const ogImagePath = path.join(rootDir, 'public', 'og-image.png');
+assert('Original social share image public/og-image.png present & valid', fs.existsSync(ogImagePath) && fs.statSync(ogImagePath).size > 10000);
 
 // 2. Data Integrity & Content Ground Truth
 console.log('\n[2/4] Verifying Data Model Contracts & Content Truth...');
@@ -116,11 +123,14 @@ assert('Social Links contain authentic email terminal', socialFile.includes('pri
 assert('Social Links contain authentic LinkedIn URL', socialFile.includes('https://www.linkedin.com/in/pritesh-jena'));
 
 const menuFile = fs.readFileSync(path.join(rootDir, 'src', 'data', 'menuConfig.ts'), 'utf8');
-const canonicalMenuRoutes = ['/about', '/tools', '/resume', '/stats', '/projects', '/contact', '/system'];
+const canonicalMenuRoutes = ['/about', '/tools', '/resume', '/experience', '/projects', '/stats', '/contact', '/system'];
 canonicalMenuRoutes.forEach((route) => {
   assert(`Menu config routes to ${route}`, menuFile.includes(`'${route}'`) || menuFile.includes(`"${route}"`));
 });
-assert('Menu config defines exactly 7 canonical destinations', (menuFile.match(/id:\s*['"][a-z0-9_-]+['"]/g) || []).length === 7);
+assert('Menu config defines 8 canonical destinations (7 arc plates + SYSTEM HUD shortcut)', (menuFile.match(/id:\s*['"][a-z0-9_-]+['"]/g) || []).length === 8);
+
+const menuArtFile = fs.readFileSync(path.join(rootDir, 'src', 'config', 'menuArtConfig.ts'), 'utf8');
+assert('Menu art config defines dedicated artwork mapping for QUEST (junpei)', menuArtFile.includes("id: 'quest'") && menuArtFile.includes("characterId: 'junpei'"));
 
 // 3. Routing & Structural Component Integrity
 console.log('\n[3/4] Verifying Application Route Tree & Layout Contracts...');
@@ -154,6 +164,17 @@ const workflowYml = fs.readFileSync(path.join(rootDir, '.github', 'workflows', '
 assert('GitHub Actions workflow runs on ubuntu-latest with Node 22', workflowYml.includes('node-version: 22'));
 assert('GitHub Actions workflow includes lint step', workflowYml.includes('npm run lint'));
 assert('GitHub Actions workflow includes type-check step', workflowYml.includes('npm run type-check'));
+
+const sitemapXml = fs.readFileSync(path.join(rootDir, 'public', 'sitemap.xml'), 'utf8');
+const robotsTxt = fs.readFileSync(path.join(rootDir, 'public', 'robots.txt'), 'utf8');
+assert('sitemap.xml uses canonical persona-3-reload-portfolio path and excludes /skills',
+  sitemapXml.includes('https://pritesh-4.github.io/persona-3-reload-portfolio/experience') &&
+  sitemapXml.includes('https://pritesh-4.github.io/persona-3-reload-portfolio/recruiter') &&
+  sitemapXml.includes('https://pritesh-4.github.io/persona-3-reload-portfolio/tools') &&
+  !sitemapXml.includes('Person-3-Reload-Portfolio') &&
+  !sitemapXml.includes('/skills'));
+assert('robots.txt uses canonical persona-3-reload-portfolio sitemap URL',
+  robotsTxt.includes('https://pritesh-4.github.io/persona-3-reload-portfolio/sitemap.xml'));
 
 console.log('\n============================================================');
 console.log(`  TEST RESULTS: ${passedTests}/${totalTests} PASSED (${failedTests} FAILED)`);

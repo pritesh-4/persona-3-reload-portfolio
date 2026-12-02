@@ -37,7 +37,7 @@ Defined in `src/App.tsx` (single state machine, no router config file):
 
 ## Audio
 
-- Primary BGM: locally hosted authorized MP3 `colour-your-night.mp3`. `AudioProvider` detects a missing file at runtime and falls back to `bgm-ambient-test.wav` — this fallback path is a feature, don't remove it.
+- Primary BGM: optional locally hosted `colour-your-night.mp3` (gitignored; never committed). `AudioProvider` detects a missing file at runtime, switches cleanly to `bgm-ambient-test.wav`, and updates displayed track metadata to reflect the original procedural ambient loop — keep this fallback path intact.
 - 5 UI SFX WAVs (`hover`, `select`, `confirm`, `back`, `transition`) played through the singleton audio pool in `src/context/AudioProvider.tsx` with throttles: hover ≥ 70ms, select ≥ 45ms between plays.
 - Audio must only start after an intentional user gesture (Enter on the Title Screen) — never attempt audible autoplay on load.
 
@@ -52,7 +52,7 @@ Defined in `src/App.tsx` (single state machine, no router config file):
 
 - GitHub Pages auto-deploys on push to `main` via Actions. Build base path is relative (`VITE_BASE_PATH=./` in CI, default `'./'` in `vite.config.ts`) so it works on subpaths and root domains.
 - SPA fallbacks for non-GitHub hosts: `vercel.json`, `public/_redirects` (Netlify/Cloudflare), `public/404.html` (GH Pages trick). Keep all three in sync when adding routes.
-- `VITE_GITHUB_TOKEN` (optional, from `.env.example`) raises the GitHub API rate limit used by `/stats`; without it, StatsPage uses its fallback cache.
+- GitHub telemetry in `StatsPage.tsx` uses unauthenticated public GitHub REST API requests paired with a 30-minute `localStorage` cache and static benchmark fallback — never put tokens into `VITE_*` client env variables.
 
 ## Content integrity (non-negotiable)
 

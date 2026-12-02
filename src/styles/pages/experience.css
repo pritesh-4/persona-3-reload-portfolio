@@ -62,7 +62,7 @@
   flex: 1 1 0;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #101923 0%, #192a3d 100%);
+  background: radial-gradient(ellipse at 65% 48%, #3c5068 0%, #243447 72%, #182433 100%);
 }
 
 .p3r-exp-portrait-img {
@@ -74,7 +74,7 @@
   object-fit: contain;
   object-position: bottom right;
   mix-blend-mode: multiply;
-  opacity: 0.95;
+  opacity: 0.96;
   pointer-events: none;
 }
 
@@ -82,23 +82,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 12px;
+  padding: 8px 12px;
   background: var(--ed-elevated);
   border-top: 1px solid var(--ed-divider);
   font-family: var(--font-body);
-  font-size: 0.58rem;
-  letter-spacing: 0.14em;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
   color: var(--ed-text-2);
 }
 
 .p3r-exp-portrait-tag {
   color: var(--ed-text-2);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .p3r-exp-portrait-arcana {
   color: var(--ed-red);
-  font-weight: 700;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .p3r-exp-hero-top {
@@ -109,9 +110,9 @@
 
 .p3r-exp-hero-tag {
   font-family: var(--font-body);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   color: var(--ed-text-2);
 }
 
@@ -124,15 +125,16 @@
 .p3r-exp-hero-title-row {
   display: flex;
   align-items: baseline;
-  gap: 18px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
 .p3r-exp-hero-title {
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 4.6vw, 4rem);
-  font-style: italic;
-  letter-spacing: 0.04em;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   line-height: 1;
   color: var(--ed-text);
   margin: 0;
@@ -140,9 +142,9 @@
 
 .p3r-exp-hero-sub {
   font-family: var(--font-body);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   color: var(--ed-text-2);
 }
 
@@ -155,26 +157,27 @@
   margin: 0;
 }
 
-/* Section jump index — quiet anchor rail */
+/* Section jump index — single-row anchor rail on desktop */
 .p3r-exp-section-index {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 22px;
+  gap: 8px 16px;
   margin-top: 8px;
-  padding-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--ed-divider);
 }
 
 .p3r-exp-nav-anchor {
   display: inline-flex;
   align-items: baseline;
-  gap: 7px;
-  padding: 3px 0;
+  gap: 6px;
+  padding: 4px 0;
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
   color: var(--ed-text-2);
-  transition: color 160ms ease, border-color 160ms ease;
+  white-space: nowrap;
+  transition: color 160ms var(--ease-out-expo), border-color 160ms var(--ease-out-expo);
 }
 
 .p3r-exp-nav-anchor > * {
@@ -184,16 +187,16 @@
 .p3r-exp-nav-num {
   font-family: var(--font-display);
   font-size: 0.82rem;
-  font-style: italic;
-  color: var(--ed-blue-muted);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--ed-cyan);
 }
 
 .p3r-exp-nav-label {
   font-family: var(--font-body);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
 }
 
 .p3r-exp-nav-anchor:hover {

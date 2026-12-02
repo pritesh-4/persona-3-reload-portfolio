@@ -130,26 +130,81 @@
 .title-prompt-text {
   font-family: var(--font-ui);
   font-size: 16px;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   color: var(--p3r-snow);
   transform: skewX(10deg);
-  animation: p3rPromptGlow 2.4s ease-in-out infinite;
-}
-
-@keyframes p3rPromptGlow {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
 }
 
 .title-prompt-line {
   flex: 1;
-  max-width: 260px;
+  max-width: 240px;
   height: 2px;
-  background: linear-gradient(90deg, var(--p3r-cyan), transparent);
+  background: var(--p3r-cyan);
+  opacity: 0.6;
+}
+
+/* Title Screen Quick Profile Pill */
+.title-quick-profile-wrap {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.title-quick-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  background: rgba(6, 19, 33, 0.85);
+  border: 1px solid var(--p3r-panel-border);
+  border-left: 3px solid var(--p3r-red);
+  color: var(--p3r-ice);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  transform: skewX(-10deg);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.title-quick-profile-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transform: skewX(10deg);
+}
+
+.title-quick-keycap {
+  padding: 2px 6px;
+  background: var(--p3r-snow);
+  color: var(--p3r-ink);
+  border-radius: 2px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.title-quick-label {
+  color: var(--p3r-snow);
+}
+
+.title-quick-sub {
+  color: var(--p3r-mist);
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.title-quick-arrow {
+  color: var(--p3r-cyan);
+}
+
+.title-quick-profile-btn:hover {
+  background: var(--p3r-navy);
+  border-color: var(--p3r-cyan);
+  color: var(--p3r-snow);
 }
 
 /* Subtle CD Music Identity on Title Screen */
@@ -171,6 +226,14 @@
   
   .title-prompt {
     justify-content: center;
+  }
+
+  .title-quick-profile-wrap {
+    justify-content: center;
+  }
+
+  .title-quick-sub {
+    display: none;
   }
 
   .title-prompt-line {

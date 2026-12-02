@@ -1,5 +1,7 @@
 import { type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { ArchiveIcon } from '../components/shared/ArchiveIcons';
+import { PERSONA_CHARACTERS } from '../config/personaAssets';
 import { PROFILE_DATA } from '../data/profileData';
 import { useAudioContext } from '../hooks/useAudioContext';
 import '../styles/pages/persona.css';
@@ -63,15 +65,19 @@ export const PersonaPage: FC<PersonaPageProps> = ({ onNavigate, onBackToMenu }) 
           <div className="p3r-persona-hero-portrait-card" aria-label="Personnel Portrait Composition">
             <div className="p3r-portrait-frame">
               <img
-                src="/assets/persona3/characters/makoto-yuki.webp"
+                src={PERSONA_CHARACTERS.makoto.path}
                 alt="Makoto Yuki — S.E.E.S. Leader"
                 className="p3r-portrait-char-art"
+                decoding="async"
               />
               <div className="p3r-portrait-inset-badge">
                 <img
-                  src="/assets/profile/pritesh-profile.webp"
+                  src="/assets/profile/pritesh-profile-inset.webp"
                   alt="Pritesh Kumar Jena"
+                  width={36}
+                  height={44}
                   className="p3r-portrait-inset-photo"
+                  decoding="async"
                 />
                 <div className="p3r-portrait-inset-meta">
                   <span className="p3r-portrait-inset-tag">VERIFIED RECORD</span>
@@ -151,7 +157,9 @@ export const PersonaPage: FC<PersonaPageProps> = ({ onNavigate, onBackToMenu }) 
                   <ul className="p3r-interest-items">
                     {card.supportingInfo.map((info, iIdx) => (
                       <li key={iIdx} className="p3r-interest-item">
-                        <span className="p3r-interest-bullet">✦</span>
+                        <span className="p3r-interest-bullet" aria-hidden="true">
+                          <ArchiveIcon name="chevron-right" size={14} />
+                        </span>
                         <span>{info}</span>
                       </li>
                     ))}

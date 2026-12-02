@@ -2,6 +2,7 @@ import { useEffect, useCallback, type FC, type ReactNode } from 'react';
 import { MENU_ITEMS, ROUTE_TO_SCREEN_ID } from '../../data/menuConfig';
 import { CharacterBackdrop } from '../shared/CharacterBackdrop';
 import { MusicControl } from '../hud/MusicControl';
+import { SystemGearButton } from '../hud/SystemGearButton';
 import { useAudioContext } from '../../hooks/useAudioContext';
 import '../../styles/layout/internalLayout.css';
 import '../../styles/editorial.css';
@@ -77,6 +78,10 @@ export const InternalPageLayout: FC<InternalPageLayoutProps> = ({
 
   return (
     <div className="p3r-internal-page" role="region" aria-label={`${title} Screen`}>
+      <a href="#main" className="p3r-skip-link">
+        SKIP TO MAIN CONTENT
+      </a>
+
       <CharacterBackdrop
         characterId={characterId}
         backgroundPath={backgroundPath}
@@ -124,10 +129,15 @@ export const InternalPageLayout: FC<InternalPageLayoutProps> = ({
 
         <div className="p3r-header-right">
           <MusicControl />
+          <SystemGearButton
+            variant="header"
+            active={currentRoute === '/system'}
+            onNavigate={onNavigate}
+          />
         </div>
       </header>
 
-      <main className="p3r-internal-stage">
+      <main id="main" tabIndex={-1} className="p3r-internal-stage">
         {children}
       </main>
 

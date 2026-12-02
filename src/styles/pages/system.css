@@ -30,7 +30,7 @@
 .p3r-system-console-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 380px;
-  gap: 48px;
+  gap: 40px;
   align-items: start;
 }
 
@@ -40,7 +40,7 @@
 .p3r-config-column {
   display: flex;
   flex-direction: column;
-  gap: 34px;
+  gap: 32px;
 }
 
 .p3r-config-group {
@@ -48,21 +48,19 @@
   border: none;
   border-top: 1px solid var(--ed-divider);
   clip-path: none;
-  padding: 18px 0 6px;
+  padding: 16px 0 8px;
   display: flex;
   flex-direction: column;
-  box-shadow: none;
 }
 
 .p3r-config-group-title {
   font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   color: var(--ed-text);
-  text-transform: uppercase;
   border-bottom: 1px solid var(--ed-divider);
-  padding-bottom: 10px;
+  padding-bottom: 12px;
   margin: 0 0 4px 0;
 }
 
@@ -70,7 +68,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 15px 0;
+  padding: 16px 0;
   border-bottom: 1px solid rgba(222, 232, 242, 0.08);
   gap: 20px;
 }
@@ -232,40 +230,36 @@
 }
 
 .p3r-reset-button {
-  padding: 10px 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
   background: none;
   border: 1px solid rgba(228, 71, 99, 0.5);
+  border-radius: 4px;
   color: var(--ed-red);
   font-family: var(--font-body);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   transform: none;
   cursor: pointer;
   transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
-  text-transform: uppercase;
-}
-
-.p3r-reset-button > * {
-  transform: none;
+    background-color 160ms var(--ease-out-expo),
+    border-color 160ms var(--ease-out-expo),
+    color 160ms var(--ease-out-expo);
 }
 
 .p3r-reset-button:hover {
-  background: rgba(228, 71, 99, 0.1);
+  background: rgba(228, 71, 99, 0.12);
   border-color: var(--ed-red);
   color: #fff;
-  transform: none;
 }
 
 .p3r-reset-button.confirming-danger {
   background: var(--ed-red);
   border-color: var(--ed-red);
   color: #ffffff;
-  transform: none;
 }
 
 /* ----------------------------------------------------------------
@@ -274,30 +268,28 @@
 .p3r-system-reference-column {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
 }
 
 .p3r-ref-card {
-  background: rgba(17, 26, 38, 0.5);
+  background: var(--ed-surface);
   border: 1px solid var(--ed-divider);
-  border-top: 1px solid var(--ed-divider);
-  padding: 18px 22px 20px;
+  border-radius: 4px;
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  box-shadow: none;
+  gap: 16px;
 }
 
 .p3r-ref-card-title {
   font-family: var(--font-body);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   color: var(--ed-text-2);
   margin: 0;
   border-bottom: 1px solid var(--ed-divider);
-  padding-bottom: 10px;
-  text-transform: uppercase;
+  padding-bottom: 12px;
 }
 
 .p3r-shortcuts-list {

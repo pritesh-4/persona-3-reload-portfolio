@@ -1,5 +1,7 @@
 import { useState, useCallback, type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { ArchiveIcon } from '../components/shared/ArchiveIcons';
+import { PERSONA_CHARACTERS } from '../config/personaAssets';
 import { VERIFIED_CHANNELS, PRIMARY_CONTACT } from '../data/socialLinksData';
 import { useAudioContext } from '../hooks/useAudioContext';
 import '../styles/pages/social.css';
@@ -30,12 +32,7 @@ const PlatformLogos = {
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
     </svg>
   ),
-  email: (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect width="20" height="16" x="2" y="4" rx="2" />
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    </svg>
-  ),
+  email: <ArchiveIcon name="mail" size={20} />,
 };
 
 const CONTACT_EMAIL = PRIMARY_CONTACT.email;
@@ -81,10 +78,10 @@ export const SocialLinkPage: FC<SocialLinkPageProps> = ({ onNavigate, onBackToMe
           <header className="p3r-social-hero-plate">
             <div className="p3r-social-hero-meta">
               <span className="p3r-sec-num">007</span>
-              <span className="p3r-social-hero-tag">COMMUNICATION TERMINAL // ACTIVE</span>
+              <span className="p3r-social-hero-tag">Communication Terminal</span>
             </div>
 
-            <h1 className="p3r-social-hero-heading">LET&apos;S CONNECT.</h1>
+            <h1 className="p3r-social-hero-heading">LET&apos;S CONNECT</h1>
 
             <p className="p3r-social-hero-statement">
               Have an interesting idea, a project, or an engineering opportunity? Reach out directly via email or explore my verified profiles.
@@ -97,17 +94,17 @@ export const SocialLinkPage: FC<SocialLinkPageProps> = ({ onNavigate, onBackToMe
           <section className="p3r-email-dominant-card" aria-labelledby="email-dominant-heading">
             <div className="p3r-email-card-header">
               <span className="p3r-email-card-tag" id="email-dominant-heading">
-                PRIMARY DIRECT CHANNEL // 1-ON-1
+                Direct Email Channel
               </span>
               <span className="p3r-email-card-status">
                 <span className="p3r-status-dot active" aria-hidden="true" />
-                <span>ACTIVE TRANSMISSION</span>
+                <span>Available</span>
               </span>
             </div>
 
             <div className="p3r-email-address-row">
               <span className="p3r-email-address-icon" aria-hidden="true">
-                {PlatformLogos.email}
+                <ArchiveIcon name="mail" size={18} />
               </span>
               <span className="p3r-email-address-text">{CONTACT_EMAIL}</span>
             </div>
@@ -119,8 +116,8 @@ export const SocialLinkPage: FC<SocialLinkPageProps> = ({ onNavigate, onBackToMe
                 onMouseEnter={() => playSfx('hover')}
                 onClick={() => playSfx('confirm')}
               >
-                <span>SEND DIRECT EMAIL</span>
-                <span className="p3r-button-arrow">↗</span>
+                <span>Send direct email</span>
+                <ArchiveIcon name="arrow-up-right" size={15} className="p3r-button-arrow" />
               </a>
 
               <button
@@ -130,14 +127,15 @@ export const SocialLinkPage: FC<SocialLinkPageProps> = ({ onNavigate, onBackToMe
                 onMouseEnter={() => playSfx('hover')}
                 aria-label="Copy email address to clipboard"
               >
-                <span>COPY EMAIL</span>
-                <span className="p3r-button-arrow">⎘</span>
+                <span>Copy email</span>
+                <ArchiveIcon name="copy" size={15} className="p3r-button-arrow" />
               </button>
             </div>
 
             {copyFeedback && (
               <div className="p3r-social-copy-toast" role="status" aria-live="polite">
-                <span>◈ {copyFeedback}</span>
+                <ArchiveIcon name="check" size={14} />
+                <span>{copyFeedback}</span>
               </div>
             )}
           </section>
@@ -147,7 +145,7 @@ export const SocialLinkPage: FC<SocialLinkPageProps> = ({ onNavigate, onBackToMe
               ================================================================ */}
           <section className="p3r-social-minimal-channels" aria-label="Verified Profiles">
             <div className="p3r-channels-header">
-              <span className="p3r-channels-section-label">VERIFIED PROFILES &amp; ARCHIVES</span>
+              <span className="p3r-channels-section-label">Profiles &amp; Links</span>
             </div>
 
             <div className="p3r-minimal-links-list">
@@ -173,7 +171,9 @@ export const SocialLinkPage: FC<SocialLinkPageProps> = ({ onNavigate, onBackToMe
                     </div>
                   </div>
 
-                  <span className="p3r-channel-link-arrow">↗</span>
+                  <span className="p3r-channel-link-arrow" aria-hidden="true">
+                    <ArchiveIcon name="arrow-up-right" size={16} />
+                  </span>
                 </a>
               ))}
             </div>
@@ -184,9 +184,10 @@ export const SocialLinkPage: FC<SocialLinkPageProps> = ({ onNavigate, onBackToMe
         <div className="p3r-social-portrait-card" aria-label="Communication Officer Card">
           <div className="p3r-social-portrait-art-wrap">
             <img
-              src="/assets/persona3/characters/yukari-takeba.webp"
+              src={PERSONA_CHARACTERS.yukari.path}
               alt="Yukari Takeba — Communication Link"
               className="p3r-social-portrait-img"
+              decoding="async"
             />
           </div>
           <div className="p3r-social-portrait-footer">

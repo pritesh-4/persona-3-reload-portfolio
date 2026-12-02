@@ -95,7 +95,7 @@ export const ArcNavigation: FC<ArcNavigationProps> = ({
    * Control points in 420 x 700 coordinate space:
    * P0 = (110, 40) — Upper-left anchor (PERSONA)
    * P1 = (330, 350) — Right apex control point (gently bows rightward toward center)
-   * P2 = (110, 660) — Lower-left anchor (SYSTEM)
+   * P2 = (110, 660) — Lower-left anchor (SOCIAL LINK)
    */
   const computeBezierPoint = (t: number) => {
     const clampedT = Math.max(0, Math.min(1, t));

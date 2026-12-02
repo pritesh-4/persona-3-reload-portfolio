@@ -3,11 +3,12 @@
    ================================================================ */
 
 .p3r-recruiter-page {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   width: 100%;
-  background: 
-    radial-gradient(ellipse at 80% 20%, rgba(21, 88, 214, 0.18) 0%, transparent 60%),
-    linear-gradient(180deg, #030b19 0%, #061321 40%, #030b19 100%);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #080D15;
   color: var(--abyss-ice);
   display: flex;
   flex-direction: column;
@@ -18,9 +19,8 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(3, 11, 25, 0.94);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(55, 217, 242, 0.3);
+  background: #080D15;
+  border-bottom: 1px solid rgba(222, 232, 242, 0.12);
   padding: 12px 28px;
   display: flex;
   align-items: center;
@@ -36,23 +36,23 @@
 }
 
 .p3r-recruiter-back-btn {
-  padding: 6px 14px;
-  background: rgba(9, 38, 75, 0.8);
-  border: 1px solid rgba(55, 217, 242, 0.35);
+  padding: 8px 14px;
+  background: #101923;
+  border: 1px solid rgba(222, 232, 242, 0.18);
+  border-radius: 4px;
   color: var(--abyss-cyan);
   font-family: var(--font-ui);
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  transform: skewX(-8deg);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
   cursor: pointer;
-  transition: 
-    color 160ms ease,
-    background 160ms ease,
-    border-color 160ms ease;
+  transition:
+    color 160ms var(--ease-out-expo),
+    background-color 160ms var(--ease-out-expo),
+    border-color 160ms var(--ease-out-expo);
 }
 
 .p3r-recruiter-back-btn:hover {
-  background: var(--abyss-reload);
+  background: #162230;
   color: #fff;
   border-color: var(--abyss-cyan);
 }
@@ -65,16 +65,17 @@
 
 .p3r-recruiter-sys-code {
   font-family: var(--font-ui);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
   color: var(--abyss-cyan);
 }
 
 .p3r-recruiter-headline {
   font-family: var(--font-display);
   font-size: 1.45rem;
-  font-style: italic;
-  letter-spacing: 0.05em;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--abyss-white);
   margin: 0;
   line-height: 1;
@@ -83,36 +84,35 @@
 .p3r-recruiter-top-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .p3r-recruiter-action-btn {
   padding: 8px 16px;
-  background: rgba(9, 38, 75, 0.8);
-  border: 1px solid rgba(55, 217, 242, 0.4);
+  background: #101923;
+  border: 1px solid rgba(222, 232, 242, 0.18);
+  border-radius: 4px;
   color: var(--abyss-ice);
   font-family: var(--font-ui);
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  transform: skewX(-8deg);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
   cursor: pointer;
-  transition: 
-    color 160ms ease,
-    background 160ms ease,
-    border-color 160ms ease;
+  transition:
+    color 160ms var(--ease-out-expo),
+    background-color 160ms var(--ease-out-expo),
+    border-color 160ms var(--ease-out-expo);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .p3r-recruiter-action-btn > span {
   display: inline-block;
-  transform: skewX(8deg);
 }
 
 .p3r-recruiter-action-btn:hover {
-  background: var(--abyss-reload);
+  background: #162230;
   border-color: var(--abyss-cyan);
   color: #fff;
 }
@@ -124,8 +124,8 @@
 }
 
 .p3r-recruiter-action-btn.primary:hover {
-  background: var(--abyss-reload);
-  border-color: var(--abyss-cyan);
+  background: #c83552;
+  border-color: #c83552;
 }
 
 /* Container */
@@ -133,7 +133,7 @@
   max-width: 1180px;
   width: 100%;
   margin: 0 auto;
-  padding: 32px 24px 60px;
+  padding: 32px 24px 64px;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -144,15 +144,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
   gap: 28px;
-  background: linear-gradient(
-    135deg,
-    rgba(3, 11, 25, 0.95) 0%,
-    rgba(9, 38, 75, 0.9) 100%
-  );
-  border: 1px solid rgba(55, 217, 242, 0.35);
-  border-left: 5px solid var(--abyss-pink);
+  background: #0F1722;
+  border: 1px solid rgba(222, 232, 242, 0.12);
+  border-left: 4px solid var(--abyss-pink);
+  border-radius: 4px;
   padding: 28px 32px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
 }
 
 .p3r-recruiter-hero-left {
@@ -796,12 +792,24 @@
    PRINT STYLESHEET (PDF Export / Browser Print)
    ================================================================ */
 @media print {
+  @page {
+    margin: 12mm;
+  }
+
   .no-print {
     display: none !important;
   }
 
+  html,
   body,
+  #root,
+  .p3r-root-viewport,
   .p3r-recruiter-page {
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: auto !important;
+    position: static !important;
     background: #ffffff !important;
     color: #111827 !important;
   }
@@ -812,23 +820,54 @@
     gap: 16px !important;
   }
 
+  .p3r-recruiter-sec-head {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
   .p3r-recruiter-hero-plate,
+  .p3r-recruiter-status-card,
   .p3r-recruiter-edu-box,
   .p3r-recruiter-project-card,
   .p3r-skill-cat-card,
-  .p3r-exp-summary-card {
+  .p3r-exp-summary-card,
+  .p3r-recruiter-footer {
     background: #f9fafb !important;
     border: 1px solid #d1d5db !important;
     color: #111827 !important;
     box-shadow: none !important;
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
+  .p3r-recruiter-contact-card {
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    color: #111827 !important;
+  }
+
+  .p3r-rstatus-val,
+  .p3r-rstatus-tag,
+  .p3r-contact-card-title,
+  .p3r-contact-link,
   .p3r-recruiter-name,
   .p3r-rproject-title,
   .p3r-recruiter-sec-title,
-  .p3r-edu-inst {
+  .p3r-edu-inst,
+  .p3r-exp-role,
+  .p3r-rfoot-name {
     color: #111827 !important;
+  }
+
+  .p3r-rstatus-desc,
+  .p3r-contact-key,
+  .p3r-contact-text,
+  .p3r-edu-degree,
+  .p3r-rproject-role,
+  .p3r-rfoot-meta,
+  .p3r-exp-headline,
+  .p3r-exp-bullet-points {
+    color: #374151 !important;
   }
 
   .p3r-recruiter-role-title,

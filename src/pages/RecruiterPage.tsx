@@ -1,4 +1,5 @@
-import { useState, useCallback, type FC } from 'react';
+import { useState, useCallback, useEffect, type FC } from 'react';
+import { ArchiveIcon } from '../components/shared/ArchiveIcons';
 import { PROFILE_DATA } from '../data/profileData';
 import { PROJECTS_DATA, type ProjectMission, getImplementationBadge } from '../data/projectsData';
 import { INVENTORY_ITEMS } from '../data/inventoryData';
@@ -35,6 +36,19 @@ export const RecruiterPage: FC<RecruiterPageProps> = ({ onNavigate, onBackToMenu
     setTimeout(() => setCopiedEmail(false), 2500);
   }, [playSfx]);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('[role="dialog"]')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        playSfx('back');
+        onBackToMenu();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onBackToMenu, playSfx]);
+
   const handlePrintResume = useCallback(() => {
     playSfx('confirm');
     window.print();
@@ -53,6 +67,10 @@ export const RecruiterPage: FC<RecruiterPageProps> = ({ onNavigate, onBackToMenu
 
   return (
     <div className="p3r-recruiter-page" role="region" aria-label="Recruiter Quick Profile">
+      <a href="#main" className="p3r-skip-link no-print">
+        SKIP TO MAIN CONTENT
+      </a>
+
       {/* Top Banner Navigation Bar */}
       <header className="p3r-recruiter-header no-print">
         <div className="p3r-recruiter-brand">
@@ -90,13 +108,14 @@ export const RecruiterPage: FC<RecruiterPageProps> = ({ onNavigate, onBackToMenu
               onNavigate('/menu');
             }}
           >
-            <span>ENTER FULL P3R EXPERIENCE ↗</span>
+            <span>Enter full P3R experience</span>
+            <ArchiveIcon name="arrow-up-right" size={14} />
           </button>
         </div>
       </header>
 
       {/* Main Dossier Container */}
-      <main className="p3r-recruiter-container">
+      <main id="main" tabIndex={-1} className="p3r-recruiter-container">
         {/* Candidate Summary Hero */}
         <section className="p3r-recruiter-hero-plate">
           <div className="p3r-recruiter-hero-left">
@@ -131,7 +150,14 @@ export const RecruiterPage: FC<RecruiterPageProps> = ({ onNavigate, onBackToMenu
                     onClick={handleCopyEmail}
                     title="Copy Email Address"
                   >
-                    {copiedEmail ? 'COPIED ✓' : 'COPY'}
+                    {copiedEmail ? (
+                      <>
+                        <ArchiveIcon name="check" size={14} />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <span>COPY</span>
+                    )}
                   </button>
                 </div>
               </div>
@@ -144,7 +170,8 @@ export const RecruiterPage: FC<RecruiterPageProps> = ({ onNavigate, onBackToMenu
                   rel="noopener noreferrer"
                   className="p3r-contact-link"
                 >
-                  github.com/pritesh-4 ↗
+                  <span>github.com/pritesh-4</span>
+                  <ArchiveIcon name="arrow-up-right" size={14} />
                 </a>
               </div>
 
@@ -156,7 +183,8 @@ export const RecruiterPage: FC<RecruiterPageProps> = ({ onNavigate, onBackToMenu
                   rel="noopener noreferrer"
                   className="p3r-contact-link"
                 >
-                  linkedin.com/in/pritesh-jena-8980a6373 ↗
+                  <span>linkedin.com/in/pritesh-jena-8980a6373</span>
+                  <ArchiveIcon name="arrow-up-right" size={14} />
                 </a>
               </div>
 
@@ -260,7 +288,8 @@ export const RecruiterPage: FC<RecruiterPageProps> = ({ onNavigate, onBackToMenu
                     className="p3r-raction-btn primary"
                     onClick={() => handleOpenDossier(project.id)}
                   >
-                    <span>OPEN FULL DOSSIER &amp; ARCHITECTURE ↗</span>
+                    <span>Open dossier &amp; architecture</span>
+                    <ArchiveIcon name="arrow-up-right" size={14} />
                   </button>
                   <a
                     href={project.repoUrl}
@@ -268,7 +297,8 @@ export const RecruiterPage: FC<RecruiterPageProps> = ({ onNavigate, onBackToMenu
                     rel="noopener noreferrer"
                     className="p3r-raction-btn"
                   >
-                    <span>SOURCE REPO ↗</span>
+                    <span>Source repo</span>
+                    <ArchiveIcon name="arrow-up-right" size={14} />
                   </a>
                   {project.demoUrl && (
                     <a
@@ -277,7 +307,8 @@ export const RecruiterPage: FC<RecruiterPageProps> = ({ onNavigate, onBackToMenu
                       rel="noopener noreferrer"
                       className="p3r-raction-btn"
                     >
-                      <span>LIVE DEMO ↗</span>
+                      <span>Live demo</span>
+                      <ArchiveIcon name="arrow-up-right" size={14} />
                     </a>
                   )}
                 </div>
@@ -374,7 +405,8 @@ export const RecruiterPage: FC<RecruiterPageProps> = ({ onNavigate, onBackToMenu
                 rel={ch.id === 'email' ? undefined : 'noopener noreferrer'}
                 className="p3r-rfooter-link"
               >
-                {ch.name} ↗
+                <span>{ch.name}</span>
+                <ArchiveIcon name="arrow-up-right" size={14} />
               </a>
             ))}
           </div>

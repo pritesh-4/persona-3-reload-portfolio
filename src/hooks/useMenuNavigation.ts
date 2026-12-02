@@ -64,10 +64,11 @@ export function useMenuNavigation() {
   // Keyboard navigation supporting both vertical (W/S, Up/Down) and horizontal curved arc (A/D, Left/Right)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Don't intercept if user is inside an input or textarea
+      // Don't intercept if user is inside an input/textarea or an open modal dialog
       if (
         document.activeElement?.tagName === 'INPUT' ||
-        document.activeElement?.tagName === 'TEXTAREA'
+        document.activeElement?.tagName === 'TEXTAREA' ||
+        document.querySelector('[role="dialog"]')
       ) {
         return;
       }
