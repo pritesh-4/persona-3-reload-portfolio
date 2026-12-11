@@ -38,3 +38,12 @@ screenshots/
 # Optional local soundtrack (not redistributed in repo)
 public/assets/persona3/audio/bgm/colour-your-night.mp3
 
+# Local AI agent tooling, skill installs and generated graphs
+.agents/
+.claude/
+skills-lock.json
+graphify-out/
+.hallmark/
+
+# Ad-hoc local scripts
+scratch/
