@@ -89,5 +89,5 @@ All audio files bundled in the repository were generated via procedural mathemat
 
 ## 6. Archive Note
 
-Standalone offline asset archives are not committed to the Git repository; all tracked media assets live directly under [`public/assets/persona3/`](../public/assets/persona3/) alongside [`public/og-image.png`](../public/og-image.png) and [`public/assets/profile/`](../public/assets/profile/).
+Standalone offline asset archives are not committed to the Git repository; all tracked media assets live directly under [`public/assets/persona3/`](../public/assets/persona3/) alongside [`public/og-image.png`](../public/og-image.png).
 

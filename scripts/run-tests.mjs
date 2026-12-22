@@ -85,6 +85,7 @@ if (fs.existsSync(primaryBgm)) {
 
 const ogImagePath = path.join(rootDir, 'public', 'og-image.png');
 assert('Original social share image public/og-image.png present & valid', fs.existsSync(ogImagePath) && fs.statSync(ogImagePath).size > 10000);
+assert('No photo of the owner ships with the site', !fs.existsSync(path.join(rootDir, 'public', 'assets', 'profile')));
 
 // Every public asset referenced from src must exist on disk, and must be
 // resolved through assetUrl() so the relative build base works on subpath
@@ -127,11 +128,12 @@ console.log('\n[2/5] Verifying Data Model Contracts & Content Truth...');
 
 const projectsFile = fs.readFileSync(path.join(rootDir, 'src', 'data', 'projectsData.ts'), 'utf8');
 assert('Projects data defines 7 mission entries', (projectsFile.match(/id:\s*['"]quest-\d+['"]/g) || []).length === 7);
+assert('RogueLens links to the team repository and credits its owner', projectsFile.includes('https://github.com/adarsh-67r/RogueLens') && projectsFile.includes('belongs to my teammate adarsh-67r'));
 assert('SALVUS emergency project present with valid repo URL', projectsFile.includes('https://github.com/pritesh-4/SIH-2026---SALVUS'));
 assert('Project AETHON defined with valid repo URL', projectsFile.includes('https://github.com/pritesh-4/Project_Aethon'));
 assert('Project RouteMind defined with valid repo URL', projectsFile.includes('https://github.com/pritesh-4/Project_RouteMind'));
 assert('Project Zogan defined with valid repo URL', projectsFile.includes('https://github.com/pritesh-4/Project_Zogan'));
-assert('Mission codes M-008 & M-009 preserved for HOLY TRIAL & PROJECT ORBIT', projectsFile.includes("code: 'M-008'") && projectsFile.includes("code: 'M-009'"));
+assert('Mission code M-009 preserved for PROJECT ORBIT', projectsFile.includes("code: 'M-009'"));
 assert('Explicit implementationStatus boundaries declared', projectsFile.includes('VERIFIED IMPLEMENTED') && projectsFile.includes('RESEARCH PROTOTYPE'));
 assert('Architecture diagram data model defined (IMPLEMENTED vs PLANNED statuses)', projectsFile.includes("status: 'IMPLEMENTED'") && projectsFile.includes("status: 'PLANNED'"));
 
@@ -165,8 +167,7 @@ canonicalMenuRoutes.forEach((route) => {
 });
 assert('Menu config defines 8 canonical destinations (7 arc plates + SYSTEM HUD shortcut)', (menuFile.match(/id:\s*['"][a-z0-9_-]+['"]/g) || []).length === 8);
 
-const menuArtFile = fs.readFileSync(path.join(rootDir, 'src', 'config', 'menuArtConfig.ts'), 'utf8');
-assert('Menu art config defines dedicated artwork mapping for QUEST (shinjiro)', menuArtFile.includes("id: 'quest'") && menuArtFile.includes("characterId: 'shinjiro'"));
+assert('Menu config gives QUEST its own character (shinjiro)', /id: 'quest',[^}]*characterId: 'shinjiro'/.test(menuFile));
 
 // 3. Routing & Structural Component Integrity
 console.log('\n[3/5] Verifying Application Route Tree & Layout Contracts...');
@@ -226,10 +227,17 @@ for (let y = 1; y <= 3; y++) {
   }
 }
 floodClearMatte(px, cw, cw);
+const holed = new Uint8ClampedArray(cw * cw * 4).fill(255);
+for (let i = 0; i < cw * cw; i++) if (i !== 12) holed.set([20, 20, 20, 255], i * 4);
+floodClearMatte(holed, cw, cw, [[0.5, 0.5]]);
+const sleeve = new Uint8ClampedArray(cw * cw * 4).fill(240);
+floodClearMatte(sleeve, cw, cw);
 const alphaAt = (x, y) => px[(y * cw + x) * 4 + 3];
 assert('Cutout clears the border-connected matte', alphaAt(0, 0) === 0 && alphaAt(4, 2) === 0);
 assert('Cutout keeps the dark subject opaque', alphaAt(1, 1) === 255);
 assert('Cutout keeps enclosed whites opaque', alphaAt(2, 2) === 255);
+assert('Cutout clears a marked paper gap', holed[12 * 4 + 3] === 0);
+assert('Cutout keeps shaded white cloth cropped by the image edge', sleeve[3] === 240);
 
 const { moonPhase, isDarkHour } = await import('../src/lib/moon.ts');
 assert('Moon phase: 2024-04-08 eclipse is a new moon', moonPhase(new Date(Date.UTC(2024, 3, 8, 18))).name === 'New Moon');

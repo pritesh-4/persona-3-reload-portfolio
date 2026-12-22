@@ -1,301 +1,128 @@
-/* PAGE 004 · EXPERIENCE: six roles, one plate each */
+/* EXPERIENCE: HoardSpace leads, its pipeline drawn as one line */
 
-.p3r-experience-screen {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  width: 100%;
-  max-width: 1240px;
-  margin: 0 auto;
-}
-
-.p3r-exp-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
-  gap: 48px;
-}
-
-.p3r-exp-hero-main {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 18px;
-}
-
-.p3r-exp-hero-line {
-  margin: 0;
-  max-width: 13ch;
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
-  line-height: 1.04;
-  color: var(--p3r-snow);
-}
-
-@media (min-width: 961px) {
-  .p3r-exp-hero-line {
-    max-width: 17ch;
-  }
-}
-
-.p3r-exp-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 20px;
-  padding-right: 150px;
-}
-
-.p3r-exp-org {
-  flex-basis: 100%;
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 1.08rem;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--p3r-snow);
-}
-
-.p3r-exp-org > span {
-  display: block;
-  font-size: 0.9rem;
+.pl-entry-body > .xp-headline {
+  font-size: clamp(1.375rem, 2.3vw, 1.9375rem);
   font-weight: 500;
-  color: var(--ed-text-2);
+  line-height: 1.38;
 }
 
-/* Beats of the role, cut apart by red slashes */
-.p3r-exp-keys {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 34px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.xp-pipeline {
+  margin-top: clamp(56px, 7vw, 88px);
 }
 
-.p3r-exp-keys > li {
+.xp-pipeline > h3,
+.xp-detail h3 {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.xp-pipeline ol {
   position: relative;
-  font-family: var(--font-ui);
-  font-size: 1.3rem;
-  letter-spacing: 0.04em;
-  line-height: 1.3;
-  color: var(--p3r-snow);
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 32px;
+  padding-top: 52px;
 }
 
-.p3r-exp-keys > li:not(:last-child)::after {
+/* The line runs past the last step: the report leaves the page with it */
+.xp-pipeline ol::before {
   content: '';
   position: absolute;
-  right: -20px;
-  top: 3px;
-  bottom: 5px;
-  width: 4px;
-  background: var(--ed-red);
-  transform: skewX(-20deg);
+  top: 12px;
+  left: 0;
+  right: calc(var(--page-gutter) * -1);
+  height: 6px;
+  background: var(--field-sky);
 }
 
-.p3r-exp-metric {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 18px;
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ed-text-body);
-}
-
-.p3r-exp-metric-num {
-  font-family: var(--font-display);
-  font-size: clamp(3.4rem, 7vw, 5.6rem);
-  font-weight: 400;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--p3r-cyan);
-}
-
-/* ---- HoardSpace detail ---- */
-.p3r-exp-detail {
-  padding-top: 8px;
-}
-
-.p3r-exp-stage {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 26px;
-  align-items: center;
-}
-
-.p3r-exp-stage-num {
-  font-family: var(--font-display);
-  font-size: 6.6rem;
-  line-height: 1;
-  color: var(--p3r-cyan);
-}
-
-.p3r-exp-stage-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.35rem;
-  line-height: 1.2;
-  color: var(--p3r-snow);
-}
-
-.p3r-exp-focus {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: 1.05rem;
-  letter-spacing: 0.05em;
-  color: var(--p3r-cyan);
-}
-
-.p3r-exp-focus > span {
-  display: block;
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--p3r-snow);
-}
-
-.p3r-exp-domains {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.p3r-exp-domains > li {
-  padding: 18px 40px 20px 24px;
-  background: rgba(4, 16, 42, 0.5);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%);
-  transition: background-color 180ms linear;
-}
-
-.p3r-exp-domains > li:hover {
-  background: var(--p3r-blue);
-}
-
-.p3r-exp-domains h4 {
-  margin: 0 0 6px;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.12rem;
-  line-height: 1.25;
-  color: var(--p3r-snow);
-}
-
-.p3r-exp-domains p {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: var(--ed-text-body);
-}
-
-/* ---- AETHON cross-link ---- */
-.p3r-exp-aethon {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 28px;
-  padding: 0 8px 8px 0;
-}
-
-.p3r-exp-aethon p {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: 1.25rem;
-  letter-spacing: 0.03em;
-  line-height: 1.25;
-  color: var(--p3r-snow);
-}
-
-.p3r-exp-aethon p > span {
-  display: block;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: var(--ed-text-2);
-}
-
-/* ---- Chess ---- */
-.p3r-exp-chess {
-  display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
-  gap: 40px;
-  align-items: center;
-}
-
-.p3r-exp-board {
+.xp-pipeline li {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 1;
-  background:
-    linear-gradient(rgba(4, 16, 42, 0.62), rgba(4, 16, 42, 0.62)),
-    conic-gradient(#f1f5fa 25%, #1558d6 0 50%, #f1f5fa 0 75%, #1558d6 0) 0 0 / 25% 25%;
-  outline: 3px solid var(--p3r-snow);
 }
 
-.p3r-exp-rating {
-  font-family: var(--font-display);
-  font-size: 4.2rem;
+.xp-pipeline li::before {
+  content: '';
+  position: absolute;
+  top: -52px;
+  left: 4px;
+  width: 44px;
+  height: 30px;
+  background: var(--field-deep);
+  box-shadow: -5px 5px 0 var(--mark);
+  transform: skewX(calc(var(--slant) * -1));
+}
+
+.xp-pipeline h4 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.xp-stage-sub {
+  margin-block: 4px 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--field-deep);
+}
+
+.xp-stage-focus {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.xp-detail {
+  margin-top: clamp(56px, 7vw, 88px);
+}
+
+.xp-detail dl,
+.xp-detail .pl-list {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.xp-detail dt {
+  font-weight: 700;
+}
+
+.pl-entry-body > .xp-figure {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.xp-figure b {
+  display: block;
+  font-size: clamp(3.5rem, 7.4vw, 6.25rem);
+  font-weight: 800;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--p3r-snow);
+  letter-spacing: -0.03em;
+  color: var(--field-deep);
 }
 
-.p3r-exp-rating-label {
-  margin-top: 6px;
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--p3r-snow);
-}
-
-.p3r-exp-quote {
-  margin: 0;
-  max-width: 30ch;
-  font-family: var(--font-body);
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--p3r-snow);
-}
-
-@media (max-width: 960px) {
-  .p3r-exp-hero,
-  .p3r-exp-chess,
-  .p3r-exp-domains {
+@media (max-width: 1040px) {
+  .xp-pipeline ol {
     grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 0 0 0 76px;
   }
 
-  .p3r-exp-hero {
-    gap: 24px;
+  .xp-pipeline ol::before {
+    top: 0;
+    bottom: 0;
+    left: 24px;
+    right: auto;
+    width: 6px;
+    height: auto;
   }
 
-  .p3r-exp-head {
-    padding-right: 0;
-  }
-
-  .p3r-exp-stage {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .p3r-exp-stage-num {
-    font-size: 4rem;
-  }
-
-  .p3r-exp-board {
-    width: 220px;
-    margin: 6px auto 0;
+  .xp-pipeline li::before {
+    top: 0;
+    left: -72px;
   }
 }

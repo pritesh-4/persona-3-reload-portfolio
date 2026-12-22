@@ -9,6 +9,8 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  background: var(--field-sky);
+  color: var(--ink);
   cursor: pointer;
 }
 
@@ -41,16 +43,13 @@
   to { scale: 1.035; }
 }
 
-/* Slanted P3R plane: separates the name from the logo inside the key art */
+/* Flat sky over the logo inside the key art; the name sits on it */
 .title-plane {
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: min(1100px, 76vw);
-  height: 78%;
-  background:
-    linear-gradient(105deg, rgba(3, 11, 25, 0.99) 0%, rgba(6, 22, 48, 0.99) 45%, rgba(9, 38, 75, 0.94) 72%, rgba(21, 88, 214, 0.5) 100%);
-  clip-path: polygon(0 12%, 100% 0, 84% 100%, 0 100%);
+  inset: 0 auto 0 0;
+  width: 66vw;
+  background: var(--field-sky);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
   pointer-events: none;
 }
 
@@ -58,57 +57,8 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--p3r-cyan);
-  clip-path: polygon(99.2% 0, 100% 0, 84.6% 100%, 83.8% 100%);
-  opacity: 0.9;
-}
-
-/* A thin light blade that crosses the screen every few seconds */
-.title-sweep {
-  position: absolute;
-  top: -20%;
-  bottom: -20%;
-  left: 0;
-  width: 18vw;
-  background: linear-gradient(90deg, transparent, rgba(55, 217, 242, 0.22), rgba(241, 245, 250, 0.35), rgba(55, 217, 242, 0.22), transparent);
-  transform: translateX(-30vw) skewX(-18deg);
-  mix-blend-mode: screen;
-  pointer-events: none;
-  animation: titleSweep 7s var(--ease-in-out-expo) 1.4s infinite;
-}
-
-@keyframes titleSweep {
-  0% { transform: translateX(-30vw) skewX(-18deg); opacity: 0; }
-  8% { opacity: 1; }
-  30% { transform: translateX(130vw) skewX(-18deg); opacity: 0; }
-  100% { transform: translateX(130vw) skewX(-18deg); opacity: 0; }
-}
-
-.title-bg-overlay {
-  position: absolute;
-  inset: 0;
-  background: 
-    linear-gradient(180deg, rgba(3, 8, 20, 0.5) 0%, rgba(3, 8, 20, 0.25) 35%, rgba(3, 8, 20, 0.85) 100%),
-    linear-gradient(90deg, rgba(3, 8, 20, 0.7) 0%, rgba(3, 8, 20, 0.1) 45%, transparent 60%, rgba(3, 8, 20, 0.6) 100%);
-}
-
-.title-bg-vignette {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, transparent 40%, rgba(3, 8, 20, 0.7) 100%);
-}
-
-/* Diagonal slice line decoration */
-.title-diagonal-slice {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 32%;
-  width: 2px;
-  background: linear-gradient(180deg, transparent 0%, var(--p3r-cyan) 50%, transparent 100%);
-  opacity: 0.2;
-  transform: skewX(-14deg);
-  pointer-events: none;
+  background: var(--plate);
+  clip-path: polygon(98.8% 0, 100% 0, 78% 100%, 76.8% 100%);
 }
 
 .title-content {
@@ -122,7 +72,6 @@
 }
 
 .title-main-text {
-  margin-bottom: 12px;
   transform: translate3d(calc(var(--px) * 10px), calc(var(--py) * 6px), 0)
     rotateY(calc(var(--px) * 3deg));
   transform-style: preserve-3d;
@@ -133,10 +82,9 @@
   flex-direction: column;
   font-family: var(--font-display);
   font-weight: 400;
-  color: var(--p3r-snow);
-  line-height: 0.88;
+  color: var(--ink);
+  line-height: 0.94;
   letter-spacing: -0.005em;
-  text-shadow: 0 6px 30px rgba(3, 11, 25, 0.85);
   perspective: 900px;
   margin: 0;
 }
@@ -144,13 +92,11 @@
 .title-name-line {
   display: block;
   white-space: nowrap;
-  font-size: clamp(44px, 8.4vw, 148px);
+  font-size: min(12.4vw, 27vh);
 }
 
 .title-name-line + .title-name-line {
-  font-size: clamp(36px, 6.2vw, 110px);
-  color: var(--p3r-cyan);
-  padding-left: clamp(16px, 4vw, 72px);
+  font-size: min(9vw, 19.5vh);
 }
 
 .title-name-char {
@@ -171,8 +117,8 @@
 .title-role {
   position: relative;
   font-size: 18px;
-  font-weight: 600;
-  color: var(--p3r-snow);
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .title-role + .title-role::before {
@@ -182,7 +128,7 @@
   top: 0.2em;
   bottom: 0.2em;
   width: 2px;
-  background: var(--p3r-cyan);
+  background: var(--ink);
   transform: skewX(-14deg);
 }
 
@@ -195,7 +141,7 @@
 }
 
 .title-prompt-box:focus-visible {
-  outline: 3px solid var(--p3r-cyan);
+  outline: 3px solid var(--ink);
   outline-offset: 5px;
 }
 
@@ -203,20 +149,20 @@
 .title-prompt-box {
   min-height: 64px;
   padding: 0 34px;
-  background: var(--p3r-snow);
-  box-shadow: -7px 7px 0 var(--p3r-red);
+  background: var(--plate);
+  box-shadow: -7px 7px 0 var(--mark);
   transform: skewX(-14deg);
   transition: transform 220ms var(--ease-out-expo), box-shadow 220ms var(--ease-out-expo);
 }
 
 .title-prompt-box:hover {
   transform: skewX(-14deg) translate(4px, -4px);
-  box-shadow: -11px 11px 0 var(--p3r-red);
+  box-shadow: -11px 11px 0 var(--mark);
 }
 
 .title-prompt-box:active {
   transform: skewX(-14deg) translate(-4px, 4px);
-  box-shadow: -3px 3px 0 var(--p3r-red);
+  box-shadow: -3px 3px 0 var(--mark);
 }
 
 .title-prompt-text {
@@ -226,14 +172,13 @@
   font-family: var(--font-display);
   font-size: 32px;
   line-height: 1;
-  color: var(--p3r-ink);
+  color: var(--ink);
   transform: skewX(14deg);
 }
 
 .title-prompt-save {
-  font-family: var(--font-ui);
   font-size: 24px;
-  color: var(--p3r-red-deep);
+  color: var(--mark);
 }
 
 /* Subtle CD Music Identity on Title Screen */
@@ -246,6 +191,12 @@
 }
 
 @media (max-width: 768px) {
+  /* The face sits in the lower right of the key art */
+  .title-bg-image {
+    height: 56%;
+    object-position: 82% 60%;
+  }
+
   .title-content {
     padding: 0 22px 104px;
   }
@@ -256,8 +207,7 @@
 
   .title-name-line + .title-name-line {
     font-size: min(17.4vw, 130px);
-    padding-left: 0;
-    margin-top: 6px;
+    margin-top: 2px;
   }
 
   .title-roles {
@@ -278,18 +228,27 @@
   }
 
   .title-plane {
+    inset: auto 0 0;
     width: 100%;
-    height: 66%;
+    height: 62%;
     clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%);
   }
 
   .title-plane::after {
-    clip-path: polygon(0 14%, 100% 0, 100% 0.8%, 0 14.8%);
+    clip-path: polygon(0 14%, 100% 0, 100% 1.2%, 0 15.2%);
   }
 
   .title-music-container {
     bottom: 20px;
     left: 22px;
     right: auto;
+  }
+}
+
+/* Tablets: zoom past the logo on the left of the key art */
+@media (min-width: 500px) and (max-width: 768px) {
+  .title-bg-image {
+    transform: scale(1.55);
+    transform-origin: 100% 45%;
   }
 }

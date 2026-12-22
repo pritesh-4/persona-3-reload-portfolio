@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo, type FC } from 'react';
 import { ALL_MENU_DESTINATIONS } from '../../data/menuConfig';
-import { PROJECTS_DATA } from '../../data/projectsData';
+import { missionName, PROJECTS_DATA, STATUS_LABEL } from '../../data/projectsData';
 import { PRIMARY_CONTACT } from '../../data/socialLinksData';
 import { useAudioContext } from '../../hooks/useAudioContext';
 import { ArchiveIcon, type ArchiveIconName } from '../shared/ArchiveIcons';
@@ -8,10 +8,9 @@ import '../../styles/terminal.css';
 
 export interface CommandItem {
   id: string;
-  category: 'DESTINATION' | 'MISSION' | 'ACTION';
+  category: 'Section' | 'Project' | 'Action';
   label: string;
   sublabel: string;
-  badge?: string;
   iconName: ArchiveIconName;
   keywords: string[];
   onSelect: () => void;
@@ -53,13 +52,12 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
       system: 'gear',
     };
 
-    ALL_MENU_DESTINATIONS.forEach((menuItem, idx) => {
+    ALL_MENU_DESTINATIONS.forEach((menuItem) => {
       items.push({
         id: `dest-${menuItem.id}`,
-        category: 'DESTINATION',
-        label: `${menuItem.label} // ${menuItem.sublabel}`,
+        category: 'Section',
+        label: menuItem.label[0] + menuItem.label.slice(1).toLowerCase(),
         sublabel: menuItem.description,
-        badge: `[00${idx + 1}]`,
         iconName: destIcons[menuItem.id] || 'chevron-right',
         keywords: [
           menuItem.label.toLowerCase(),
@@ -79,10 +77,9 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
     PROJECTS_DATA.forEach((mission) => {
       items.push({
         id: `mission-${mission.id}`,
-        category: 'MISSION',
-        label: `${mission.code} // ${mission.title}`,
-        sublabel: `${mission.subtitle} • ${mission.implementationStatus}`,
-        badge: mission.difficulty,
+        category: 'Project',
+        label: missionName(mission),
+        sublabel: `${mission.subtitle}. ${STATUS_LABEL[mission.implementationStatus]}.`,
         iconName: 'folder',
         keywords: [
           mission.code.toLowerCase(),
@@ -105,10 +102,9 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
     if (onOpenStatusPanel) {
       items.push({
         id: 'action-status',
-        category: 'ACTION',
-        label: 'DEVELOPER PERSONNEL STATUS // ACTIVE FOCUS',
-        sublabel: 'Inspect currently building, exploring, research pursuits, and verified availability.',
-        badge: 'STATUS',
+        category: 'Action',
+        label: 'What I’m doing now',
+        sublabel: 'What I am building and exploring, and when I am available.',
         iconName: 'compass',
         keywords: ['status', 'availability', 'exploring', 'building', 'current', 'focus'],
         onSelect: () => {
@@ -119,10 +115,9 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
 
     items.push({
       id: 'action-resume',
-      category: 'ACTION',
-      label: 'EQUIP // RESUME & PROGRESSION TIMELINE',
-      sublabel: 'Full academic history, achievements, and interactive progression loadout.',
-      badge: 'RESUME',
+      category: 'Action',
+      label: 'Résumé',
+      sublabel: 'My degree, my role in each project, and the document itself.',
       iconName: 'file',
       keywords: ['resume', 'cv', 'education', 'nit rourkela', 'progression', 'experience'],
       onSelect: () => {
@@ -132,10 +127,9 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
 
     items.push({
       id: 'action-github',
-      category: 'ACTION',
-      label: 'GITHUB PROFILE // @pritesh-4',
-      sublabel: 'External source code repositories, commit activity, and open-source contributions.',
-      badge: 'EXTERNAL',
+      category: 'Action',
+      label: 'GitHub',
+      sublabel: '@pritesh-4, in a new tab.',
       iconName: 'arrow-up-right',
       keywords: ['github', 'code', 'source', 'git', 'pritesh-4', 'repo'],
       onSelect: () => {
@@ -145,10 +139,9 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
 
     items.push({
       id: 'action-linkedin',
-      category: 'ACTION',
-      label: 'LINKEDIN // PRITESH JENA',
-      sublabel: 'Professional network, career updates, and engineering connections.',
-      badge: 'EXTERNAL',
+      category: 'Action',
+      label: 'LinkedIn',
+      sublabel: 'Pritesh Jena, in a new tab.',
       iconName: 'arrow-up-right',
       keywords: ['linkedin', 'connect', 'network', 'career', 'contact'],
       onSelect: () => {
@@ -158,10 +151,9 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
 
     items.push({
       id: 'action-email',
-      category: 'ACTION',
-      label: `DIRECT EMAIL // ${PRIMARY_CONTACT.email}`,
-      sublabel: 'Send direct email correspondence regarding opportunities and technical collaborations.',
-      badge: 'MAIL',
+      category: 'Action',
+      label: 'Send an email',
+      sublabel: PRIMARY_CONTACT.email,
       iconName: 'mail',
       keywords: ['email', 'mail', 'contact', 'message', 'inquiry'],
       onSelect: () => {
@@ -171,10 +163,9 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
 
     items.push({
       id: 'action-music',
-      category: 'ACTION',
-      label: 'AUDIO // TOGGLE BACKGROUND MUSIC',
-      sublabel: 'Play or pause the active portfolio background music stream.',
-      badge: 'AUDIO',
+      category: 'Action',
+      label: 'Music on or off',
+      sublabel: 'Play or pause the soundtrack.',
       iconName: 'music',
       keywords: ['music', 'audio', 'sound', 'bgm', 'song', 'volume', 'mute'],
       onSelect: () => {
@@ -256,150 +247,68 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
 
   if (!isOpen) return null;
 
+  const active = filteredCommands[selectedIndex];
+
   return (
     <div
-      className="p3r-cmd-terminal-backdrop"
+      className="p3r-cmd"
       role="dialog"
       aria-modal="true"
-      aria-label="Persona 3 Reload Command Terminal"
+      aria-label="Search"
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="p3r-cmd-terminal-window">
-        {/* Terminal Header */}
-        <div className="p3r-cmd-head">
-          <div className="p3r-cmd-head-left">
-            <span className="p3r-cmd-status-led" />
-            <span className="p3r-cmd-sys-title">S.E.E.S. GLOBAL COMMAND TERMINAL // v2.6</span>
-          </div>
-          <div className="p3r-cmd-head-right">
-            <span className="p3r-cmd-tag-hint"><kbd>ESC</kbd> CLOSE</span>
-            <button
-              type="button"
-              className="p3r-cmd-close-btn"
-              onClick={handleClose}
-              aria-label="Close Command Terminal"
-            >
-              <ArchiveIcon name="close" size={16} />
-            </button>
-          </div>
-        </div>
-
-        {/* Search Input Bar */}
-        <div className="p3r-cmd-input-bar">
-          <span className="p3r-cmd-prompt-glyph" aria-hidden="true">
-            <ArchiveIcon name="terminal" size={15} />
-          </span>
+      <div className="p3r-cmd-plate">
+        <div className="p3r-cmd-bar">
           <input
             ref={inputRef}
             type="text"
-            className="p3r-cmd-input"
+            role="combobox"
+            aria-expanded="true"
+            aria-label="Search pages, projects and actions"
+            aria-autocomplete="list"
+            aria-controls="p3r-cmd-results"
+            aria-activedescendant={active ? `cmd-item-${active.id}` : undefined}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Search pages, projects, or actions"
-            aria-autocomplete="list"
-            aria-controls="p3r-cmd-results-list"
-            aria-activedescendant={
-              filteredCommands[selectedIndex] ? `cmd-item-${filteredCommands[selectedIndex].id}` : undefined
-            }
+            placeholder="Where to?"
           />
-          {query && (
-            <button
-              type="button"
-              className="p3r-cmd-clear-btn"
-              onClick={() => {
-                setQuery('');
-                setSelectedIndex(0);
+          <button type="button" onClick={handleClose} aria-label="Close search">
+            <ArchiveIcon name="close" size={22} />
+          </button>
+        </div>
+
+        <div ref={listRef} id="p3r-cmd-results" className="p3r-cmd-results" role="listbox" aria-label="Results">
+          {filteredCommands.map((item, idx) => (
+            <div
+              key={item.id}
+              id={`cmd-item-${item.id}`}
+              role="option"
+              aria-selected={idx === selectedIndex}
+              className={`p3r-cmd-item ${idx === selectedIndex ? 'selected' : ''}`}
+              onClick={() => handleExecute(item)}
+              onMouseEnter={() => {
+                if (selectedIndex !== idx) {
+                  playSfx('hover');
+                  setSelectedIndex(idx);
+                }
               }}
-              aria-label="Clear query"
             >
-              CLEAR
-            </button>
-          )}
-        </div>
-
-        {/* Results List */}
-        <div
-          ref={listRef}
-          id="p3r-cmd-results-list"
-          className="p3r-cmd-results-list"
-          role="listbox"
-          aria-label="Command Suggestions"
-        >
-          {filteredCommands.length === 0 ? (
-            <div className="p3r-cmd-empty-state">
-              <span className="p3r-cmd-empty-glyph" aria-hidden="true">
-                <ArchiveIcon name="terminal" size={20} />
-              </span>
-              <p className="p3r-cmd-empty-text">
-                No command matched &ldquo;{query}&rdquo;
-              </p>
-              <span className="p3r-cmd-empty-sub">
-                Try &ldquo;salvus&rdquo;, &ldquo;resume&rdquo;, &ldquo;stats&rdquo;, or &ldquo;skills&rdquo;
-              </span>
+              <ArchiveIcon name={item.iconName} size={20} />
+              <b>{item.label}</b>
+              <span>{item.sublabel}</span>
+              <small>{item.category}</small>
             </div>
-          ) : (
-            filteredCommands.map((item, idx) => {
-              const isSelected = idx === selectedIndex;
-              return (
-                <div
-                  key={item.id}
-                  id={`cmd-item-${item.id}`}
-                  role="option"
-                  aria-selected={isSelected}
-                  className={`p3r-cmd-item ${isSelected ? 'selected' : ''}`}
-                  onClick={() => handleExecute(item)}
-                  onMouseEnter={() => {
-                    if (selectedIndex !== idx) {
-                      playSfx('hover');
-                      setSelectedIndex(idx);
-                    }
-                  }}
-                >
-                  <div className="p3r-cmd-item-left">
-                    <span className="p3r-cmd-item-icon" aria-hidden="true">
-                      <ArchiveIcon name={item.iconName} size={16} />
-                    </span>
-                    <div className="p3r-cmd-item-text">
-                      <div className="p3r-cmd-item-label-row">
-                        <span className="p3r-cmd-item-label">{item.label}</span>
-                        {item.badge && (
-                          <span className={`p3r-cmd-item-badge badge-${item.category.toLowerCase()}`}>
-                            {item.badge}
-                          </span>
-                        )}
-                      </div>
-                      <span className="p3r-cmd-item-sublabel">{item.sublabel}</span>
-                    </div>
-                  </div>
-
-                  <div className="p3r-cmd-item-right">
-                    <span className="p3r-cmd-cat-tag">{item.category}</span>
-                    <span className="p3r-cmd-enter-hint" aria-hidden="true">↵</span>
-                  </div>
-                </div>
-              );
-            })
-          )}
+          ))}
         </div>
-
-        {/* Terminal Footer Bar */}
-        <div className="p3r-cmd-footer">
-          <div className="p3r-cmd-footer-hints">
-            <span className="p3r-cmd-fhint"><kbd>&uarr;&darr;</kbd> NAVIGATE</span>
-            <span className="p3r-cmd-fhint"><kbd>ENTER</kbd> EXECUTE</span>
-            <span className="p3r-cmd-fhint"><kbd>ESC</kbd> CLOSE</span>
-            <span className="p3r-cmd-fhint"><kbd>M</kbd> TOGGLE BGM</span>
-          </div>
-          <div className="p3r-cmd-footer-count">
-            {filteredCommands.length} AVAILABLE TARGETS
-          </div>
-        </div>
+        {filteredCommands.length === 0 && (
+          <p className="p3r-cmd-empty">Nothing matches “{query}”. Try a project, a page or a language.</p>
+        )}
       </div>
     </div>
   );

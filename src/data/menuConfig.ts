@@ -5,7 +5,6 @@ export interface MenuItemConfig {
   description: string;
   route: string;
   characterId: string;
-  bgKey: string;
 }
 
 /**
@@ -16,65 +15,58 @@ export const MENU_ITEMS: MenuItemConfig[] = [
   {
     id: 'persona',
     label: 'PERSONA',
-    sublabel: 'IDENTITY & PROFILE',
+    sublabel: 'Identity and profile',
     description: 'Who I am, what I study, and how I approach the work.',
     route: '/about',
     characterId: 'makoto',
-    bgKey: 'keyArt',
   },
   {
     id: 'item',
     label: 'SKILL',
-    sublabel: 'TECHNICAL TOOLKIT',
+    sublabel: 'Technical toolkit',
     description: 'The languages, frameworks and AI tools I use, and which projects used them.',
     route: '/tools',
     characterId: 'aigis',
-    bgKey: 'keyArt',
   },
   {
     id: 'equip',
     label: 'EQUIP',
-    sublabel: 'EDUCATION & RESUME',
-    description: 'My degree at NIT Rourkela, my resume, and the projects in order.',
+    sublabel: 'Education and résumé',
+    description: 'My degree at NIT Rourkela, my résumé, and the projects in order.',
     route: '/resume',
     characterId: 'akihiko',
-    bgKey: 'promoGroup',
   },
   {
     id: 'experience',
     label: 'EXPERIENCE',
-    sublabel: 'WORK, COMMUNITY & RESEARCH',
+    sublabel: 'Work, community and research',
     description: 'AI engineering at HoardSpace, open source, hackathons and research.',
     route: '/experience',
     characterId: 'mitsuru',
-    bgKey: 'mainVisual',
   },
   {
     id: 'quest',
     label: 'QUEST',
-    sublabel: 'PROJECT ARCHIVE',
-    description: 'Seven project dossiers: the problem, the architecture, and what is still unfinished.',
+    sublabel: 'Project archive',
+    description: 'Seven projects: the problem, the architecture, and what is still unfinished.',
     route: '/projects',
     characterId: 'shinjiro',
-    bgKey: 'promoGroup',
   },
   {
     id: 'stats',
     label: 'STATS',
-    sublabel: 'GITHUB ACTIVITY',
+    sublabel: 'GitHub activity',
     description: 'Live GitHub numbers and a calendar of what I built when.',
     route: '/stats',
     characterId: 'fuuka',
-    bgKey: 'keyArt',
   },
   {
     id: 'social',
     label: 'SOCIAL LINK',
-    sublabel: 'CONTACT',
+    sublabel: 'Contact',
     description: 'Email me, or find me on GitHub, LinkedIn and X.',
     route: '/contact',
     characterId: 'yukari',
-    bgKey: 'keyArt',
   },
 ];
 
@@ -85,11 +77,10 @@ export const MENU_ITEMS: MenuItemConfig[] = [
 export const SYSTEM_MENU_ITEM: MenuItemConfig = {
   id: 'system',
   label: 'SYSTEM',
-  sublabel: 'SETTINGS & AUDIO',
+  sublabel: 'Settings and audio',
   description: 'Volume, sound effects, reduced motion and artwork intensity.',
   route: '/system',
   characterId: 'koromaru',
-  bgKey: 'keyArt',
 };
 
 export const ALL_MENU_DESTINATIONS: MenuItemConfig[] = [

@@ -1,11 +1,13 @@
-import { useState, type FC, type ReactNode } from 'react';
-import { InternalPageLayout } from '../components/layout/InternalPageLayout';
-import { ArchiveIcon } from '../components/shared/ArchiveIcons';
+import { type FC, type ReactNode } from 'react';
+import { PlateLayout } from '../components/layout/PlateLayout';
 import { CountUp } from '../components/shared/CountUp';
-import { PlateTabs, type PlateTab } from '../components/shared/PlateTabs';
-import { SlashPanel } from '../components/shared/SlashPanel';
-import { StagePortrait } from '../components/shared/StagePortrait';
+import { PlateEntry, PlateList, PlateTags } from '../components/shared/PlateEntry';
+import { PlateHero } from '../components/shared/PlateHero';
+import { PlateLink } from '../components/shared/PlateLink';
+import { PlateRow } from '../components/shared/PlateRow';
+import { PlateSheet } from '../components/shared/PlateSheet';
 import {
+  HOARDSPACE_DOMAINS,
   HOARDSPACE_EXPERIENCE,
   GSSOC_EXPERIENCE,
   HACKNITR_EXPERIENCE,
@@ -13,9 +15,9 @@ import {
   ASTROPHYSICS_RESEARCH,
   IASC_EXPERIENCE,
   CHESS_EXPERIENCE,
-  type ExperienceLink,
+  type ExperienceItem,
 } from '../data/experienceAchievementsData';
-import { useAudioContext } from '../hooks/useAudioContext';
+import { useMotionAllowed } from '../hooks/useMotionAllowed';
 import '../styles/pages/experience.css';
 
 interface ExperiencePageProps {
@@ -23,402 +25,157 @@ interface ExperiencePageProps {
   onBackToMenu: () => void;
 }
 
-type SectionId = 'industry' | 'opensource' | 'leadership' | 'sponsorship' | 'research' | 'beyond';
-
-const SECTIONS: readonly PlateTab<SectionId>[] = [
-  { id: 'industry', label: 'INDUSTRY', sub: 'Production AI experience' },
-  { id: 'opensource', label: 'OPEN SOURCE', sub: 'Collaborative development' },
-  { id: 'leadership', label: 'LEADERSHIP', sub: 'Student leadership & events' },
-  { id: 'sponsorship', label: 'PARTNERSHIPS', sub: 'Resource mobilization' },
-  { id: 'research', label: 'RESEARCH', sub: 'Scientific inquiry & astronomy' },
-  { id: 'beyond', label: 'CHESS & FOCUS', sub: 'Cognitive disciplines' },
+const RECORDS: readonly { name: string; item: ExperienceItem }[] = [
+  { name: 'HoardSpace', item: HOARDSPACE_EXPERIENCE },
+  { name: 'GSSoC', item: GSSOC_EXPERIENCE },
+  { name: 'HackNITR', item: HACKNITR_EXPERIENCE },
+  { name: 'Sponsorship', item: SPONSORSHIP_EXPERIENCE },
+  { name: 'Astrophysics', item: ASTROPHYSICS_RESEARCH },
+  { name: 'Asteroid search', item: IASC_EXPERIENCE },
+  { name: 'Chess', item: CHESS_EXPERIENCE },
 ];
 
-type IndustryTab = 'pipeline' | 'domains' | 'duties' | 'privacy';
-
-const INDUSTRY_TABS: readonly PlateTab<IndustryTab>[] = [
-  { id: 'pipeline', label: 'PIPELINE' },
-  { id: 'domains', label: 'CONTRIBUTIONS' },
-  { id: 'duties', label: 'RESPONSIBILITIES' },
-  { id: 'privacy', label: 'PRIVACY' },
-];
-
-const PIPELINE = HOARDSPACE_EXPERIENCE.pipelineStages ?? [];
-
-const STAGE_TABS: PlateTab<string>[] = PIPELINE.map((stage) => ({
-  id: stage.step,
-  label: `${stage.step} ${stage.title}`,
-  sub: stage.subtitle,
-}));
-
-const DOMAINS = [
-  ['Camera Ingestion & Video Streams', 'Stream acquisition and frame preprocessing pipelines from high-visibility advertising locations.'],
-  ['Pedestrian Detection & Counting', 'Computer vision algorithms for real-time pedestrian bounding and cross-line traversal tracking.'],
-  ['Temporal & Demographic Analytics', 'Associating footfall with time-window metadata and aggregate demographic distribution models.'],
-  ['Structured Buyer Intelligence', 'Synthesizing observational telemetry into structured exposure dossiers for hoarding media buyers.'],
-] as const;
-
-type ResearchTab = 'astrophysics' | 'iasc';
-
-const RESEARCH_TABS: readonly PlateTab<ResearchTab>[] = [
-  { id: 'astrophysics', label: 'ASTROPHYSICS' },
-  { id: 'iasc', label: 'ASTEROID SEARCH' },
-];
-
-const Ticks: FC<{ items?: readonly string[] }> = ({ items = [] }) => (
-  <ul className="p3r-ticks">
-    {items.map((item) => (
-      <li key={item}>{item}</li>
-    ))}
-  </ul>
-);
-
-const Chips: FC<{ items?: readonly string[] }> = ({ items = [] }) => (
-  <ul className="p3r-chips" aria-label="Skills and practices">
-    {items.map((item) => (
-      <li key={item} className="p3r-chip"><span>{item}</span></li>
-    ))}
-  </ul>
-);
-
-const Portals: FC<{ links: readonly ExperienceLink[]; children?: ReactNode }> = ({ links, children }) => {
-  const { playSfx } = useAudioContext();
-  return (
-    <div className="p3r-acts">
-      {links.map((link, i) => (
-        <a
-          key={link.url}
-          href={link.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`p3r-act ${i > 0 ? 'p3r-act--quiet' : ''}`}
-          onClick={() => playSfx('confirm')}
-          onMouseEnter={() => playSfx('hover')}
-        >
-          <span>
-            {link.label}
-            <ArchiveIcon name="arrow-up-right" size={16} />
-          </span>
-        </a>
-      ))}
-      {children}
-    </div>
-  );
-};
+const Links: FC<{ item: ExperienceItem }> = ({ item }) =>
+  item.links.map((link) => (
+    <PlateLink key={link.url} href={link.url}>{link.label}</PlateLink>
+  ));
 
 interface RecordProps {
-  title: string;
-  org: string;
-  orgSub?: string;
-  badge?: string;
-  summary: string;
-  /** Short beats shown as one slanted line. */
-  keywords: readonly string[];
-  recordTitle: string;
-  duties: readonly string[];
-  skills?: readonly string[];
-  /** Between the organisation and the summary, e.g. the HackNITR metric. */
-  lead?: ReactNode;
-  /** Links and cross-links. */
-  children?: ReactNode;
+  name: string;
+  item: ExperienceItem;
+  /** A number worth seeing first. */
+  figure?: ReactNode;
+  aside?: ReactNode;
 }
 
-/** One role: who, what, how, proof. Shared by every section but industry and chess. */
-const RoleRecord: FC<RecordProps> = ({
-  title, org, orgSub, badge, summary, keywords, recordTitle, duties, skills, lead, children,
-}) => (
-  <div className="p3r-stack p3r-cascade">
-    <div className="p3r-exp-head">
-      <h2 className="p3r-display">{title}</h2>
-      {badge && <span className="p3r-chip p3r-chip--red"><span>{badge}</span></span>}
-      <p className="p3r-exp-org">
-        {org}
-        {orgSub && <span>{orgSub}</span>}
-      </p>
-    </div>
-    {lead}
-    <p className="p3r-prose">{summary}</p>
-    <ul className="p3r-exp-keys">
-      {keywords.map((k) => (
-        <li key={k}>{k}</li>
-      ))}
-    </ul>
-    <div className="p3r-block">
-      <h3 className="p3r-subhead">{recordTitle}</h3>
-      <Ticks items={duties} />
-    </div>
-    <Chips items={skills} />
-    {children}
-  </div>
+const Record: FC<RecordProps> = ({ name, item, figure, aside }) => (
+  <PlateEntry
+    id={item.id}
+    title={name}
+    meta={[item.role, item.organization, item.subOrganization]}
+    aside={<>{aside}<Links item={item} /></>}
+  >
+    {figure}
+    <p>{item.summary}</p>
+    <PlateList items={item.responsibilities} />
+    <PlateTags label="Skills and practices" items={item.skillsAndPractices} />
+  </PlateEntry>
 );
 
 export const ExperiencePage: FC<ExperiencePageProps> = ({ onNavigate, onBackToMenu }) => {
-  const { playSfx } = useAudioContext();
-  const [section, setSection] = useState<SectionId>('industry');
-  const [industryTab, setIndustryTab] = useState<IndustryTab>('pipeline');
-  const [stageStep, setStageStep] = useState(PIPELINE[0].step);
-  const [researchTab, setResearchTab] = useState<ResearchTab>('astrophysics');
-  const stage = PIPELINE.find((s) => s.step === stageStep) ?? PIPELINE[0];
+  const motionAllowed = useMotionAllowed();
+
+  const jumpTo = (id: string) => {
+    const heading = document.getElementById(id);
+    heading?.scrollIntoView({ behavior: motionAllowed ? 'smooth' : 'auto', block: 'start' });
+    heading?.focus({ preventScroll: true });
+  };
 
   return (
-    <InternalPageLayout
-      title="EXPERIENCE"
-      sublabel="FIELD OPERATIONS & ARCHIVE"
-      sectionId="004"
-      characterId="mitsuru"
-      currentRoute="/experience"
-      onNavigate={onNavigate}
-      onBackToMenu={onBackToMenu}
-    >
-      <div className="p3r-experience-screen">
-        <header className="p3r-exp-hero">
-          <div className="p3r-exp-hero-main">
-            <p className="p3r-exp-hero-line">WORK, COMMUNITY, RESEARCH, ACHIEVEMENTS</p>
-            <p className="p3r-prose">
-              A record of the roles, communities and pursuits shaping my journey beyond the code.
-            </p>
-          </div>
-          <StagePortrait
-            characterId="mitsuru"
-            alt="Mitsuru Kirijo — Field Operations"
-            label="Field Operations Personnel Card"
-            caption={['FIELD OPS ARCHIVE', 'EMPRESS 003']}
-          />
-        </header>
+    <PlateLayout title="Experience" currentRoute="/experience" onNavigate={onNavigate} onBackToMenu={onBackToMenu}>
+      <PlateHero
+        title="Experience"
+        characterId="mitsuru"
+        lead="The roles, communities and pursuits that shape my work beyond the code."
+      />
 
-        <div className="p3r-split">
-          <PlateTabs
-            idBase="exp"
-            label="Experience record"
-            items={SECTIONS}
-            value={section}
-            onChange={setSection}
-            layout="stack"
-          />
-
-          <SlashPanel idBase="exp" active={section}>
-            <article className="p3r-panel">
-              <span className="p3r-ghost" aria-hidden="true">
-                {String(SECTIONS.findIndex((s) => s.id === section) + 1).padStart(2, '0')}
-              </span>
-
-              {section === 'industry' && (
-                <div className="p3r-stack p3r-cascade">
-                  <div className="p3r-exp-head">
-                    <h2 className="p3r-display">{HOARDSPACE_EXPERIENCE.role}</h2>
-                    <span className="p3r-chip p3r-chip--red"><span>FEATURED ENGAGEMENT</span></span>
-                    <p className="p3r-exp-org">
-                      {HOARDSPACE_EXPERIENCE.organization}
-                      <span>{HOARDSPACE_EXPERIENCE.subOrganization}, {HOARDSPACE_EXPERIENCE.location}</span>
-                    </p>
-                  </div>
-                  <p className="p3r-subhead">SPECIALISATION: {HOARDSPACE_EXPERIENCE.headline}</p>
-                  <p className="p3r-prose">{HOARDSPACE_EXPERIENCE.summary}</p>
-                  <Portals links={HOARDSPACE_EXPERIENCE.links} />
-
-                  <PlateTabs
-                    idBase="hoard"
-                    label="HoardSpace details"
-                    items={INDUSTRY_TABS}
-                    value={industryTab}
-                    onChange={setIndustryTab}
-                  />
-
-                  <SlashPanel idBase="hoard" active={industryTab} className="p3r-exp-detail">
-                    {industryTab === 'pipeline' && (
-                      <div className="p3r-stack">
-                        <h3 className="p3r-subhead">
-                          AUDIENCE ANALYTICS PIPELINE: CCTV OBSERVATIONS TO BUYER DOSSIER
-                        </h3>
-                        <PlateTabs
-                          idBase="stage"
-                          label="5-Stage Processing Pipeline"
-                          items={STAGE_TABS}
-                          value={stage.step}
-                          onChange={setStageStep}
-                          layout="chain"
-                        />
-                        <SlashPanel idBase="stage" active={stage.step}>
-                          <div className="p3r-exp-stage">
-                            <span className="p3r-exp-stage-num" aria-hidden="true">{stage.step}</span>
-                            <div className="p3r-block">
-                              <h4 className="p3r-exp-stage-title">{stage.title}: {stage.subtitle}</h4>
-                              <p className="p3r-prose">{stage.description}</p>
-                              <p className="p3r-exp-focus">
-                                CORE ENGINEERING FOCUS
-                                <span>{stage.techFocus}</span>
-                              </p>
-                            </div>
-                          </div>
-                        </SlashPanel>
-                      </div>
-                    )}
-
-                    {industryTab === 'domains' && (
-                      <div className="p3r-stack">
-                        <h3 className="p3r-subhead">CORE TECHNICAL CONTRIBUTION DOMAINS</h3>
-                        <ul className="p3r-exp-domains p3r-cascade">
-                          {DOMAINS.map(([title, text]) => (
-                            <li key={title} onMouseEnter={() => playSfx('hover')}>
-                              <h4>{title}</h4>
-                              <p>{text}</p>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {industryTab === 'duties' && (
-                      <div className="p3r-stack">
-                        <h3 className="p3r-subhead">DETAILED TECHNICAL RESPONSIBILITIES &amp; SKILLS</h3>
-                        <Ticks items={HOARDSPACE_EXPERIENCE.responsibilities} />
-                        <Chips items={HOARDSPACE_EXPERIENCE.skillsAndPractices} />
-                      </div>
-                    )}
-
-                    {industryTab === 'privacy' && (
-                      <div className="p3r-stack">
-                        <h3 className="p3r-subhead">ARCHITECTURE &amp; PRIVACY SAFEGUARDS</h3>
-                        <Ticks items={HOARDSPACE_EXPERIENCE.privacySafeguards} />
-                      </div>
-                    )}
-                  </SlashPanel>
-                </div>
-              )}
-
-              {section === 'opensource' && (
-                <RoleRecord
-                  title={GSSOC_EXPERIENCE.role}
-                  org={GSSOC_EXPERIENCE.organization}
-                  orgSub={GSSOC_EXPERIENCE.subOrganization}
-                  summary={GSSOC_EXPERIENCE.summary}
-                  keywords={['Codebase Exploration', 'Issue Investigation', 'Bug Fixes & Feature Work', 'Pull-Request Collaboration']}
-                  recordTitle="COLLABORATIVE CONTRIBUTIONS & PRACTICES"
-                  duties={GSSOC_EXPERIENCE.responsibilities}
-                  skills={GSSOC_EXPERIENCE.skillsAndPractices}
-                >
-                  <Portals links={GSSOC_EXPERIENCE.links} />
-                </RoleRecord>
-              )}
-
-              {section === 'leadership' && (
-                <RoleRecord
-                  title={HACKNITR_EXPERIENCE.role}
-                  badge="FLAGSHIP HACKATHON"
-                  org={HACKNITR_EXPERIENCE.organization}
-                  orgSub={HACKNITR_EXPERIENCE.subOrganization}
-                  lead={
-                    <p className="p3r-exp-metric">
-                      <span className="p3r-exp-metric-num"><CountUp value={6200} />+</span>
-                      <span>Officially reported registrations (specifically HackNITR 7.0)</span>
-                    </p>
-                  }
-                  summary={HACKNITR_EXPERIENCE.summary}
-                  keywords={['Event Coordination', 'Sponsor Outreach', 'Partnership Communication', 'Cross-Team Execution']}
-                  recordTitle="ORGANISING RESPONSIBILITIES & LOGISTICS"
-                  duties={HACKNITR_EXPERIENCE.responsibilities}
-                  skills={HACKNITR_EXPERIENCE.skillsAndPractices}
-                >
-                  <Portals links={HACKNITR_EXPERIENCE.links} />
-                </RoleRecord>
-              )}
-
-              {section === 'sponsorship' && (
-                <RoleRecord
-                  title="SPONSORSHIP & PARTNERSHIPS"
-                  org={SPONSORSHIP_EXPERIENCE.organization}
-                  orgSub={SPONSORSHIP_EXPERIENCE.subOrganization}
-                  summary={SPONSORSHIP_EXPERIENCE.summary}
-                  keywords={['Market & Tech Partner Research', 'Proposal & Pitch Drafting', 'Corporate Outreach & Calls', 'In-Kind Deliverable Coordination']}
-                  recordTitle="OUTREACH EXECUTION & PARTNER FULFILLMENT"
-                  duties={SPONSORSHIP_EXPERIENCE.responsibilities}
-                  skills={SPONSORSHIP_EXPERIENCE.skillsAndPractices}
-                />
-              )}
-
-              {section === 'research' && (
-                <div className="p3r-stack">
-                  <PlateTabs
-                    idBase="research"
-                    label="Research records"
-                    items={RESEARCH_TABS}
-                    value={researchTab}
-                    onChange={setResearchTab}
-                  />
-                  <SlashPanel idBase="research" active={researchTab}>
-                    {researchTab === 'astrophysics' ? (
-                      <RoleRecord
-                        title="ASTROPHYSICS"
-                        org="Independent Student Researcher"
-                        orgSub="Computational Radio Astronomy"
-                        summary={ASTROPHYSICS_RESEARCH.summary}
-                        keywords={['Astronomical Radio Signals', 'Time-Frequency Analysis', 'Scientific Data Exploration', 'Anomaly Detection']}
-                        recordTitle="RESEARCH METHODOLOGIES & SIGNAL PIPELINES"
-                        duties={ASTROPHYSICS_RESEARCH.responsibilities}
-                        skills={ASTROPHYSICS_RESEARCH.skillsAndPractices}
-                      >
-                        <div className="p3r-exp-aethon">
-                          <p>
-                            PROJECT AETHON (ASTRONOMICAL TRANSIENT DETECTOR)
-                            <span>Related scientific software loadout</span>
-                          </p>
-                          <button
-                            type="button"
-                            className="p3r-act"
-                            onClick={() => {
-                              playSfx('confirm');
-                              onNavigate('/resume');
-                            }}
-                            onMouseEnter={() => playSfx('hover')}
-                          >
-                            <span>
-                              EXPLORE PROJECT AETHON
-                              <ArchiveIcon name="arrow-up-right" size={16} />
-                            </span>
-                          </button>
-                        </div>
-                      </RoleRecord>
-                    ) : (
-                      <RoleRecord
-                        title="ASTEROID SEARCH PARTICIPANT"
-                        org="International Astronomical Search Collaboration"
-                        orgSub="Citizen Science Initiative Featured by NASA Science"
-                        summary={IASC_EXPERIENCE.summary}
-                        keywords={['Telescope Image Sets', 'Moving-Object Inspection', 'Asteroid Candidate Analysis', 'Campaign Participation']}
-                        recordTitle="ASTROMETRICA WORKFLOW & MPC REPORTING"
-                        duties={IASC_EXPERIENCE.responsibilities}
-                        skills={IASC_EXPERIENCE.skillsAndPractices}
-                      >
-                        <Portals links={IASC_EXPERIENCE.links} />
-                      </RoleRecord>
-                    )}
-                  </SlashPanel>
-                </div>
-              )}
-
-              {section === 'beyond' && (
-                <div className="p3r-exp-chess">
-                  <div className="p3r-exp-board" data-tilt>
-                    <span className="p3r-exp-rating">~<CountUp value={1350} /></span>
-                    <span className="p3r-exp-rating-label">Chess.com rating</span>
-                  </div>
-                  <div className="p3r-stack p3r-cascade">
-                    <h2 className="p3r-display">BEYOND ENGINEERING</h2>
-                    <p className="p3r-subhead">
-                      A personal pursuit of strategic thinking, calculation and long-term decision making.
-                    </p>
-                    <blockquote className="p3r-exp-quote">
-                      &ldquo;{CHESS_EXPERIENCE.supportingQuote}&rdquo;
-                    </blockquote>
-                    <p className="p3r-prose">{CHESS_EXPERIENCE.summary}</p>
-                    <Chips items={CHESS_EXPERIENCE.skillsAndPractices} />
-                  </div>
-                </div>
-              )}
-            </article>
-          </SlashPanel>
+      <section className="pl-deep" aria-label="All records">
+        <div className="pl-wrap">
+          <ul className="pl-rows">
+            {RECORDS.map(({ name, item }) => (
+              <PlateRow key={item.id} compact icon="chevron-down" name={name} onSelect={() => jumpTo(item.id)}>
+                <b>{item.role}</b>
+                <br />
+                {item.headline}
+              </PlateRow>
+            ))}
+          </ul>
         </div>
-      </div>
-    </InternalPageLayout>
+      </section>
+
+      <PlateSheet title="The record">
+        <PlateEntry
+          id={HOARDSPACE_EXPERIENCE.id}
+          title="HoardSpace"
+          meta={[
+            HOARDSPACE_EXPERIENCE.role,
+            HOARDSPACE_EXPERIENCE.organization,
+            HOARDSPACE_EXPERIENCE.subOrganization,
+            HOARDSPACE_EXPERIENCE.location,
+          ]}
+          aside={<Links item={HOARDSPACE_EXPERIENCE} />}
+        >
+          <p className="xp-headline">{HOARDSPACE_EXPERIENCE.headline}</p>
+          <p>{HOARDSPACE_EXPERIENCE.summary}</p>
+          <PlateList items={HOARDSPACE_EXPERIENCE.responsibilities} />
+          <PlateTags label="Skills and practices" items={HOARDSPACE_EXPERIENCE.skillsAndPractices} />
+        </PlateEntry>
+
+        <section className="xp-pipeline" aria-labelledby="xp-pipeline-title">
+          <h3 id="xp-pipeline-title">From a CCTV frame to a buyer’s report</h3>
+          <ol>
+            {HOARDSPACE_EXPERIENCE.pipelineStages?.map((stage) => (
+              <li key={stage.step}>
+                <h4>{stage.title}</h4>
+                <p className="xp-stage-sub">{stage.subtitle}</p>
+                <p>{stage.description}</p>
+                <p className="xp-stage-focus">{stage.techFocus}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <div className="pl-columns pl-columns--even xp-detail">
+          <section>
+            <h3>What I work on there</h3>
+            <dl>
+              {HOARDSPACE_DOMAINS.map(({ title, text }) => (
+                <div key={title}>
+                  <dt>{title}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section>
+            <h3>How it protects privacy</h3>
+            <PlateList items={HOARDSPACE_EXPERIENCE.privacySafeguards} />
+          </section>
+        </div>
+
+        <Record name="GSSoC" item={GSSOC_EXPERIENCE} />
+        <Record
+          name="HackNITR"
+          item={HACKNITR_EXPERIENCE}
+          figure={
+            <p className="xp-figure">
+              <b><CountUp value={6200} />+</b>
+              Officially reported registrations for HackNITR 7.0
+            </p>
+          }
+        />
+        <Record name="Sponsorship" item={SPONSORSHIP_EXPERIENCE} />
+        <Record
+          name="Astrophysics"
+          item={ASTROPHYSICS_RESEARCH}
+          aside={
+            <button type="button" className="pl-link" onClick={() => onNavigate('/projects?mission=quest-02')}>
+              See Project AETHON
+            </button>
+          }
+        />
+        <Record name="Asteroid search" item={IASC_EXPERIENCE} />
+        <Record
+          name="Chess"
+          item={CHESS_EXPERIENCE}
+          figure={
+            <p className="xp-figure">
+              <b>~<CountUp value={1350} /></b>
+              Chess.com rating
+            </p>
+          }
+        />
+      </PlateSheet>
+    </PlateLayout>
   );
 };

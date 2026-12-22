@@ -5,79 +5,23 @@
 /* Google Fonts are preconnected and loaded asynchronously in index.html to avoid render-blocking waterfalls */
 
 :root {
-  /* ================================================================
-     ABYSSAL EDITORIAL — THE SEA OF SOULS PALETTE
-     ================================================================ */
-  --abyss-midnight: #030B19; /* Primary environment */
-  --abyss-navy: #09264B;     /* Secondary surfaces */
-  --abyss-deep: #0D3D75;     /* Structural blue planes */
-  --abyss-reload: #1558D6;   /* Strong interactive surfaces */
-  --abyss-cyan: #37D9F2;     /* Small accents and indicators */
-  --abyss-ice: #F1F5FA;      /* Main typography & high-contrast plates */
-  --abyss-mist: #A4B8CD;     /* Secondary / metadata text */
-  --abyss-pink: #F0195B;     /* Selected and critical actions */
-  --abyss-white: #FFFFFF;    /* Pure emphasis */
+  /* Blue is where you choose, white is where you read. See DESIGN.md. */
+  --field-sky: #0FB1F5;   /* key-art blue: ink text only (8.1:1) */
+  --field-deep: #1558D6;  /* under the water: white text (6.2:1) */
+  --plate: #FFFFFF;       /* the picked plate, and every reading surface */
+  --ink: #030B19;
+  --ink-soft: #35465F;    /* secondary text on white (9:1) */
+  --on-deep-soft: #DCE8FF;/* secondary text on the deep field */
+  --mark: #CF0F4A;        /* the selected thing, on white or sky */
+  --slant: 14deg;
+  --page-max: 1240px;
+  --page-gutter: clamp(20px, 5vw, 72px);
 
-  /* P3R Canonical Mapping */
-  --p3r-ink: #030B19;
-  --p3r-deep: #061321;
-  --p3r-navy: #09264B;
-  --p3r-slate: #0D3D75;
-  --p3r-blue: #1558D6;
-  --p3r-royal: #1558D6;
-  --p3r-cyan: #37D9F2;
-  --p3r-ice: #F1F5FA;
-  --p3r-mist: #A4B8CD;
-  --p3r-muted: #A4B8CD;   /* Secondary metadata text (alias of --p3r-mist) */
-  --p3r-white: #F1F5FA;
-  --p3r-snow: #FFFFFF;
-  
-  /* Accent System */
-  --p3r-red: #F0195B;
-  --p3r-red-deep: #CF0F4A; /* white text on this clears 4.5:1 */
-  --p3r-magenta: #f43f7a;
-  --p3r-rose: #ff6b9d;
-  --p3r-crimson: #dc143c;
-  --p3r-amber: #f59e0b;
-  
-  /* Editorial Surfaces */
-  --p3r-panel: rgba(9, 38, 75, 0.95);
-  --p3r-panel-light: rgba(13, 61, 117, 0.9);
-  --p3r-panel-border: rgba(55, 217, 242, 0.35);
-  --p3r-glass: rgba(55, 217, 242, 0.05);
-
-  /* Angular Editorial Cuts */
-  --p3r-cut-sm: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-  --p3r-cut-md: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
-  --p3r-cut-diagonal: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
-  --p3r-cut-plate: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-  
-  /* Typography Scale */
   --font-display: 'Anton', 'Impact', sans-serif;
-  --font-ui: 'Bebas Neue', 'Impact', sans-serif;
   --font-body: 'Montserrat', -apple-system, sans-serif;
-  
-  /* Spacing */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 40px;
-  --space-2xl: 64px;
-  
-  /* Animation */
+
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
-  --duration-fast: 150ms;
-  --duration-normal: 300ms;
-  --duration-slow: 600ms;
-  --duration-cinematic: 1200ms;
-  
-  /* Layout */
-  --safe-area-top: env(safe-area-inset-top, 0px);
-  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
-  --safe-area-left: env(safe-area-inset-left, 0px);
-  --safe-area-right: env(safe-area-inset-right, 0px);
 }
 
 /* Reset */
@@ -98,8 +42,8 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: var(--p3r-ink);
-  color: var(--p3r-white);
+  background-color: var(--field-sky);
+  color: var(--ink);
   overflow: hidden;
   height: 100%;
   line-height: 1.5;
@@ -145,26 +89,14 @@ button {
 
 /* Selection */
 ::selection {
-  background: var(--p3r-red);
-  color: var(--p3r-snow);
+  background: var(--mark);
+  color: var(--plate);
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: var(--p3r-ink);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--p3r-slate);
-  border-radius: 2px;
-}
-
-/* Focus Ring */
+/* Focus ring: ink on sky and white; screens on the deep field set --focus */
 :focus-visible {
-  outline: 2px solid var(--p3r-cyan);
-  outline-offset: 2px;
+  outline: 3px solid var(--focus, var(--ink));
+  outline-offset: 3px;
 }
 
 .p3r-line-icon {
@@ -191,25 +123,12 @@ button {
   left: -9999px;
   top: 8px;
   z-index: 2500;
-  padding: 10px 18px;
-  background: var(--p3r-ink);
-  color: var(--p3r-ice);
-  border: 2px solid var(--p3r-cyan);
-  font-family: var(--font-ui);
-  font-size: 0.88rem;
-  letter-spacing: 0.14em;
-  text-decoration: none;
-  text-transform: uppercase;
+  padding: 12px 20px;
+  background: var(--plate);
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .p3r-skip-link:focus {
   left: 16px;
-  outline: 2px solid var(--p3r-cyan);
-  outline-offset: 2px;
-}
-
-@keyframes p3rSpin {
-  to {
-    transform: rotate(360deg);
-  }
 }

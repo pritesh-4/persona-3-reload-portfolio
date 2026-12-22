@@ -1,19 +1,12 @@
 import { useState, useEffect, type CSSProperties, type FC } from 'react';
-import { InternalPageLayout } from '../components/layout/InternalPageLayout';
-import { ArchiveIcon } from '../components/shared/ArchiveIcons';
+import { PlateLayout } from '../components/layout/PlateLayout';
 import { CountUp } from '../components/shared/CountUp';
-import { PlateTabs, type PlateTab } from '../components/shared/PlateTabs';
-import { SlashPanel } from '../components/shared/SlashPanel';
-import {
-  CHARACTER_ATTRIBUTES,
-  type CharacterAttribute,
-} from '../data/characterStatusData';
-import {
-  CALENDAR_MILESTONES,
-  CALENDAR_YEARS,
-  type CalendarMilestone,
-} from '../data/calendarData';
-import { useAudioContext } from '../hooks/useAudioContext';
+import { PlateEntry, PlateList, PlateTags } from '../components/shared/PlateEntry';
+import { PlateHero } from '../components/shared/PlateHero';
+import { PlateRow } from '../components/shared/PlateRow';
+import { PlateSheet } from '../components/shared/PlateSheet';
+import { CALENDAR_MILESTONES, CALENDAR_YEARS } from '../data/calendarData';
+import { CHARACTER_ATTRIBUTES } from '../data/characterStatusData';
 import '../styles/pages/stats.css';
 
 interface GitHubRepo {
@@ -48,81 +41,82 @@ const GITHUB_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes cache to protect unaut
 
 const BENCHMARK_FALLBACK_STATS: StatsState = {
   loading: false,
-  publicRepos: 19,
+  publicRepos: 20,
   followers: 8,
   following: 6,
-  starsCount: 9,
+  starsCount: 10,
   forksCount: 2,
   isCached: true,
   cacheSource: 'BENCHMARK',
-  cachedTimestamp: 'Oct 2026',
+  cachedTimestamp: '22 Dec 2026',
   repos: [
     {
       id: 1,
+      name: 'Project_Zogan',
+      description: 'Open-source early warning for human-elephant conflict: detects elephants on camera, scores the risk and alerts the village.',
+      html_url: 'https://github.com/pritesh-4/Project_Zogan',
+      language: 'Python',
+      stargazers_count: 1,
+      forks_count: 0,
+      updated_at: '2026-12-22',
+    },
+    {
+      id: 2,
       name: 'SIH-2026---SALVUS',
       description: 'AI-assisted disaster intelligence and responder dispatch coordination platform.',
       html_url: 'https://github.com/pritesh-4/SIH-2026---SALVUS',
       language: 'Python',
       stargazers_count: 0,
-      forks_count: 0,
-      updated_at: '2026-09-02',
-    },
-    {
-      id: 2,
-      name: 'Project_RouteMind',
-      description: 'Intelligent AI model routing platform analyzing query intent to dispatch requests across best-fit LLMs.',
-      html_url: 'https://github.com/pritesh-4/Project_RouteMind',
-      language: 'JavaScript',
-      stargazers_count: 4,
       forks_count: 1,
-      updated_at: '2026-07-22',
+      updated_at: '2026-11-13',
     },
     {
       id: 3,
-      name: 'Project_DevLore',
-      description: 'Interactive developer quiz platform featuring customizable trivia, performance tracking, and analytics.',
-      html_url: 'https://github.com/pritesh-4/Project_DevLore',
-      language: 'CSS',
-      stargazers_count: 3,
-      forks_count: 0,
-      updated_at: '2026-06-10',
-    },
-    {
-      id: 4,
       name: 'Project_Aethon',
-      description: 'AI-driven astronomical signal discovery using time-frequency analysis and unsupervised anomaly detection.',
+      description: 'Searches radio telescope recordings for unusual signals with unsupervised anomaly detection and Doppler drift analysis.',
       html_url: 'https://github.com/pritesh-4/Project_Aethon',
       language: 'Python',
       stargazers_count: 0,
       forks_count: 0,
-      updated_at: '2026-10-12',
+      updated_at: '2026-11-12',
+    },
+    {
+      id: 4,
+      name: 'Project_ORBIT',
+      description: 'A physical Robo companion sitting on your desk and guiding you like a true TARS.',
+      html_url: 'https://github.com/pritesh-4/Project_ORBIT',
+      language: 'C++',
+      stargazers_count: 0,
+      forks_count: 0,
+      updated_at: '2026-11-12',
     },
     {
       id: 5,
-      name: 'Project_Zogan',
-      description: 'AI-assisted wildlife monitoring prototype for elephant detection, ByteTrack tracking, and geofenced risk modeling.',
-      html_url: 'https://github.com/pritesh-4/Project_Zogan',
-      language: 'Python',
-      stargazers_count: 0,
-      forks_count: 0,
-      updated_at: '2026-10-04',
-    },
-    {
-      id: 6,
       name: 'Project-FRIDAY',
-      description: 'Personal virtual assistant exploring voice-first interaction, cognitive memory, and WebGL shader orb.',
+      description: 'Personal virtual assistant exploring voice-first interaction, long-term memory and goal planning.',
       html_url: 'https://github.com/pritesh-4/Project-FRIDAY',
       language: 'Python',
       stargazers_count: 0,
       forks_count: 0,
-      updated_at: '2026-08-20',
+      updated_at: '2026-08-15',
+    },
+    {
+      id: 6,
+      name: 'Project_RouteMind',
+      description: 'Routes each question to the best-suited AI model and explains the choice.',
+      html_url: 'https://github.com/pritesh-4/Project_RouteMind',
+      language: 'JavaScript',
+      stargazers_count: 4,
+      forks_count: 1,
+      updated_at: '2026-08-15',
     },
   ],
+  // Bytes of code in the six repositories above
   languages: [
-    { name: 'Python', percentage: 46, byteCount: 421500 },
-    { name: 'TypeScript / JavaScript', percentage: 34, byteCount: 312000 },
-    { name: 'HTML / CSS', percentage: 14, byteCount: 128400 },
-    { name: 'C / C++', percentage: 6, byteCount: 55000 },
+    { name: 'Python', percentage: 60, byteCount: 4664356 },
+    { name: 'JavaScript', percentage: 25, byteCount: 1908440 },
+    { name: 'TypeScript', percentage: 13, byteCount: 972657 },
+    { name: 'C++', percentage: 2, byteCount: 150336 },
   ],
 };
 
@@ -161,41 +155,23 @@ function getInitialGitHubStats(): StatsState {
   };
 }
 
-type StatsTab = 'TELEMETRY' | 'CALENDAR';
-
 interface StatsPageProps {
   onNavigate: (route: string) => void;
   onBackToMenu: () => void;
 }
 
-const VIEW_TABS: readonly PlateTab<StatsTab>[] = [
-  { id: 'TELEMETRY', label: 'TELEMETRY & GITHUB STATUS' },
-  { id: 'CALENDAR', label: 'DEVELOPMENT CALENDAR' },
-];
+/** Says where the numbers come from, so a cached or archived figure is never read as live. */
+function sourceLine(stats: StatsState): string {
+  if (stats.loading) return 'Connecting to GitHub';
+  if (stats.cacheSource === 'LIVE') return `Live from GitHub, @pritesh-4, ${stats.cachedTimestamp}`;
+  if (stats.cacheSource === 'LOCAL_CACHE') return `Saved copy from GitHub, ${stats.cachedTimestamp}`;
+  return `Archived figures from ${stats.cachedTimestamp || 'Dec 2026'}. GitHub could not be reached`;
+}
 
-const FOCUS_TABS: PlateTab<string>[] = CHARACTER_ATTRIBUTES.map((attr) => ({
-  id: attr.id,
-  label: attr.name,
-}));
-
-const YEAR_TABS: PlateTab<string>[] = [
-  { id: 'ALL', label: 'ALL TIME' },
-  ...CALENDAR_YEARS.map((yr) => ({ id: String(yr), label: String(yr) })),
-];
-
-const kilobytes = (bytes?: number) => (bytes ? ` (${Math.round(bytes / 1024)} KB)` : '');
+const longDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
-  const { playSfx } = useAudioContext();
-  const [activeTab, setActiveTab] = useState<StatsTab>('TELEMETRY');
-
-  // Selected Technical Focus Area
-  const [selectedFocus, setSelectedFocus] = useState<CharacterAttribute>(CHARACTER_ATTRIBUTES[0]);
-
-  // Calendar State
-  const [selectedYear, setSelectedYear] = useState('ALL');
-  const [selectedMilestone, setSelectedMilestone] = useState<CalendarMilestone | null>(CALENDAR_MILESTONES[0]);
-
   // GitHub Live Telemetry State
   const [stats, setStats] = useState<StatsState>(getInitialGitHubStats);
 
@@ -338,260 +314,116 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
     };
   }, []);
 
-  const filteredMilestones =
-    selectedYear === 'ALL'
-      ? CALENDAR_MILESTONES
-      : CALENDAR_MILESTONES.filter((m) => String(m.year) === selectedYear);
+  const numbers = [
+    { label: 'Public repositories', value: stats.publicRepos },
+    { label: 'Followers', value: stats.followers },
+    { label: 'Following', value: stats.following },
+    { label: 'Stars', value: stats.starsCount },
+    { label: 'Forks', value: stats.forksCount },
+  ];
 
   return (
-    <InternalPageLayout
-      title="STATS"
-      sublabel="DEVELOPER TELEMETRY & CHRONOLOGICAL CALENDAR"
-      sectionId="006"
-      currentRoute="/stats"
-      onNavigate={onNavigate}
-      onBackToMenu={onBackToMenu}
-    >
-      <div className="p3r-stats-screen">
-        <div className="p3r-stats-toolbar">
-          <PlateTabs
-            idBase="stats"
-            label="Stats view"
-            items={VIEW_TABS}
-            value={activeTab}
-            onChange={setActiveTab}
-          />
+    <PlateLayout title="Stats" currentRoute="/stats" onNavigate={onNavigate} onBackToMenu={onBackToMenu}>
+      <PlateHero
+        title="Stats"
+        characterId="fuuka"
+        lead="GitHub numbers, what I can show for each skill, and a calendar of what I built when."
+      />
 
-          {/* Data Authenticity / Integrity Status Pill */}
-          <div className="p3r-telemetry-badge-box">
-            {stats.loading ? (
-              <span className="p3r-stat-status-pill loading">
-                <span className="p3r-status-dot" aria-hidden="true" /> Connecting to GitHub
-              </span>
-            ) : stats.cacheSource === 'LIVE' ? (
-              <span className="p3r-stat-status-pill live">
-                <span className="p3r-status-dot active" aria-hidden="true" /> Live Telemetry · @pritesh-4 · {stats.cachedTimestamp}
-              </span>
-            ) : stats.cacheSource === 'LOCAL_CACHE' ? (
-              <span className="p3r-stat-status-pill cached">
-                <span className="p3r-status-dot warning" aria-hidden="true" /> Cached Telemetry · {stats.cachedTimestamp}
-              </span>
-            ) : (
-              <span className="p3r-stat-status-pill cached">
-                <span className="p3r-status-dot warning" aria-hidden="true" /> Archival Benchmark · {stats.cachedTimestamp || 'Oct 2026'}
-              </span>
-            )}
+      <section className="pl-deep" aria-label="GitHub">
+        <div className="pl-wrap">
+          <div className="pl-deep-block">
+            <h2 className="pl-deep-title">What I write in</h2>
+            <div className="st-bar" aria-hidden="true">
+              {stats.languages.map((lang) => (
+                <i key={lang.name} style={{ '--share': lang.percentage } as CSSProperties} />
+              ))}
+            </div>
+            <ul className="st-langs">
+              {stats.languages.map((lang) => (
+                <li key={lang.name}>
+                  <b>{lang.percentage}%</b>
+                  <span>{lang.name}</span>
+                  {lang.byteCount ? <small>{Math.round(lang.byteCount / 1024)} KB</small> : null}
+                </li>
+              ))}
+            </ul>
+            <p className="st-source" aria-live="polite">
+              {sourceLine(stats)}. Shares are counted in bytes of code.
+            </p>
           </div>
-        </div>
 
-        <SlashPanel idBase="stats" active={activeTab}>
-          {activeTab === 'TELEMETRY' && (
-            <div className="p3r-telemetry">
-              <dl className="p3r-nums p3r-cascade">
-                <div className="p3r-num">
-                  <dt>Public Repositories</dt>
-                  <dd><CountUp value={stats.publicRepos} /></dd>
-                  <dd className="p3r-num-sub">GitHub account total</dd>
+          <div className="pl-deep-block">
+            <dl className="st-numbers">
+              {numbers.map(({ label, value }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd><CountUp value={value} /></dd>
                 </div>
-                <div className="p3r-num">
-                  <dt>Community Network</dt>
-                  <dd>
-                    <CountUp value={stats.followers} />
-                    <small> / {stats.following}</small>
-                  </dd>
-                  <dd className="p3r-num-sub">Followers · Following</dd>
-                </div>
-                <div className="p3r-num">
-                  <dt>Stars Collected</dt>
-                  <dd><CountUp value={stats.starsCount} /></dd>
-                  <dd className="p3r-num-sub">Across public repos</dd>
-                </div>
-                <div className="p3r-num">
-                  <dt>Total Forks</dt>
-                  <dd><CountUp value={stats.forksCount} /></dd>
-                  <dd className="p3r-num-sub">Community forks</dd>
-                </div>
-              </dl>
+              ))}
+            </dl>
+          </div>
 
-              <section className="p3r-lang" aria-labelledby="lang-heading">
-                <div className="p3r-stats-head">
-                  <h2 className="p3r-display" id="lang-heading">LANGUAGE DISTRIBUTION</h2>
-                  <span>Calculated from repository codebase byte counts</span>
-                </div>
-                <div className="p3r-lang-track" aria-hidden="true">
-                  {stats.languages.map((lang, idx) => (
-                    <span
-                      key={lang.name}
-                      className={`p3r-lang-seg seg-${idx}`}
-                      style={{ '--pct': `${lang.percentage}%`, '--i': idx } as CSSProperties}
-                      title={`${lang.name}: ${lang.percentage}%${kilobytes(lang.byteCount)}`}
-                    />
-                  ))}
-                </div>
-                <ul className="p3r-lang-legend">
-                  {stats.languages.map((lang, idx) => (
-                    <li key={lang.name}>
-                      <span className={`p3r-lang-key seg-${idx}`} aria-hidden="true" />
-                      <span className="p3r-lang-pct">{lang.percentage}%</span>
-                      <span>{lang.name}{kilobytes(lang.byteCount)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section className="p3r-stats-block" aria-labelledby="focus-heading">
-                <div className="p3r-stats-head">
-                  <h2 className="p3r-display" id="focus-heading">TECHNICAL DOMAIN FOCUS</h2>
-                  <span>Evidence-backed competencies</span>
-                </div>
-                <div className="p3r-split">
-                  <PlateTabs
-                    idBase="focus"
-                    label="Technical domains"
-                    items={FOCUS_TABS}
-                    value={selectedFocus.id}
-                    onChange={(id) => setSelectedFocus(CHARACTER_ATTRIBUTES.find((a) => a.id === id)!)}
-                    layout="stack"
-                  />
-                  <SlashPanel idBase="focus" active={selectedFocus.id}>
-                    <article className="p3r-panel">
-                      <div className="p3r-stack p3r-cascade">
-                        <h3 className="p3r-display">{selectedFocus.name}</h3>
-                        <div className="p3r-chips">
-                          <span className="p3r-chip p3r-chip--snow"><span>{selectedFocus.category.replace('_', ' ')}</span></span>
-                          <span className="p3r-chip"><span>{selectedFocus.experienceLabel}</span></span>
-                        </div>
-                        <p className="p3r-prose">{selectedFocus.evidenceSummary}</p>
-                        <div className="p3r-block">
-                          <h4 className="p3r-subhead">CORE SKILLS IN PRACTICE</h4>
-                          <ul className="p3r-chips">
-                            {selectedFocus.supportingSkills.map((sk) => (
-                              <li key={sk} className="p3r-chip"><span>{sk}</span></li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div className="p3r-block">
-                          <h4 className="p3r-subhead">CORRESPONDING REAL-WORLD EVIDENCE</h4>
-                          <ul className="p3r-ticks">
-                            {selectedFocus.relevantProjects.map((proj) => (
-                              <li key={proj.name}>
-                                <b>{proj.name} ({proj.role})</b>
-                                <br />
-                                {proj.evidence}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    </article>
-                  </SlashPanel>
-                </div>
-              </section>
-
-              <section className="p3r-stats-block" aria-labelledby="repos-heading">
-                <div className="p3r-stats-head">
-                  <h2 className="p3r-display" id="repos-heading">RECENT REPOSITORIES</h2>
-                  <a
-                    href="https://github.com/pritesh-4"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p3r-act p3r-act--quiet"
-                  >
-                    <span>
-                      VIEW ALL ON GITHUB
-                      <ArchiveIcon name="arrow-up-right" size={16} />
+          {stats.repos.length > 0 && (
+            <div className="pl-deep-block">
+              <h2 className="pl-deep-title">Recently updated</h2>
+              <ul className="pl-rows">
+                {stats.repos.slice(0, 6).map((repo) => (
+                  <PlateRow key={repo.id} compact href={repo.html_url} name={repo.name.replace(/[-_]+/g, ' ').trim()}>
+                    {repo.description ?? 'No description on GitHub.'}
+                    <span className="pl-row-note st-repo-note">
+                      {repo.language && <span>{repo.language}</span>}
+                      <span>{repo.stargazers_count} {repo.stargazers_count === 1 ? 'star' : 'stars'}</span>
+                      <span>{repo.forks_count} {repo.forks_count === 1 ? 'fork' : 'forks'}</span>
+                      <span>{longDate(repo.updated_at)}</span>
                     </span>
-                  </a>
-                </div>
-                <div className="p3r-repos">
-                  {stats.repos.slice(0, 6).map((repo) => (
-                    <a
-                      key={repo.id}
-                      href={repo.html_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p3r-repo"
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <span className="p3r-repo-name">{repo.name}</span>
-                      <span className="p3r-repo-desc">
-                        {repo.description || 'Public software engineering repository.'}
-                      </span>
-                      <span className="p3r-repo-meta">
-                        {repo.language && <b>{repo.language}</b>}
-                        <span>
-                          <ArchiveIcon name="star" size={14} />
-                          <span className="sr-only">Stars: </span>
-                          {repo.stargazers_count}
-                        </span>
-                        <span>
-                          <ArchiveIcon name="fork" size={14} />
-                          <span className="sr-only">Forks: </span>
-                          {repo.forks_count}
-                        </span>
-                        <span>Updated {repo.updated_at.slice(0, 10)}</span>
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              </section>
+                  </PlateRow>
+                ))}
+              </ul>
             </div>
           )}
+        </div>
+      </section>
 
-          {activeTab === 'CALENDAR' && (
-            <div className="p3r-cal">
-              <PlateTabs
-                idBase="year"
-                label="Year filter"
-                items={YEAR_TABS}
-                value={selectedYear}
-                onChange={setSelectedYear}
-              />
-
-              <div className="p3r-cal-grid" id="year-panel" role="tabpanel" aria-labelledby={`year-tab-${selectedYear}`}>
-                <div key={selectedYear} className="p3r-cal-list p3r-cascade">
-                  {filteredMilestones.map((m) => (
-                    <button
-                      key={m.id}
-                      type="button"
-                      aria-pressed={selectedMilestone?.id === m.id}
-                      className={`p3r-cal-card ${selectedMilestone?.id === m.id ? 'is-active' : ''}`}
-                      onClick={() => {
-                        playSfx('select');
-                        setSelectedMilestone(m);
-                      }}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <span className="p3r-cal-date">{m.date}</span>
-                      <span className="p3r-cal-title">{m.title}</span>
-                      <span className="p3r-cal-cat">{m.categoryLabel || m.category}</span>
-                    </button>
-                  ))}
+      <PlateSheet title="Evidence">
+        {CHARACTER_ATTRIBUTES.map((attr) => (
+          <PlateEntry key={attr.id} title={attr.name} meta={[attr.experienceLabel]}>
+            <p>{attr.evidenceSummary}</p>
+            <dl className="st-proof">
+              {attr.relevantProjects.map((project) => (
+                <div key={project.name}>
+                  <dt>
+                    {project.name}
+                    <span>{project.role}</span>
+                  </dt>
+                  <dd>{project.evidence}</dd>
                 </div>
+              ))}
+            </dl>
+            <PlateTags label="Skills behind it" items={attr.supportingSkills} />
+          </PlateEntry>
+        ))}
 
-                {selectedMilestone && (
-                  <aside key={selectedMilestone.id} className="p3r-panel p3r-cal-sheet" aria-live="polite">
-                    <div className="p3r-stack p3r-cascade">
-                      <span className="p3r-cal-sheet-date">{selectedMilestone.displayDate}</span>
-                      <h2 className="p3r-display">{selectedMilestone.title}</h2>
-                      <div className="p3r-chips">
-                        <span className="p3r-chip p3r-chip--snow"><span>{selectedMilestone.categoryLabel}</span></span>
-                        {selectedMilestone.relatedProject && (
-                          <span className="p3r-chip"><span>PROJECT: {selectedMilestone.relatedProject}</span></span>
-                        )}
-                      </div>
-                      <p className="p3r-prose">{selectedMilestone.summary}</p>
-                      {selectedMilestone.technicalDetails && (
-                        <p className="p3r-prose p3r-cal-details">{selectedMilestone.technicalDetails}</p>
-                      )}
-                    </div>
-                  </aside>
-                )}
-              </div>
+        <section className="pl-section" aria-labelledby="st-calendar">
+          <h3 id="st-calendar">Calendar</h3>
+          {CALENDAR_YEARS.map((year) => (
+            <div key={year} className="st-year">
+              <h4>{year}</h4>
+              <ol>
+                {CALENDAR_MILESTONES.filter((m) => m.year === year).map((m) => (
+                  <li key={m.id}>
+                    <p className="st-date">{m.displayDate.replace(` ${year}`, '')}</p>
+                    <h5>{m.title}</h5>
+                    <p>{m.summary}</p>
+                    <PlateList items={[m.technicalDetails]} />
+                    <p className="st-kind">{m.categoryLabel}, {m.relatedProject.replace(/[-_]+/g, ' ').trim()}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
-          )}
-        </SlashPanel>
-      </div>
-    </InternalPageLayout>
+          ))}
+        </section>
+      </PlateSheet>
+    </PlateLayout>
   );
 };

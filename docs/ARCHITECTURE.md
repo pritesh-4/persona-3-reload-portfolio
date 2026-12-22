@@ -64,7 +64,7 @@ $$X_{\text{screen}} = x(t) \times \frac{W_{\text{container}}}{420}, \quad Y_{\te
 
 All 7 arc destinations are visible at every width; only the stage size, label size and the blue plane behind them change below $900\text{px}$. `SYSTEM` (`008`) stays on the HUD gear button, so the 7-label spacing holds.
 
-**Top HUD**: music and the gear sit top-left. Top-right (`CalendarHud`) holds the date, the moon (press it for the Dark Hour theme) and compendium progress. `MenuBriefing` describes the highlighted section on desktop.
+**Top HUD**: music and the gear sit top-left. Beside the plane (`CalendarHud`) are the date, moon phase and compendium progress. The moon itself (`MenuMoon`) is behind the character; press it for the Dark Hour theme. `MenuBriefing` describes the highlighted section on desktop.
 
 ### D. Exploration Loop
 

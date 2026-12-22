@@ -1,338 +1,167 @@
-/* PAGE 001 · PERSONA: hero dossier, then profile / philosophy / interests */
+/* PERSONA: name in the water, projects under it, then the plate */
 
-.p3r-persona-screen {
-  display: flex;
-  flex-direction: column;
-  gap: 44px;
-  width: 100%;
-  max-width: 1240px;
-  margin: 0 auto;
-}
-
-.p3r-persona-hero {
+/* ---------------------------------------------------------------- hero */
+.pp-hero {
+  position: relative;
+  min-height: max(560px, 100cqh);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 410px);
-  gap: 48px;
-  align-items: stretch;
+  align-items: center;
+  overflow: clip;
+  background: var(--field-sky);
 }
 
-.p3r-persona-hero-main {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.p3r-persona-hero-name {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.8rem, 6.1vw, 5.6rem);
-  line-height: 1;
-  letter-spacing: 0;
-  color: var(--p3r-snow);
-  text-wrap: balance;
-}
-
-.p3r-persona-facts {
-  grid-template-columns: 1fr 1fr;
-  margin-top: 8px;
-}
-
-/* Photo record pinned to the portrait window */
-.p3r-persona-id {
+/* Key-art figure: its own ground is the same blue, so only the slanted cut shows */
+.pp-hero-art {
   position: absolute;
-  left: -6px;
-  top: 26px;
-  z-index: 4;
-  display: grid;
-  grid-template-columns: auto auto;
-  column-gap: 12px;
-  align-items: center;
-  padding: 7px 16px 7px 7px;
-  background: var(--p3r-ink);
-  border: 2px solid var(--p3r-snow);
-  rotate: -4deg;
-  animation: p3rIdPin 520ms var(--ease-out-expo) 900ms backwards;
-}
-
-.p3r-persona-id img {
-  grid-row: span 2;
-  width: 52px;
-  height: 64px;
-  object-fit: cover;
-}
-
-.p3r-persona-id-name {
-  align-self: end;
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  line-height: 1.2;
-}
-
-.p3r-persona-id-tag {
-  align-self: start;
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--p3r-cyan);
-}
-
-@keyframes p3rIdPin {
-  from {
-    opacity: 0;
-    scale: 1.7;
-    rotate: 8deg;
-  }
-}
-
-.p3r-persona-body {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.p3r-persona-body .p3r-ptabs {
-  padding-left: 12px;
-}
-
-@media (max-width: 960px) {
-  .p3r-persona-body .p3r-ptabs {
-    padding-left: 28px;
-  }
-}
-
-/* ---- Profile ---- */
-.p3r-persona-bio {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 48px;
-}
-
-.p3r-persona-bio-lead {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.p3r-persona-lead {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 1.16rem;
-  font-weight: 600;
-  line-height: 1.55;
-  color: var(--p3r-snow);
-}
-
-.p3r-persona-bio-work {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.p3r-persona-bio-work li {
-  padding: 18px 44px 18px 26px;
-  background: rgba(4, 16, 42, 0.5);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%);
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--ed-text-body);
-  transition: background-color 180ms linear;
-}
-
-.p3r-persona-bio-work li:hover {
-  background: rgba(21, 88, 214, 0.7);
-  color: var(--p3r-snow);
-}
-
-/* ---- Philosophy: three arcana cards dealt face-down, then turned ---- */
-.p3r-persona-philosophy,
-.p3r-persona-interests {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 4px 0 16px;
-}
-
-.p3r-tarot-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px;
-  padding: 6px 8px;
-}
-
-.p3r-tarot-slot {
-  position: relative;
-  perspective: 1200px;
-}
-
-.p3r-tarot-slot:nth-child(2) { --d: 130ms; }
-.p3r-tarot-slot:nth-child(3) { --d: 260ms; }
-
-.p3r-tarot {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
+  inset: 0 0 0 auto;
   height: 100%;
-  padding: 34px 30px 38px;
-  text-align: center;
-  background:
-    linear-gradient(106deg, transparent 0 58%, rgba(55, 217, 242, 0.13) 58% 70%, transparent 70%),
-    linear-gradient(170deg, #1b63e2 0%, #0d3690 48%, #081d46 100%);
-  outline: 2px solid #f4f1dc;
-  outline-offset: -10px;
-  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
-  animation: p3rTarotFront 760ms cubic-bezier(0.3, 0, 0.2, 1) calc(200ms + var(--d, 0ms)) backwards;
+  aspect-ratio: 1290 / 1080;
+  max-width: 66%;
+  background-position: 100% 60%;
+  background-size: auto 100%;
+  background-repeat: no-repeat;
+  clip-path: polygon(31% 0, 100% 0, 100% 100%, 0 100%);
+  animation: ppArtIn 900ms var(--ease-out-expo) 120ms backwards;
 }
 
-.p3r-tarot-back {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 50% 50%, #f4f1dc 0 26px, transparent 27px 38px, #f4f1dc 39px 41px, transparent 42px),
-    repeating-linear-gradient(45deg, rgba(55, 217, 242, 0.22) 0 2px, transparent 2px 14px),
-    linear-gradient(135deg, #1558d6, #0a1e44);
-  outline: 2px solid #f4f1dc;
-  outline-offset: -10px;
-  animation: p3rTarotBack 760ms cubic-bezier(0.3, 0, 0.2, 1) calc(200ms + var(--d, 0ms)) backwards;
+.pp-hero-copy {
+  position: relative;
+  padding-block: 8px 112px;
 }
 
-@keyframes p3rTarotFront {
-  from { transform: rotateY(-180deg); opacity: 0; }
-  50% { transform: rotateY(-90deg); opacity: 0; }
-  51% { opacity: 1; }
-}
-
-@keyframes p3rTarotBack {
-  from { transform: rotateY(0); opacity: 1; }
-  50% { transform: rotateY(90deg); opacity: 1; }
-  51% { opacity: 0; }
-  to { transform: rotateY(90deg); opacity: 0; }
-}
-
-.p3r-tarot-num {
-  font-family: var(--font-display);
-  font-size: 4.4rem;
-  line-height: 1;
-  color: #f4f1dc;
-}
-
-.p3r-tarot-title {
-  margin: 0;
+.pp-name {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.4rem;
-  line-height: 1.2;
-  color: var(--p3r-snow);
+  font-size: clamp(5rem, min(14vw, 20.5cqh), 15rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-left: -0.03em;
+}
+
+.pp-name > span {
+  display: block;
+  width: fit-content;
+  animation: ppLineIn 620ms var(--ease-out-expo) backwards;
+}
+
+.pp-name > span:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.pp-name > span:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.pp-headline {
+  max-width: 24ch;
+  margin-block: 20px 26px;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
   text-wrap: balance;
 }
 
-.p3r-tarot-text {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: #dbe7f7;
+@keyframes ppLineIn {
+  from {
+    transform: translateX(-60px) skewX(-14deg);
+    opacity: 0;
+  }
 }
 
-/* ---- Interests: the long research card anchors the spread ---- */
-.p3r-interests-grid {
+@keyframes ppArtIn {
+  from {
+    transform: translateX(12%);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- the plate */
+/* Each belief steps right along the same slant as the plates */
+.pp-beliefs {
+  list-style: none;
   display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
-  gap: 16px;
+  gap: clamp(40px, 5vw, 64px);
+  margin-top: 36px;
 }
 
-.p3r-interest-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 24px 28px 28px;
-  background: rgba(16, 50, 122, 0.72);
+.pp-beliefs li {
+  max-width: 62ch;
 }
 
-/* Blue sweep under the pointer */
-.p3r-interest-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 -20%;
-  z-index: -1;
-  background: var(--p3r-blue);
-  transform: skewX(-14deg) translateX(-112%);
-  transition: transform 420ms var(--ease-out-expo);
+.pp-beliefs li:nth-child(2) {
+  margin-left: 14%;
 }
 
-.p3r-interest-card:hover::before {
-  transform: skewX(-14deg) translateX(0);
+.pp-beliefs li:nth-child(3) {
+  margin-left: 28%;
 }
 
-.p3r-interest-card.is-research {
-  grid-area: 1 / 1 / span 2 / auto;
+.pp-beliefs h4 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--field-deep);
 }
 
-.p3r-interest-val {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.45rem;
-  line-height: 1.15;
-  color: var(--p3r-snow);
+.pp-beliefs p {
+  margin-top: 8px;
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
 }
 
-.is-research .p3r-interest-val {
-  font-size: 2.5rem;
+.pp-interests {
+  margin-top: 28px;
 }
 
-.p3r-interest-label {
-  margin-bottom: 12px;
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #9beefa;
+.pp-interests h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--field-deep);
 }
 
-@media (max-width: 960px) {
-  .p3r-persona-hero,
-  .p3r-persona-bio,
-  .p3r-interests-grid {
-    grid-template-columns: minmax(0, 1fr);
+.pp-interests p {
+  max-width: 62ch;
+  margin-top: 12px;
+}
+
+.pp-interests ul {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.pp-interests li + li {
+  margin-top: 10px;
+}
+
+/* ---------------------------------------------------------------- small screens */
+/* Upright screens: the figure goes under the name instead of beside it */
+@container stage (max-aspect-ratio: 13/10) {
+  .pp-hero {
+    align-items: start;
   }
 
-  .p3r-persona-hero {
-    gap: 28px;
+  .pp-hero-art {
+    inset: auto -14% 0 auto;
+    height: 46%;
+    max-width: none;
   }
 
-  .p3r-persona-bio {
-    gap: 28px;
+  .pp-hero-copy {
+    padding-block: 20px calc(46cqh + 8px);
   }
 
-  .p3r-tarot-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+  .pp-name {
+    font-size: clamp(4.5rem, min(27vw, 16cqh), 9rem);
   }
 
-  .p3r-interest-card.is-research {
-    grid-area: auto;
+  .pp-headline {
+    margin-block: 14px 20px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .p3r-tarot,
-  .p3r-tarot-back,
-  .p3r-persona-id {
-    animation: none;
+@media (max-width: 760px) {
+  .pp-beliefs li:nth-child(n) {
+    margin-left: 0;
   }
-}
-
-.reduced-motion-active :is(.p3r-tarot, .p3r-tarot-back, .p3r-persona-id) {
-  animation: none;
 }

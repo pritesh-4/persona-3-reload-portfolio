@@ -15,7 +15,7 @@ export interface CharacterAttribute {
 export const CHARACTER_ATTRIBUTES: CharacterAttribute[] = [
   {
     id: 'engineering',
-    name: 'SYSTEMS ENGINEERING',
+    name: 'Systems engineering',
     category: 'ENGINEERING',
     experienceLabel: 'Production Systems Architect & Dispatch Engine Lead',
     evidenceSummary:
@@ -30,49 +30,49 @@ export const CHARACTER_ATTRIBUTES: CharacterAttribute[] = [
       {
         name: 'SALVUS (SIH 2026)',
         role: 'Lead Systems Architect',
-        evidence: 'Architected SOS telemetry pipelines, priority triage queues, and responder dispatch matrices.'
+        evidence: 'Designed the path from a citizen’s SOS through 3-tier triage to a ranked rescue unit, with live updates over Socket.IO.'
       },
       {
         name: 'RouteMind AI',
-        role: 'Creator & Engineer',
-        evidence: 'Built latency-aware model dispatch and query intent classifier.'
+        role: 'Co-creator & Engineer',
+        evidence: 'Built with a teammate: an intent classifier and a scoring engine that weighs suitability, speed, cost, health and past success.'
       }
     ]
   },
   {
     id: 'ai-ml',
-    name: 'AI & MACHINE LEARNING',
+    name: 'AI & machine learning',
     category: 'AI_ML',
     experienceLabel: 'Edge Computer Vision & Multimodal Agent Integration',
     evidenceSummary:
-      'Practical expertise in dataset curation, object detection model training (YOLOv8), multi-object tracking, and multi-model LLM API orchestration.',
+      'Practical expertise in dataset curation, object detection model training (YOLO26), multi-object tracking, and multi-model LLM API orchestration.',
     supportingSkills: [
-      'Ultralytics YOLOv8 & PyTorch Pipelines',
+      'Ultralytics YOLO26 & PyTorch Pipelines',
       'ByteTrack Multi-Object Tracking & Kalman Association',
-      'OpenAI & Gemini API Prompt Engineering',
+      'Gemini, Groq & OpenRouter API Integration',
       'ChromaDB Vector Embeddings & Agent Memory'
     ],
     relevantProjects: [
       {
         name: 'Project Zogan',
         role: 'Computer Vision Engineer',
-        evidence: 'Curated 456 annotated training images; trained YOLOv8 achieving 88.2% mAP@50.'
+        evidence: 'Trained a YOLO26n model that found 91 of 104 elephants in 216 test photos with no false boxes at the live 0.70 threshold.'
       },
       {
         name: 'F.R.I.D.A.Y.',
         role: 'AI Systems Engineer',
-        evidence: 'Implemented conversational assistant with persistent cognitive context and WebGL visual orb.'
+        evidence: 'Built a voice assistant with long-term memory, a knowledge graph, goal planning and a WebGL orb.'
       },
       {
         name: 'Project AETHON',
         role: 'ML Researcher',
-        evidence: 'Formulated multimodal sensor anomaly pipeline specifications.'
+        evidence: 'Built a signal pipeline with interference checks, Isolation Forest detection and Doppler drift search.'
       }
     ]
   },
   {
     id: 'development',
-    name: 'FULL-STACK DEVELOPMENT',
+    name: 'Full-stack development',
     category: 'DEVELOPMENT',
     experienceLabel: 'Modern React 19, TypeScript & Async Python',
     evidenceSummary:
@@ -98,7 +98,7 @@ export const CHARACTER_ATTRIBUTES: CharacterAttribute[] = [
   },
   {
     id: 'problem-solving',
-    name: 'PROBLEM SOLVING & LOGIC',
+    name: 'Problem solving & logic',
     category: 'PROBLEM_SOLVING',
     experienceLabel: 'Algorithmic Optimization & Real-Time Triage',
     evidenceSummary:
@@ -107,13 +107,13 @@ export const CHARACTER_ATTRIBUTES: CharacterAttribute[] = [
       'Algorithms & Data Structures in C++ / Python',
       'Dynamic Route Calculation & Optimization',
       'Threshold-Based Triage Matrix Modeling',
-      'Edge Geofencing & Proximity Calculations'
+      'Camera Zones & Proximity Calculations'
     ],
     relevantProjects: [
       {
         name: 'SALVUS Responder Routing',
         role: 'Systems Engineer',
-        evidence: 'Devised real-time distance and severity weighting algorithm for emergency vehicle dispatch.'
+        evidence: 'Devised a six-factor formula that ranks rescue units by capability, availability, proximity, arrival time, workload and severity fit.'
       },
       {
         name: 'NIT Rourkela Coursework',
@@ -124,7 +124,7 @@ export const CHARACTER_ATTRIBUTES: CharacterAttribute[] = [
   },
   {
     id: 'design-creativity',
-    name: 'DESIGN & CREATIVITY',
+    name: 'Design & creativity',
     category: 'DESIGN',
     experienceLabel: 'Game UI Aesthetic & Narrative Web Craft',
     evidenceSummary:

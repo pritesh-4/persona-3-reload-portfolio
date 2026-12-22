@@ -68,10 +68,10 @@ export const FullMoonFinale: FC<FullMoonFinaleProps> = ({ total, onContact, onCl
           </p>
           <div className="p3r-finale-actions">
             <button type="button" className="p3r-finale-btn p3r-finale-btn--main" onClick={onContact}>
-              <span>SEND A MESSAGE</span>
+              <span>Send a message</span>
             </button>
             <button type="button" className="p3r-finale-btn" onClick={onClose}>
-              <span>KEEP EXPLORING</span>
+              <span>Keep exploring</span>
             </button>
           </div>
         </div>

@@ -42,7 +42,7 @@ export const CaptureLightbox: FC<CaptureLightboxProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     // Capture-phase listener: closes the lightbox and swallows the keydown so
-    // InternalPageLayout's global Escape handler cannot also fire back-to-menu.
+    // PlateLayout's global Escape handler cannot also fire back-to-menu.
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -70,58 +70,43 @@ export const CaptureLightbox: FC<CaptureLightboxProps> = ({
   return pagePortal(
     <div
       ref={trapRef}
-      className="p3r-lightbox"
+      className="qc-lightbox"
       role="dialog"
       aria-modal="true"
-      aria-label={`Capture inspection: ${capture.alt}`}
+      aria-label={capture.alt}
       onClick={() => {
         playSfx('back');
         onClose();
       }}
     >
-      <div className="p3r-lightbox-stage" onClick={e => e.stopPropagation()}>
-        <div className="p3r-lightbox-head">
-          <span className="p3r-lightbox-counter">
-            CAPTURE {String(index + 1).padStart(2, '0')} / {String(captures.length).padStart(2, '0')}
-          </span>
-          <button
-            type="button"
-            className="p3r-lightbox-close"
-            aria-label="Close capture inspection"
-            onClick={() => {
-              playSfx('back');
-              onClose();
-            }}
-          >
-            <ArchiveIcon name="close" size={14} />
-            <span>ESC</span>
-          </button>
-        </div>
+      <div className="qc-lightbox-stage" onClick={e => e.stopPropagation()}>
+        <button
+          type="button"
+          className="qc-lightbox-btn qc-lightbox-close"
+          aria-label="Close picture"
+          onClick={() => {
+            playSfx('back');
+            onClose();
+          }}
+        >
+          <ArchiveIcon name="close" size={22} />
+        </button>
 
-        <figure className="p3r-lightbox-figure">
+        <figure>
           <img src={capture.src} alt={capture.alt} decoding="async" />
-          <figcaption className="p3r-lightbox-caption">{capture.alt}</figcaption>
+          <figcaption>{capture.alt}</figcaption>
         </figure>
 
         {captures.length > 1 && (
-          <div className="p3r-lightbox-nav">
-            <button
-              type="button"
-              className="p3r-quest-action-btn"
-              aria-label="Previous capture"
-              onClick={goPrev}
-            >
-              <ArchiveIcon name="chevron-left" size={12} />
-              <span>PREV</span>
+          <div className="qc-lightbox-nav">
+            <button type="button" className="qc-lightbox-btn" aria-label="Previous picture" onClick={goPrev}>
+              <ArchiveIcon name="chevron-left" size={22} />
             </button>
-            <button
-              type="button"
-              className="p3r-quest-action-btn"
-              aria-label="Next capture"
-              onClick={goNext}
-            >
-              <span>NEXT</span>
-              <ArchiveIcon name="chevron-right" size={12} />
+            <span>
+              {index + 1} of {captures.length}
+            </span>
+            <button type="button" className="qc-lightbox-btn" aria-label="Next picture" onClick={goNext}>
+              <ArchiveIcon name="chevron-right" size={22} />
             </button>
           </div>
         )}

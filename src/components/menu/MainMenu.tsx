@@ -4,35 +4,22 @@ import { useMenuNavigation } from '../../hooks/useMenuNavigation';
 import { useAudioContext } from '../../hooks/useAudioContext';
 import { ArcNavigation } from './ArcNavigation';
 import { MenuBriefing } from './MenuBriefing';
+import { MenuMoon } from './MenuMoon';
 import { CalendarHud } from '../hud/CalendarHud';
 import { MusicControl } from '../hud/MusicControl';
 import { SystemGearButton } from '../hud/SystemGearButton';
 import { CharacterBackdrop } from '../shared/CharacterBackdrop';
 import { SeaOfSouls } from '../shared/SeaOfSouls';
 import { usePointerParallax } from '../../hooks/usePointerParallax';
-import { PERSONA_BACKGROUNDS, PERSONA_CHARACTERS } from '../../config/personaAssets';
-import { MENU_SECTION_ART_CONFIG, DARK_HOUR_THEME_OVERRIDE } from '../../config/menuArtConfig';
+import { PERSONA_CHARACTERS } from '../../config/personaAssets';
+import { getCutout } from '../../lib/cutout';
+import '../../styles/plate.css';
 import '../../styles/menu.css';
 
 interface MainMenuProps {
   onBackToTitle: () => void;
   onNavigate?: (route: string) => void;
 }
-
-const PRELOAD_ASSETS = [
-  PERSONA_BACKGROUNDS.keyArt.path,
-  PERSONA_BACKGROUNDS.mainVisual.path,
-  PERSONA_BACKGROUNDS.promoGroup.path,
-  PERSONA_BACKGROUNDS.titleComposition.path,
-  PERSONA_CHARACTERS.makoto.path,
-  PERSONA_CHARACTERS.aigis.path,
-  PERSONA_CHARACTERS.akihiko.path,
-  PERSONA_CHARACTERS.mitsuru.path,
-  PERSONA_CHARACTERS.shinjiro.path,
-  PERSONA_CHARACTERS.fuuka.path,
-  PERSONA_CHARACTERS.yukari.path,
-  PERSONA_CHARACTERS.koromaru.path,
-];
 
 export const MainMenu: FC<MainMenuProps> = ({
   onBackToTitle,
@@ -52,12 +39,12 @@ export const MainMenu: FC<MainMenuProps> = ({
     }
   });
 
-  // Preload all high-res background images and character cutouts on mount
+  // Cut out the whole cast up front, one at a time, so no switch shows an empty scene
   useEffect(() => {
-    PRELOAD_ASSETS.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
+    void MENU_ITEMS.reduce<Promise<unknown>>(
+      (queue, { characterId }) => queue.then(() => getCutout(PERSONA_CHARACTERS[characterId].path)),
+      Promise.resolve()
+    );
   }, []);
 
   const handleHover = useCallback(() => {
@@ -125,34 +112,6 @@ export const MainMenu: FC<MainMenuProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onBackToTitle, toggleBgm, handleConfirm, activeItem, playSfx, isDarkHour]);
 
-  // Determine current art direction configuration based on active section and Dark Hour state
-  const artConfig =
-    MENU_SECTION_ART_CONFIG[activeItem.id] || MENU_SECTION_ART_CONFIG.persona;
-
-  const effectiveBgPath = isDarkHour
-    ? DARK_HOUR_THEME_OVERRIDE.bgPath
-    : artConfig.bgPath;
-
-  const effectiveBgPosDesktop = isDarkHour
-    ? DARK_HOUR_THEME_OVERRIDE.bgPositionDesktop
-    : artConfig.bgPositionDesktop;
-
-  const effectiveBgPosMobile = isDarkHour
-    ? DARK_HOUR_THEME_OVERRIDE.bgPositionMobile
-    : artConfig.bgPositionMobile;
-
-  const effectiveBgScale = isDarkHour
-    ? DARK_HOUR_THEME_OVERRIDE.bgScale
-    : artConfig.bgScale;
-
-  const effectiveBgFilter = isDarkHour
-    ? DARK_HOUR_THEME_OVERRIDE.bgFilter
-    : artConfig.bgFilter;
-
-  const effectiveGradientOverlay = isDarkHour
-    ? DARK_HOUR_THEME_OVERRIDE.gradientOverlay
-    : artConfig.gradientOverlay;
-
   return (
     <div
       ref={rootRef}
@@ -160,30 +119,22 @@ export const MainMenu: FC<MainMenuProps> = ({
       role="main"
       aria-label="Main Portfolio Menu"
     >
-      <CharacterBackdrop
-        characterId={activeItem.characterId}
-        selectionId={isDarkHour ? 'dark-hour' : activeItem.id}
-        backgroundPath={effectiveBgPath}
-        bgPositionDesktop={effectiveBgPosDesktop}
-        bgPositionMobile={effectiveBgPosMobile}
-        bgFilter={effectiveBgFilter}
-        bgScale={effectiveBgScale}
-        gradientOverlay={effectiveGradientOverlay}
-        atmosphere={
-          <SeaOfSouls mode="overlay" moon={[0.56, 0.8]} horizon={0.18} intensity={0.9} motes={200} />
-        }
-      />
+      <CharacterBackdrop characterId={activeItem.characterId}>
+        {/* Its own moon is kept below the frame: MenuMoon draws the only one */}
+        <SeaOfSouls mode="overlay" moon={[0.78, -1]} horizon={0.18} intensity={0.6} motes={200} />
+        <MenuMoon darkHourActive={isDarkHour} onToggleDarkHour={handleToggleDarkHour} />
+      </CharacterBackdrop>
 
       <div className="p3r-menu-plane" aria-hidden="true" />
       <h1 className="sr-only">Main menu</h1>
 
       <div className="p3r-hud-top-left">
-        <MusicControl variant="compact" className="p3r-music-toggle--inline" />
+        <MusicControl />
         {onNavigate && <SystemGearButton variant="menu" onNavigate={onNavigate} />}
       </div>
 
       <div className="p3r-menu-status-hud">
-        <CalendarHud darkHourActive={isDarkHour} onToggleDarkHour={handleToggleDarkHour} />
+        <CalendarHud darkHourActive={isDarkHour} />
       </div>
 
       <MenuBriefing item={activeItem} />

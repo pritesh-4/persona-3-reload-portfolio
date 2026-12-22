@@ -20,15 +20,14 @@ export interface InventoryItem {
   docsUrl: string;
 }
 
-export const INVENTORY_CATEGORIES = [
-  { id: 'ALL', label: 'ALL SKILLS' },
-  { id: 'LANGUAGES', label: 'LANGUAGES' },
-  { id: 'FRAMEWORKS', label: 'FRAMEWORKS & LIBS' },
-  { id: 'AI_ML', label: 'AI & ML' },
-  { id: 'DEV_TOOLS', label: 'DEV TOOLS' },
-  { id: 'INFRASTRUCTURE', label: 'DATA & INFRA' },
-  { id: 'HARDWARE', label: 'HARDWARE RIG' },
-] as const;
+export const INVENTORY_CATEGORIES: readonly { id: InventoryCategory; label: string }[] = [
+  { id: 'LANGUAGES', label: 'Languages' },
+  { id: 'FRAMEWORKS', label: 'Frameworks and libraries' },
+  { id: 'AI_ML', label: 'AI and machine learning' },
+  { id: 'DEV_TOOLS', label: 'Developer tools' },
+  { id: 'INFRASTRUCTURE', label: 'Data and infrastructure' },
+  { id: 'HARDWARE', label: 'Hardware' },
+];
 
 export const INVENTORY_ITEMS: InventoryItem[] = [
   // 1. Programming Languages
@@ -51,7 +50,7 @@ export const INVENTORY_ITEMS: InventoryItem[] = [
     icon: 'TS',
     whatItIsUsedFor: 'Strict static type enforcement, compile-time contract safety, and predictable state across complex web interfaces.',
     flavorText: 'Strict type enforcement and static compile-time safety across frontend interfaces, routing state, and data schemas.',
-    relevantProjects: ['Persona 3 Reload Portfolio', 'SALVUS Frontend', 'Project RouteMind'],
+    relevantProjects: ['Persona 3 Reload Portfolio', 'Project AETHON', 'RogueLens'],
     docsUrl: 'https://www.typescriptlang.org/'
   },
   {
@@ -62,18 +61,18 @@ export const INVENTORY_ITEMS: InventoryItem[] = [
     icon: 'JS',
     whatItIsUsedFor: 'Dynamic client-side interactivity, asynchronous event loops, DOM orchestration, and web API integration.',
     flavorText: 'Dynamic event loops, DOM orchestration, and real-time client state management across browser runtime targets.',
-    relevantProjects: ['RouteMind', 'DevLore', 'The Last Chronicle', 'code-Geass-fan-page-'],
+    relevantProjects: ['SALVUS Frontend', 'RouteMind', 'Project-FRIDAY', 'DevLore', 'The Last Chronicle'],
     docsUrl: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript'
   },
   {
     id: 'lang-cpp',
-    name: 'C / C++ 20',
+    name: 'C / C++',
     category: 'LANGUAGES',
     categoryLabel: 'Programming Languages',
     icon: 'C++',
-    whatItIsUsedFor: 'Algorithmic problem solving, low-level memory allocation, data structures, and computational optimization.',
-    flavorText: 'Deterministic memory management, manual pointer control, and low-level algorithmic problem solving in DSA labs.',
-    relevantProjects: ['NIT Rourkela Computational Core', 'Data Structures & Algorithms Lab'],
+    whatItIsUsedFor: 'Firmware for ESP32 boards, algorithmic problem solving, data structures and low-level memory control.',
+    flavorText: 'Runs the display, microphone, speaker and animated eyes of Project ORBIT on an ESP32-S3.',
+    relevantProjects: ['Project ORBIT', 'Data Structures & Algorithms Lab'],
     docsUrl: 'https://en.cppreference.com/'
   },
   {
@@ -97,7 +96,7 @@ export const INVENTORY_ITEMS: InventoryItem[] = [
     icon: 'REACT',
     whatItIsUsedFor: 'Declarative component hierarchies, server actions, concurrent rendering transitions, and reactive UI architecture.',
     flavorText: 'Concurrent rendering transitions, reactive state trees, and custom coordinate-mapped Bézier HUD menus.',
-    relevantProjects: ['Persona 3 Reload Portfolio', 'SALVUS', 'RouteMind', 'DevLore'],
+    relevantProjects: ['Persona 3 Reload Portfolio', 'SALVUS', 'Project AETHON', 'RouteMind', 'RogueLens', 'Project-FRIDAY', 'DevLore'],
     docsUrl: 'https://react.dev/'
   },
   {
@@ -108,7 +107,7 @@ export const INVENTORY_ITEMS: InventoryItem[] = [
     icon: 'FASTAPI',
     whatItIsUsedFor: 'High-concurrency async Python REST endpoints, automatic OpenAPI schema generation, and ML model serving.',
     flavorText: 'Asynchronous Python REST microservices with Pydantic validation, OpenAPI schema generation, and ML model inference serving.',
-    relevantProjects: ['Project AETHON Microservice', 'SALVUS Emergency API'],
+    relevantProjects: ['SALVUS', 'Project AETHON', 'RouteMind', 'Project-FRIDAY'],
     docsUrl: 'https://fastapi.tiangolo.com/'
   },
   {
@@ -130,7 +129,7 @@ export const INVENTORY_ITEMS: InventoryItem[] = [
     icon: 'TAILWIND',
     whatItIsUsedFor: 'Rapid utility-first responsive styling, zero-runtime CSS purging, and design token consistency.',
     flavorText: 'Utility-first design tokens and responsive layout utilities compiling to minimal production stylesheets.',
-    relevantProjects: ['SALVUS Dashboard', 'RouteMind Interface'],
+    relevantProjects: ['SALVUS', 'Project AETHON', 'RouteMind', 'RogueLens', 'Project-FRIDAY'],
     docsUrl: 'https://tailwindcss.com/'
   },
   {
@@ -159,12 +158,12 @@ export const INVENTORY_ITEMS: InventoryItem[] = [
   },
   {
     id: 'ai-yolov8',
-    name: 'Ultralytics YOLOv8',
+    name: 'Ultralytics YOLO26',
     category: 'AI_ML',
     categoryLabel: 'AI / Machine Learning',
     icon: 'YOLO',
     whatItIsUsedFor: 'Real-time edge object detection, bounding box classification, and wildlife incident prevention.',
-    flavorText: 'Fine-tuned edge object detector on 456 forest annotations, achieving 88.2% mAP@50 under low-light wildlife corridor conditions.',
+    flavorText: 'The YOLO26n model behind Project Zogan found 91 of 104 elephants in 216 daylight test photos with no false boxes, at the live 0.70 threshold.',
     relevantProjects: ['Project Zogan'],
     docsUrl: 'https://docs.ultralytics.com/'
   },
@@ -192,14 +191,14 @@ export const INVENTORY_ITEMS: InventoryItem[] = [
   },
   {
     id: 'ai-llm-orchestration',
-    name: 'OpenAI & Google Gemini APIs',
+    name: 'LLM APIs: Gemini, Groq, OpenRouter',
     category: 'AI_ML',
     categoryLabel: 'AI / Machine Learning',
     icon: 'LLM',
     whatItIsUsedFor: 'Prompt engineering, intent classification, token cost arbitrage, and automated reasoning pipelines.',
     flavorText: 'Multimodal frontier API routing, structured JSON schema outputs, and token-cost-aware fallback heuristics.',
-    relevantProjects: ['Project RouteMind', 'Project-FRIDAY'],
-    docsUrl: 'https://platform.openai.com/'
+    relevantProjects: ['RouteMind', 'Project-FRIDAY', 'SALVUS', 'RogueLens', 'Project ORBIT (OpenAI)'],
+    docsUrl: 'https://ai.google.dev/'
   },
   {
     id: 'ai-chromadb',
@@ -222,7 +221,7 @@ export const INVENTORY_ITEMS: InventoryItem[] = [
     icon: 'GIT',
     whatItIsUsedFor: 'Distributed version control, atomic commit histories, branch workflows, and automated GitHub Actions CI/CD.',
     flavorText: 'Distributed version control, atomic commit histories, branching strategies, and automated GitHub Actions verification workflows.',
-    relevantProjects: ['All 19 Public GitHub Repositories'],
+    relevantProjects: ['All 20 Public GitHub Repositories'],
     docsUrl: 'https://github.com/pritesh-4'
   },
   {
@@ -279,7 +278,7 @@ export const INVENTORY_ITEMS: InventoryItem[] = [
     icon: 'SQL',
     whatItIsUsedFor: 'Write-Ahead Logging (WAL) concurrency, declarative ORM models, relational foreign keys, and atomic transactions.',
     flavorText: 'Write-Ahead Logging (WAL) embedded database with declarative SQLAlchemy ORM models and atomic transactions.',
-    relevantProjects: ['SALVUS Emergency Registry', 'RouteMind Session Store'],
+    relevantProjects: ['SALVUS', 'RouteMind', 'Project AETHON', 'Project-FRIDAY'],
     docsUrl: 'https://www.sqlalchemy.org/'
   },
   {
@@ -290,7 +289,7 @@ export const INVENTORY_ITEMS: InventoryItem[] = [
     icon: 'EDGE',
     whatItIsUsedFor: 'Global edge network delivery, instant Git deployments, preview branches, and serverless compute.',
     flavorText: 'Edge CDN routing, preview deployments, SPA rewrite rules, and immutable cache-control headers.',
-    relevantProjects: ['SALVUS (Live)', 'RouteMind (Live)', 'Friday (Live)', 'DevLore (Live)', 'The Last Chronicle (Live)'],
+    relevantProjects: ['SALVUS (Live)', 'Project AETHON (Live)', 'RouteMind (Live)', 'Project Zogan (Live)', 'RogueLens (Live)', 'Friday (Live)', 'DevLore (Live)', 'The Last Chronicle (Live)'],
     docsUrl: 'https://vercel.com/'
   },
   {
@@ -301,7 +300,7 @@ export const INVENTORY_ITEMS: InventoryItem[] = [
     icon: 'DOCK',
     whatItIsUsedFor: 'Isolated service packaging, containerized ML inference environments, and reproducible production runtimes.',
     flavorText: 'Containerized service packaging for reproducible local development and isolated ML inference microservices.',
-    relevantProjects: ['Project AETHON Microservice', 'FastAPI Backends'],
+    relevantProjects: ['Project Zogan', 'SALVUS', 'Project-FRIDAY'],
     docsUrl: 'https://www.docker.com/'
   },
   {

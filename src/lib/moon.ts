@@ -42,3 +42,14 @@ export function isDarkHour(date: Date): boolean {
   const h = date.getHours();
   return h === 23 || h === 0;
 }
+
+/** Lit share of the moon as an SVG path (northern-hemisphere view). */
+export function moonPath(fraction: number): string {
+  const k = Math.cos(2 * Math.PI * fraction); // 1 at new moon, -1 at full
+  const rx = (Math.abs(k) * 10).toFixed(2);
+  const waxing = fraction < 0.5;
+  const crescent = k > 0;
+  const outer = waxing ? 1 : 0;
+  const terminator = waxing ? (crescent ? 0 : 1) : crescent ? 1 : 0;
+  return `M12 2 A10 10 0 0 ${outer} 12 22 A${rx} 10 0 0 ${terminator} 12 2 Z`;
+}

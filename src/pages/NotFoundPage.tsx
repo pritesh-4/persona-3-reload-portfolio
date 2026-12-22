@@ -1,8 +1,8 @@
-import { type FC, useEffect, useState } from 'react';
-import { InternalPageLayout } from '../components/layout/InternalPageLayout';
-import { ArchiveIcon } from '../components/shared/ArchiveIcons';
+import { useEffect, type FC } from 'react';
+import { PlateLayout } from '../components/layout/PlateLayout';
+import { PlateHero } from '../components/shared/PlateHero';
+import { PlateRow } from '../components/shared/PlateRow';
 import { ALL_MENU_DESTINATIONS } from '../data/menuConfig';
-import { useAudioContext } from '../hooks/useAudioContext';
 
 interface NotFoundPageProps {
   onNavigate: (route: string) => void;
@@ -10,146 +10,28 @@ interface NotFoundPageProps {
 }
 
 export const NotFoundPage: FC<NotFoundPageProps> = ({ onNavigate, onBackToMenu }) => {
-  const { playSfx } = useAudioContext();
-  const [showDetails, setShowDetails] = useState(false);
-
-  // Log the 404 error for debugging
   useEffect(() => {
-    const currentPath = window.location.pathname;
-    console.warn(`[P3R Navigation] 404 Dark Hour Anomaly: ${currentPath} is unmapped`);
+    console.warn(`No route matches ${window.location.pathname}`);
   }, []);
 
   return (
-    <InternalPageLayout
-      title="404 ANOMALY"
-      sublabel="NAVIGATION ERROR // SECTOR NOT FOUND"
-      sectionId="ERR"
-      characterId="makoto"
-      screenId="notFound"
-      currentRoute="/404"
-      onNavigate={onNavigate}
-      onBackToMenu={onBackToMenu}
-    >
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          height: '60%',
-          textAlign: 'center',
-          gap: '24px',
-        }}
-      >
-        <div
-          style={{
-            background: '#0F1722',
-            border: '1px solid rgba(222, 232, 242, 0.14)',
-            borderRadius: '4px',
-            padding: '32px 40px',
-            maxWidth: '640px',
-          }}
-        >
-          <div>
-            <h2
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '3.5rem',
-                color: 'var(--p3r-snow)',
-                margin: '8px 0',
-                lineHeight: 1.05,
-              }}
-            >
-              SECTOR NOT FOUND
-            </h2>
-            <p
-              style={{
-                fontSize: '0.95rem',
-                color: 'rgba(240, 246, 255, 0.8)',
-                lineHeight: 1.6,
-                marginBottom: '24px',
-              }}
-            >
-              There is no page at this address. The menu has every section.
-            </p>
-            <button
-              type="button"
-              className="p3r-back-btn"
-              style={{ margin: '0 auto', fontSize: '1.2rem', padding: '10px 24px' }}
-              onClick={() => {
-                playSfx('confirm');
-                onBackToMenu();
-              }}
-            >
-              <span className="p3r-back-inner"><ArchiveIcon name="chevron-left" size={18} />BACK TO MENU</span>
-            </button>
-
-            {/* Additional Navigation Options */}
-            <div style={{ marginTop: '24px', textAlign: 'center' }}>
-              <button
-                type="button"
-                onClick={() => {
-                  playSfx('hover');
-                  setShowDetails(!showDetails);
-                }}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: 'var(--p3r-cyan)',
-                  fontSize: '0.9rem',
-                  cursor: 'pointer',
-                  textDecoration: 'underline',
-                  textUnderlineOffset: '4px',
-                  opacity: 0.8,
-                  transition: 'opacity 0.2s'
-                }}
-                onMouseEnter={() => playSfx('hover')}
-              >
-                {showDetails ? 'HIDE NAVIGATION OPTIONS' : 'SHOW AVAILABLE SECTIONS'}
-              </button>
-            </div>
-
-            {/* Available Navigation Options */}
-            {showDetails && (
-              <div style={{ marginTop: '20px', textAlign: 'left', maxWidth: '500px' }}>
-                <div style={{ background: 'rgba(0, 210, 255, 0.05)', border: '1px solid rgba(0, 210, 255, 0.2)', borderRadius: '6px', padding: '16px' }}>
-                  <h4 style={{ color: 'var(--p3r-cyan)', fontSize: '1.1rem', marginBottom: '12px' }}>AVAILABLE PORTFOLIO SECTIONS</h4>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '8px', fontSize: '0.85rem' }}>
-                    {ALL_MENU_DESTINATIONS.map((dest) => (
-                      <button
-                        key={dest.id}
-                        type="button"
-                        onClick={() => {
-                          playSfx('confirm');
-                          onNavigate(dest.route);
-                        }}
-                        style={{
-                          background: 'rgba(0, 210, 255, 0.1)',
-                          border: '1px solid rgba(0, 210, 255, 0.3)',
-                          borderRadius: '4px',
-                          padding: '8px 12px',
-                          color: 'var(--p3r-ice)',
-                          cursor: 'pointer',
-                          textAlign: 'left',
-                          transition: 'background 0.2s'
-                        }}
-                        onMouseEnter={() => playSfx('hover')}
-                      >
-                      <span>{dest.label}</span>
-                      </button>
-                    ))}
-                  </div>
-
-                  <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid rgba(255, 255, 255, 0.1)', fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.6)' }}>
-                    <p>Use navigation buttons above to return to any available portfolio section.</p>
-                    <p style={{ marginTop: '4px' }}>The curved arc menu provides the full navigation experience at the main hub.</p>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
+    <PlateLayout title="Not found" currentRoute="" onNavigate={onNavigate} onBackToMenu={onBackToMenu}>
+      <PlateHero title="Not here" characterId="makoto" lead="There is no page at this address. The menu has every section.">
+        <button type="button" className="pl-button" onClick={onBackToMenu}>
+          <span>Back to the menu</span>
+        </button>
+      </PlateHero>
+      <section className="pl-deep" aria-label="All sections">
+        <div className="pl-wrap">
+          <ul className="pl-rows">
+            {ALL_MENU_DESTINATIONS.map((d) => (
+              <PlateRow key={d.id} compact name={d.label} onSelect={() => onNavigate(d.route)}>
+                {d.description}
+              </PlateRow>
+            ))}
+          </ul>
         </div>
-      </div>
-    </InternalPageLayout>
+      </section>
+    </PlateLayout>
   );
 };

@@ -1,6 +1,6 @@
 /* ================================================================
-   MAIN MENU: slanted Reload-blue plane, fanned display type on a
-   Bézier rail, white plate on the active entry
+   MAIN MENU: sky plane with the sections fanned on a Bézier rail,
+   white plate on the active one, deep blue behind the character
    ================================================================ */
 
 .p3r-main-menu-container {
@@ -9,6 +9,12 @@
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
+  --focus: var(--ink);
+  --px: 0;
+  --py: 0;
+  /* The scene on the right: everything hangs off the character's size and centre */
+  --char-h: min(94vh, 60vw);
+  --char-x: max(81vw, 100vw - var(--char-h) * 0.37);
 }
 
 /* Continues the title screen's plane, and covers the logo in the key art */
@@ -17,10 +23,10 @@
   inset: 0 auto 0 0;
   z-index: 1;
   width: 48vw;
-  background: linear-gradient(100deg, #0a2a6e 0%, #1450c4 62%, #1f6be4 100%);
+  background: var(--field-sky);
   clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
   pointer-events: none;
-  transition: filter 400ms var(--ease-out-expo);
+  transition: background-color 400ms linear;
   animation: p3rPlaneIn 620ms var(--ease-out-expo) backwards;
 }
 
@@ -28,7 +34,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--p3r-cyan);
+  background: var(--plate);
   clip-path: polygon(98.6% 0, 100% 0, 78% 100%, 76.6% 100%);
 }
 
@@ -57,7 +63,8 @@
 
 .p3r-arc-track {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.35);
+  stroke: var(--ink);
+  opacity: 0.4;
   stroke-width: 2px;
 }
 
@@ -67,9 +74,7 @@
   top: -7px;
   width: 14px;
   height: 14px;
-  border: 2px solid var(--p3r-snow);
-  border-radius: 50%;
-  background: var(--p3r-red);
+  background: var(--mark);
   transition: transform 300ms var(--ease-out-expo);
 }
 
@@ -113,8 +118,8 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--p3r-snow);
-  box-shadow: -7px 7px 0 var(--p3r-red);
+  background: var(--plate);
+  box-shadow: -7px 7px 0 var(--mark);
   transform: scaleX(0);
   transform-origin: left center;
   opacity: 0;
@@ -132,7 +137,7 @@
   font-size: clamp(34px, min(4.5vw, 7.3vh), 72px);
   line-height: 1.05;
   letter-spacing: 0;
-  color: #cdf3fb;
+  color: var(--ink);
   white-space: nowrap;
   transform-origin: left center;
   transition: color 160ms linear, scale 320ms var(--ease-out-expo);
@@ -143,18 +148,17 @@
 }
 
 .p3r-menu-item-btn.active .p3r-item-label {
-  color: var(--p3r-ink);
+  color: var(--ink);
 }
 
 .p3r-item-new {
   position: relative;
   padding: 3px 7px 1px;
-  background: var(--p3r-red-deep);
-  color: var(--p3r-snow);
-  font-family: var(--font-ui);
-  font-size: 16px;
-  line-height: 1;
-  letter-spacing: 0.04em;
+  background: var(--mark);
+  color: var(--plate);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .p3r-menu-item-btn:focus-visible {
@@ -162,17 +166,17 @@
 }
 
 .p3r-menu-item-btn:focus-visible .p3r-menu-plate {
-  outline: 3px solid var(--p3r-cyan);
-  outline-offset: 5px;
+  outline: 3px solid var(--ink);
+  outline-offset: 7px;
 }
 
 /* What the highlighted section holds */
 .p3r-briefing {
   position: absolute;
-  left: 41vw;
-  bottom: clamp(72px, 13vh, 132px);
+  left: 41.5vw;
+  bottom: clamp(84px, 14vh, 144px);
   z-index: 20;
-  width: clamp(200px, 19vw, 320px);
+  width: clamp(170px, 16vw, 320px);
   pointer-events: none;
   animation: p3rBriefingIn 360ms var(--ease-out-expo);
 }
@@ -181,33 +185,47 @@
   from { opacity: 0; translate: 24px 0; }
 }
 
-.p3r-briefing-title {
-  font-family: var(--font-ui);
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: 0.03em;
-  color: var(--p3r-cyan);
-  margin-bottom: 8px;
+.p3r-main-menu-container .p3r-briefing h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  font-size: clamp(1.25rem, 1.55vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--plate);
   text-wrap: balance;
 }
 
-.p3r-briefing-text {
-  font-size: 16px;
+.p3r-briefing p {
+  font-size: 1.0625rem;
   font-weight: 500;
   line-height: 1.5;
-  color: var(--p3r-ice);
+  color: var(--plate);
   text-wrap: pretty;
 }
 
+/* Short windows: lower down, where the plane has narrowed enough to clear it */
+@media (max-height: 760px) {
+  .p3r-briefing {
+    left: 43vw;
+    bottom: clamp(20px, 8vh, 60px);
+  }
+}
+
 @media (max-width: 899px) {
+  /* Small enough to stand whole in the wedge the plane leaves open */
+  .p3r-main-menu-container {
+    --char-h: 42vh;
+    --char-x: calc(100vw - var(--char-h) * 0.17);
+  }
+
   .p3r-menu-plane {
-    width: 92vw;
-    clip-path: polygon(0 0, 100% 0, 62% 100%, 0 100%);
+    width: 100vw;
+    clip-path: polygon(0 0, 100% 0, 58% 100%, 0 100%);
   }
 
   .p3r-menu-plane::after {
-    clip-path: polygon(98.8% 0, 100% 0, 62% 100%, 60.8% 100%);
+    clip-path: polygon(98.8% 0, 100% 0, 58% 100%, 56.8% 100%);
   }
 
   .p3r-arc-nav-stage {
@@ -226,7 +244,7 @@
   }
 
   .p3r-menu-plate::before {
-    box-shadow: -5px 5px 0 var(--p3r-red);
+    box-shadow: -5px 5px 0 var(--mark);
   }
 
   /* Tucked onto the label's corner so it stays on the plane */
@@ -256,201 +274,164 @@
 }
 
 /* ================================================================
-   PERSONA 3 RELOAD — PRESENTATION ARTWORK BACKDROP SYSTEM
-   Watermark character layering with multiply blend mode & atmospheric tint
+   BACKDROP: wallpaper tinted into the deep field, sea, character
    ================================================================ */
 
 .p3r-character-backdrop {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  isolation: isolate;
   pointer-events: none;
-  z-index: 0;
+  background: var(--field-deep);
+  transition: background-color 400ms linear;
 }
 
-.p3r-backdrop-wallpaper-wrap {
+/* Clouds, tinted into the blue and drifting; the cast below them is masked out */
+.p3r-backdrop-sky {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  mix-blend-mode: luminosity;
+  /* Artwork intensity comes from SYSTEM; text on top needs the blue to stay dark */
+  opacity: calc(0.42 * var(--p3r-artwork-intensity, 0.85));
+  transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -6px), 0);
+  -webkit-mask-image: linear-gradient(180deg, black 30%, transparent 100%);
+  mask-image: linear-gradient(180deg, black 30%, transparent 100%);
+  height: max(31vw, 50vh);
 }
 
-.p3r-backdrop-wallpaper {
+.p3r-backdrop-sky > div {
+  position: absolute;
+  inset: 0 -12vw 0 0;
+  background: 0 0 / max(245vw, 395vh) auto no-repeat;
+  animation: p3rSkyDrift 70s ease-in-out infinite alternate;
+}
+
+@keyframes p3rSkyDrift {
+  to { transform: translateX(-12vw); }
+}
+
+/* The moon sits behind the head and shows on its left, toward the menu */
+.p3r-menu-moon {
+  position: absolute;
+  left: calc(var(--char-x) - var(--char-h) * 0.03);
+  bottom: calc(var(--char-h) * 0.59);
+  width: calc(var(--char-h) * 0.7);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% 50%;
+  transform: translate3d(calc(var(--px) * 6px), calc(var(--py) * 4px), 0);
+  pointer-events: auto;
+  --focus: var(--plate);
+}
+
+.p3r-menu-moon svg {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: var(--p3r-bg-pos-desktop, center);
-  opacity: var(--p3r-artwork-intensity, 0.85);
-  filter: brightness(calc(0.4 + 0.35 * var(--p3r-artwork-intensity, 0.85))) contrast(1.08) saturate(1.1);
-  transform: scale(1.02);
-  transition: opacity 300ms ease, filter 300ms ease, transform 400ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
-  animation: p3rWallpaperCrossfade 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: visible;
 }
 
-@keyframes p3rWallpaperCrossfade {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: var(--p3r-artwork-intensity, 0.85);
-  }
+.p3r-menu-moon-dark {
+  fill: var(--ink);
+  opacity: 0.22;
 }
 
-/* The cast member for the active section: large, bleeding off the right edge */
+.p3r-menu-moon-lit {
+  fill: var(--field-sky);
+  transition: fill 400ms linear;
+}
+
+.p3r-menu-moon-seas {
+  fill: var(--field-deep);
+  opacity: 0.42;
+}
+
+/* The cast member for the active section, standing in the water */
 .p3r-backdrop-char-stage {
   position: absolute;
-  right: -3vw;
-  bottom: 0;
-  height: 94vh;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  z-index: 4;
-  pointer-events: none;
-  --p3r-char-opacity: var(--p3r-char-opacity-desktop, 0.52);
+  left: var(--char-x);
+  /* Sunk a little, so the water covers where the art is cropped */
+  bottom: calc(var(--char-h) * -0.04);
+  height: var(--char-h);
+  transform:
+    translateX(calc(-50% + var(--shift) * 100%))
+    translate3d(calc(var(--px) * 16px), calc(var(--py) * 8px), 0);
 }
 
+/* Some of the art is cropped at its left edge, so that side is feathered.
+   The bottom crop is under the water and the right crop is off-screen. */
 .p3r-backdrop-char-img {
   height: 100%;
   width: auto;
-  object-fit: contain;
-  /* Multiply blend mode seamlessly eliminates opaque white backgrounds into the dark wallpaper */
-  mix-blend-mode: multiply;
-  opacity: var(--p3r-char-opacity, 0.52);
-  /* Feather horizontal & perimeter edges cleanly so no rectangular WebP border shows */
-  -webkit-mask-image: radial-gradient(ellipse 64% 76% at 50% 52%, black 38%, transparent 85%);
-  mask-image: radial-gradient(ellipse 64% 76% at 50% 52%, black 38%, transparent 85%);
-  animation: p3rCharEnter 350ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes p3rCharEnter {
-  from {
-    opacity: 0;
-    transform: translateX(18px) scale(0.98);
-  }
-  to {
-    opacity: var(--p3r-char-opacity, 0.52);
-    transform: translateX(0) scale(1);
-  }
-}
-
-.p3r-backdrop-gradient {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: 
-    linear-gradient(180deg, rgba(3, 8, 20, 0.6) 0%, rgba(3, 8, 20, 0.3) 40%, rgba(3, 8, 20, 0.88) 100%),
-    linear-gradient(90deg, rgba(3, 8, 20, 0.85) 0%, rgba(3, 8, 20, 0.4) 45%, transparent 70%, rgba(3, 8, 20, 0.75) 100%);
-}
-
-.p3r-backdrop-tint-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background: rgba(3, 8, 20, 0.35);
-}
-
-.p3r-backdrop-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 40%, rgba(3, 8, 20, 0.75) 100%);
-}
-
-.p3r-backdrop-grid-overlay {
-  display: none;
-}
-
-/* ---- 3D parallax + real cutouts (menu pointer vars --px / --py) ---- */
-.p3r-main-menu-container {
-  --px: 0;
-  --py: 0;
-}
-
-.p3r-character-backdrop .p3r-sea {
-  z-index: 3;
-}
-
-.p3r-backdrop-wallpaper-wrap {
-  transform: translate3d(calc(var(--px, 0) * -16px), calc(var(--py, 0) * -10px), 0) scale(1.03);
-}
-
-.p3r-backdrop-char-stage {
-  transform:
-    translate3d(calc(var(--px, 0) * 22px), calc(var(--py, 0) * 10px), 0)
-    rotateY(calc(var(--px, 0) * -6deg));
-  transform-origin: 50% 100%;
-}
-
-/* Cut-out portraits. The art is cropped at its own left and bottom edge, so
-   both are feathered; the right crop sits off-screen. */
-.p3r-backdrop-char-stage.is-cutout .p3r-backdrop-char-img {
-  mix-blend-mode: normal;
-  opacity: 1;
-  -webkit-mask-image: linear-gradient(180deg, black 82%, transparent 100%), linear-gradient(90deg, transparent 0, black 12%);
-  mask-image: linear-gradient(180deg, black 82%, transparent 100%), linear-gradient(90deg, transparent 0, black 12%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  filter: drop-shadow(0 0 1.5px rgba(55, 217, 242, 0.9));
-  animation-name: p3rCutoutEnter;
+  max-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 12%);
+  mask-image: linear-gradient(90deg, transparent 0, black 12%);
+  animation: p3rCutoutEnter 350ms var(--ease-out-expo);
 }
 
 @keyframes p3rCutoutEnter {
   from { opacity: 0; translate: 60px 0; }
 }
 
-@media (max-width: 1279px) {
-  .p3r-backdrop-char-stage {
-    right: -12vw;
-  }
-}
-
-@media (max-width: 899px) {
-  .p3r-backdrop-wallpaper {
-    object-position: var(--p3r-bg-pos-mobile, var(--p3r-bg-pos-desktop, center));
-  }
-
-  .p3r-backdrop-char-stage {
-    right: -34vw;
-    height: 72vh;
-    --p3r-char-opacity: var(--p3r-char-opacity-mobile, 0.45);
-  }
-}
-
 /* ================================================================
-   TOP-RIGHT HUD: date, moon (Dark Hour switch), compendium
+   HUD: music and settings on the plane, date and moon over the sea
    ================================================================ */
 
+.p3r-hud-top-left {
+  position: absolute;
+  top: clamp(12px, 2.4vh, 24px);
+  left: clamp(12px, 2.6vw, 36px);
+  z-index: 50;
+  display: flex;
+  gap: 4px;
+}
+
+/* In the open water beside the plane's edge, clear of the character */
 .p3r-menu-status-hud {
   position: absolute;
   top: clamp(16px, 3vh, 32px);
-  right: clamp(24px, 4vw, 56px);
+  left: 51vw;
   z-index: 50;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 14px;
+  color: var(--plate);
+  pointer-events: none;
 }
 
-@media (max-width: 600px) {
+/* The plane reaches the right edge here, so the date sits on sky */
+@media (max-width: 899px) {
   .p3r-menu-status-hud {
-    right: 14px;
     top: 14px;
-    gap: 10px;
+    left: auto;
+    right: max(40px, 9vw);
+    color: var(--ink);
   }
 }
 
-/* Dark Hour: the whole menu goes Tartarus green */
-.p3r-dark-hour-active .p3r-menu-plane {
-  filter: hue-rotate(-62deg) saturate(0.75) brightness(0.72);
+@media (max-width: 360px) {
+  .p3r-menu-status-hud {
+    right: 32px;
+  }
 }
 
-.p3r-dark-hour-active .p3r-backdrop-vignette {
-  background: radial-gradient(ellipse at center, transparent 35%, rgba(4, 20, 14, 0.85) 100%);
+/* Phones held sideways: the plane's edge leans further in */
+@media (max-width: 899px) and (max-height: 480px) {
+  .p3r-menu-status-hud {
+    right: 15vw;
+  }
 }
 
-.p3r-dark-hour-active .p3r-backdrop-char-stage.is-cutout .p3r-backdrop-char-img {
-  filter: drop-shadow(0 0 1.5px rgba(168, 240, 90, 0.9)) sepia(0.5) hue-rotate(55deg) brightness(0.8);
+@media (min-width: 900px) and (max-height: 480px) {
+  .p3r-briefing {
+    left: 44.5vw;
+  }
+}
+
+/* Dark Hour: the same menu in Tartarus green */
+.p3r-dark-hour-active {
+  --field-sky: #4cc98a;
+  --field-deep: #0a6a48;
+}
+
+.p3r-dark-hour-active .p3r-backdrop-char-img {
+  filter: sepia(0.5) hue-rotate(55deg) brightness(0.85);
 }

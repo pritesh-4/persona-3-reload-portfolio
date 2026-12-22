@@ -1,16 +1,41 @@
-/* Persona 3 Reload — Application Viewport Layout */
+/* App viewport, loading state and the screen for a page that failed */
 
 .p3r-root-viewport {
   position: relative;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
-  background-color: var(--p3r-ink);
-  color: var(--p3r-white);
+  background-color: var(--field-sky);
+  color: var(--ink);
   font-family: var(--font-body);
 }
 
-/* Shown by PageErrorBoundary. Lives here because page styles may be what failed to load. */
+.p3r-loader {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--field-sky);
+}
+
+.p3r-loader span {
+  width: 120px;
+  height: 34px;
+  background: var(--plate);
+  box-shadow: -7px 7px 0 var(--mark);
+  transform: skewX(calc(var(--slant) * -1));
+  transform-origin: 0 50%;
+  animation: p3rLoad 900ms var(--ease-in-out-expo) infinite alternate;
+}
+
+@keyframes p3rLoad {
+  from {
+    transform: skewX(calc(var(--slant) * -1)) scaleX(0.12);
+  }
+}
+
+/* PageErrorBoundary. Lives here because page styles may be what failed to load. */
 .p3r-page-error {
   position: absolute;
   inset: 0;
@@ -18,42 +43,40 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 18px;
-  padding: 0 8vw;
-  background: var(--p3r-ink);
-  color: var(--p3r-snow);
-  font-family: var(--font-body);
+  gap: 20px;
+  padding: 0 var(--page-gutter);
+  background: var(--field-sky);
+  color: var(--ink);
+  font-size: 1.125rem;
 }
 
 .p3r-page-error h1 {
   margin: 0;
+  max-width: 12ch;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-size: clamp(3rem, 9vw, 8rem);
   line-height: 1;
+  letter-spacing: 0;
+  color: var(--ink);
 }
 
 .p3r-page-error p {
-  margin: 0;
   max-width: 52ch;
   line-height: 1.6;
 }
 
 .p3r-page-error button {
-  min-height: 48px;
-  padding: 0 32px;
-  border: none;
-  background: var(--p3r-snow);
-  box-shadow: -7px 5px 0 var(--p3r-red-deep);
-  color: var(--p3r-ink);
-  font-family: var(--font-ui);
-  font-size: 1.3rem;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transform: skewX(-14deg);
+  min-height: 52px;
+  margin-left: 8px;
+  padding: 0 28px;
+  background: var(--plate);
+  box-shadow: -6px 6px 0 var(--mark);
+  font-weight: 700;
+  transform: skewX(calc(var(--slant) * -1));
 }
 
 .p3r-page-error button span {
   display: inline-block;
-  transform: skewX(14deg);
+  transform: skewX(var(--slant));
 }

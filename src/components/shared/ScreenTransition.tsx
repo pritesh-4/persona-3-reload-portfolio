@@ -17,7 +17,7 @@ export const ScreenTransition: FC<ScreenTransitionProps> = ({ active, onComplete
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, delay: 0.2 }}
         >
-          {/* Lead cyan blade, the main slash (covers the route swap at ~300ms), trailing white blade */}
+          {/* Lead sky blade, the main slash (covers the route swap at ~300ms), trailing white blade */}
           <motion.div
             className="transition-slash-bar transition-slash-bar--lead"
             initial={{ x: '-120%' }}

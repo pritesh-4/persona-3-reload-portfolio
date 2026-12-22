@@ -52,7 +52,7 @@ Every section is built with its own distinctive Persona 3 Reload interface conce
 2. **SKILL (`/tools`, ID 002 — legacy `/skills` redirects here)**: Technical Toolkit & Competencies. Features Aigis artwork, category filter tabs, and an interactive item inspection panel.
 3. **EQUIP (`/resume`, ID 003)**: Progression & Equipment. Features Akihiko Sanada artwork, dual-mode progression timeline vs. RPG equipment loadout view, project provenance, and zero-dependency resume PDF export.
 4. **EXPERIENCE (`/experience`, ID 004)**: Field Record & Achievements. Professional activities, leadership, research and achievement records.
-5. **QUEST (`/projects`, ID 005)**: Mission Archive & Project Dossiers. Features Shinjiro Aragaki artwork, seven selectable missions (SALVUS, AETHON, ROUTEMIND, ZOGAN, F.R.I.D.A.Y., HOLY TRIAL, ORBIT) with `M-00X` mission codes, category filters (ALL MISSIONS / AI & HEURISTICS / SYSTEMS & AGENTS), implementation-status badges, and a technical dossier panel with briefing, architecture, capabilities, limitations, capture gallery, and repo/demo actions.
+5. **QUEST (`/projects`, ID 005)**: Mission Archive & Project Dossiers. Features Shinjiro Aragaki artwork, seven selectable missions (SALVUS, AETHON, ROUTEMIND, ZOGAN, F.R.I.D.A.Y., ORBIT, and the team project ROGUELENS) with `M-00X` mission codes, category filters (ALL MISSIONS / AI & HEURISTICS / SYSTEMS & AGENTS), implementation-status badges, and a technical dossier panel with briefing, architecture, capabilities, limitations, capture gallery, and repo/demo actions.
 6. **STATS (`/stats`, ID 006)**: Developer Telemetry & GitHub Activity. Features Fuuka Yamagishi artwork, real-time GitHub API integration (`pritesh-4`), public repo metrics, language matrix distribution bars, and fallback caching.
 7. **SOCIAL LINK (`/contact`, ID 007)**: Communication Terminal. Features Yukari Takeba artwork, frequency link cards (GitHub, LinkedIn, Email, Chronicles of Fate), one-click copy email with visual toast, and external links.
 8. **SYSTEM (`/system`, ID 008)**: In-Game Configuration Menu. Features Koromaru artwork, real functional controls for BGM/SFX volumes, mute, reduced motion, artwork dimmer, and factory reset, all persisted in `localStorage`.
@@ -62,7 +62,7 @@ Every section is built with its own distinctive Persona 3 Reload interface conce
 ### 3. Visual Polish, UX Refinement & Production Optimization (Phase 3)
 
 - **Mobile Curved Arc Navigation**: the same Bézier arc with all 7 destinations visible at once on phones; one tap opens a section
-- **Per-Screen Image Engine (`screenArtConfig.ts`)**: Custom desktop/mobile wallpapers, character cutout anchors, clamp scaling, and gradient masks ensuring text never overlaps character cutouts.
+- **Menu art (`menuArtConfig.ts`)**: one night scene for every section: drifting clouds, tonight's real moon behind the character, and the waterline from the inner pages. Only the character changes.
 - **Audio Channel Decoupling & SFX Throttling**: Independent BGM vs. UI SFX controls so muting music never silences clicks. SFX throttle cache (70ms hover, 45ms select) prevents audio clipping.
 - **Route-Level Code Splitting**: All internal routes dynamic loaded via `React.lazy()` with `<Suspense fallback={<P3RLoader />}>`, dropping initial bundle transfer to 137 kB gzipped.
 - **In-Game Reduced Motion & Accessibility**: CSS overrides halt transforms and transitions instantly when enabled. Zero horizontal scroll overflow across all 9 target viewports.
@@ -71,7 +71,7 @@ Every section is built with its own distinctive Persona 3 Reload interface conce
 
 - **Global Command Terminal (`Ctrl + K` / `Cmd + K`)**: Native game-styled command palette (`CommandTerminal.tsx`) offering keyboard-driven instant navigation across all 8 destinations, direct project dossier routing with query parameters (`/projects?mission=quest-0X`), quick action access (Resume, Email, GitHub, LinkedIn), and fuzzy keyword filtering with sound effects.
 - **Genuine GitHub Telemetry Engine**: Live telemetry for `@pritesh-4` computing language distributions from actual repository codebase byte counts (via GitHub `languages_url` APIs) rather than coarse repository counts. Includes verified tracking of total forks, stars, followers, following, and explicit distinction between live telemetry, local storage caching, and archival benchmark data.
-- **Developer Personnel Status Panel**: Transparent status configuration (`developerStatusData.ts`) surfacing current research explorations (computational radio astronomy & anomaly detection), active project builds (SALVUS SIH 2026), technical focus areas, and verified availability windows. Accessible via HUD status trigger, menu pill, and command terminal.
+- **Developer Personnel Status Panel**: Transparent status configuration (`developerStatusData.ts`) surfacing current research explorations (computational radio astronomy & anomaly detection), active project builds (Project Zogan), technical focus areas, and verified availability windows. Accessible via HUD status trigger, menu pill, and command terminal.
 
 ---
 
@@ -154,7 +154,7 @@ src/
 │   ├── title/            # Title presentation & prompt screen
 │   ├── menu/             # Curved arc navigation & selection modal
 │   ├── hud/              # Player status, context card, hints, audio control
-│   ├── layout/           # InternalPageLayout reusable page framework
+│   ├── layout/           # PlateLayout, the shell every page uses
 │   └── shared/           # Character stage backdrop & diagonal slash wipe
 ├── context/              # AudioProvider & AudioContextValue (persistent state)
 ├── config/               # Centralized typed personaAssets registry
@@ -173,5 +173,5 @@ src/
 All characters, trademarks, logos, and visual designs of **Persona 3 Reload** are the intellectual property of **ATLUS Co., Ltd.** and **SEGA Corporation**.
 
 - **Character Artwork & Backdrops**: Official character renders and background compositions remain local for non-commercial portfolio demonstration under `REFERENCE ONLY` attribution; replacement with original commissioned illustrations can be performed cleanly via [`src/config/personaAssets.ts`](./src/config/personaAssets.ts).
-- **Social Share Artwork**: `public/og-image.png` is an original composition using project theme tokens and the developer's own portrait asset (`public/assets/profile/`).
+- **Social Share Artwork**: `public/og-image.png` is a 1200 × 630 capture of the main menu scene with the name in place of the menu. It shows no photo of the developer.
 - **Audio Compliance**: `public/assets/persona3/audio/bgm/colour-your-night.mp3` is gitignored and NOT distributed in this repository. When absent, `AudioProvider` automatically switches to the original synthesized ambient track (`bgm-ambient-test.wav`) and updates displayed track metadata accordingly. UI sound cues are original procedural WAVs.

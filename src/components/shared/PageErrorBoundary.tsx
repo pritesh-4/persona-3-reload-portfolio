@@ -12,10 +12,10 @@ export class PageErrorBoundary extends Component<{ children: ReactNode }, { fail
     if (!this.state.failed) return this.props.children;
     return (
       <main className="p3r-page-error" role="alert">
-        <h1>THIS PAGE DIDN’T LOAD</h1>
+        <h1>This page didn’t load</h1>
         <p>The site may have been updated while this tab was open. Reloading usually fixes it.</p>
         <button type="button" onClick={() => window.location.reload()}>
-          <span>RELOAD</span>
+          <span>Reload</span>
         </button>
       </main>
     );

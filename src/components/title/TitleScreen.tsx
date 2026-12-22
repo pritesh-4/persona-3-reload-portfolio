@@ -76,13 +76,11 @@ export const TitleScreen: FC<TitleScreenProps> = ({
             <img
               className="title-bg-image"
               src={PERSONA_BACKGROUNDS.keyArt.path}
-              alt="Persona 3 Reload Presentation Key Art"
+              alt=""
               fetchPriority="high"
               decoding="async"
             />
-            <SeaOfSouls mode="overlay" moon={[0.86, 0.86]} horizon={0.2} intensity={0.85} motes={180} />
-            <div className="title-bg-overlay" />
-            <div className="title-bg-vignette" />
+            <SeaOfSouls mode="overlay" moon={[0.86, 0.86]} horizon={0.2} intensity={0.5} motes={180} />
             <motion.div
               className="title-plane"
               aria-hidden="true"
@@ -90,8 +88,6 @@ export const TitleScreen: FC<TitleScreenProps> = ({
               animate={{ x: 0 }}
               transition={{ delay: 0.15, duration: 0.9, ease: EASE }}
             />
-            <div className="title-sweep" aria-hidden="true" />
-            <div className="title-diagonal-slice" />
           </div>
 
           {/* Subtle Persona 3 Music Toggle */}

@@ -30,7 +30,7 @@ export const SystemGearButton: FC<SystemGearButtonProps> = ({
   return (
     <button
       type="button"
-      className={`p3r-system-gear-btn p3r-system-gear--${variant} ${active ? 'active' : ''}`}
+      className={`p3r-system-gear-btn ${active ? 'active' : ''}`}
       onClick={handleClick}
       onMouseEnter={() => playSfx('hover')}
       aria-label={`System settings and audio${isNew ? ' (not opened yet)' : ''}`}
@@ -38,9 +38,8 @@ export const SystemGearButton: FC<SystemGearButtonProps> = ({
       title="Settings and audio"
     >
       <span className="p3r-system-gear-icon" aria-hidden="true">
-        <ArchiveIcon name="gear" size={16} />
+        <ArchiveIcon name="gear" size={20} />
       </span>
-      <span className="p3r-system-gear-label">SYSTEM</span>
       {isNew && <span className="p3r-new-dot" aria-hidden="true" />}
     </button>
   );

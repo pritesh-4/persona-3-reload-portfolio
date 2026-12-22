@@ -1,357 +1,227 @@
-import { useState, useCallback, useMemo, type CSSProperties, type FC } from 'react';
+import { useEffect, useRef, useState, type FC } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { InternalPageLayout } from '../components/layout/InternalPageLayout';
-import { ArchiveIcon } from '../components/shared/ArchiveIcons';
-import { PlateTabs, type PlateTab } from '../components/shared/PlateTabs';
-import { SlashPanel } from '../components/shared/SlashPanel';
-import {
-  PROJECTS_DATA,
-  type ProjectMission,
-  getImplementationBadge,
-} from '../data/projectsData';
+import { PlateLayout } from '../components/layout/PlateLayout';
 import { ArchitectureExplorer } from '../components/quest/ArchitectureExplorer';
 import { CaptureLightbox } from '../components/quest/CaptureLightbox';
+import { PlateList, PlateTags } from '../components/shared/PlateEntry';
+import { PlateHero } from '../components/shared/PlateHero';
+import { PlateLink } from '../components/shared/PlateLink';
+import { PlateRow } from '../components/shared/PlateRow';
+import { PlateSheet } from '../components/shared/PlateSheet';
+import { Waterline } from '../components/shared/Waterline';
+import {
+  missionName,
+  PROJECTS_DATA,
+  STATUS_LABEL,
+  type ProjectCategory,
+  type ProjectMission,
+} from '../data/projectsData';
 import { useAudioContext } from '../hooks/useAudioContext';
 import '../styles/pages/quest.css';
-
-const CATEGORIES: readonly PlateTab<string>[] = [
-  { id: 'ALL', label: 'ALL MISSIONS' },
-  { id: 'AI / ML', label: 'AI & HEURISTICS' },
-  { id: 'SYSTEMS', label: 'SYSTEMS & AGENTS' },
-];
-
-/** Short category tag shown on archive entries. */
-const CATEGORY_TAG: Record<ProjectMission['category'], string> = {
-  'AI / ML': 'AI/ML',
-  'SYSTEMS': 'SYSTEMS',
-};
-
-/**
- * Per-mission visual identity. Every dossier gets its own accent and a
- * technical motif strip that reflects the project's actual subject matter.
- * Pure CSS compositions — never presented as product screenshots.
- */
-const DOSSIER_THEMES: Record<string, { motifClass: string; motifLabel: string }> = {
-  'quest-01': { motifClass: 'theme-salvus', motifLabel: 'GEOSPATIAL OPERATIONS GRID' },
-  'quest-02': { motifClass: 'theme-aethon', motifLabel: 'RADIO SPECTROGRAM FIELD' },
-  'quest-03': { motifClass: 'theme-routemind', motifLabel: 'MODEL ROUTING PIPELINE' },
-  'quest-04': { motifClass: 'theme-zogan', motifLabel: 'DETECTION BOX OVERLAY' },
-  'quest-05': { motifClass: 'theme-friday', motifLabel: 'COGNITIVE ORB RESONANCE' },
-  'quest-08': { motifClass: 'theme-holytrial', motifLabel: 'CASE FILE REGISTRY' },
-  'quest-09': { motifClass: 'theme-orbit', motifLabel: 'DEVICE SCHEMATIC BLUEPRINT' },
-};
-
-type DossierTab = 'brief' | 'architecture' | 'build' | 'evidence' | 'limits';
-
-const statusBadgeClass = (status: ProjectMission['implementationStatus']) =>
-  getImplementationBadge(status).questClass;
 
 interface QuestPageProps {
   onNavigate: (route: string) => void;
   onBackToMenu: () => void;
 }
 
+const GROUPS: readonly { category: ProjectCategory; title: string }[] = [
+  { category: 'SYSTEMS', title: 'Systems' },
+  { category: 'AI / ML', title: 'AI and machine learning' },
+];
+
+const ORDERED = GROUPS.flatMap(({ category }) => PROJECTS_DATA.filter((m) => m.category === category));
+
+/** Old shared links use the id, the mission code or the title. */
+const findMission = (key: string | null) => {
+  const wanted = key?.toLowerCase();
+  return PROJECTS_DATA.find((m) => [m.id, m.code, m.title].some((v) => v.toLowerCase() === wanted));
+};
+
 export const QuestPage: FC<QuestPageProps> = ({ onNavigate, onBackToMenu }) => {
-  const { playSfx } = useAudioContext();
-  const [searchParams] = useSearchParams();
-  const [selectedCat, setSelectedCat] = useState('ALL');
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [dossierTab, setDossierTab] = useState<DossierTab>('brief');
-  // Deep-link support: /projects?mission=quest-02 or /projects?id=salvus
-  const missionParam = searchParams.get('mission') || searchParams.get('id');
+  const [params] = useSearchParams();
+  const selectedMission = findMission(params.get('mission') ?? params.get('id'));
+  const lastOpened = useRef<string | null>(null);
 
-  const [selectedMission, setSelectedMission] = useState<ProjectMission>(() => {
-    if (missionParam) {
-      const match = PROJECTS_DATA.find(
-        m =>
-          m.id.toLowerCase() === missionParam.toLowerCase() ||
-          m.code.toLowerCase() === missionParam.toLowerCase() ||
-          m.title.toLowerCase() === missionParam.toLowerCase()
-      );
-      if (match) return match;
+  // Coming back from a project puts you on the row you left from.
+  useEffect(() => {
+    if (selectedMission) {
+      lastOpened.current = selectedMission.id;
+    } else if (lastOpened.current) {
+      const row = document.getElementById(lastOpened.current);
+      row?.scrollIntoView({ block: 'center' });
+      row?.focus({ preventScroll: true });
     }
-    return PROJECTS_DATA[0];
-  });
+  }, [selectedMission]);
 
-  const [prevParam, setPrevParam] = useState(missionParam);
-  if (missionParam !== prevParam) {
-    setPrevParam(missionParam);
-    if (missionParam) {
-      const target = PROJECTS_DATA.find(
-        m =>
-          m.id.toLowerCase() === missionParam.toLowerCase() ||
-          m.code.toLowerCase() === missionParam.toLowerCase() ||
-          m.title.toLowerCase() === missionParam.toLowerCase()
-      );
-      if (target) {
-        setSelectedMission(target);
-        if (selectedCat !== 'ALL' && target.category !== selectedCat) {
-          setSelectedCat('ALL');
-        }
-      }
-    }
+  if (selectedMission) {
+    return (
+      <QuestCase
+        key={selectedMission.id}
+        selectedMission={selectedMission}
+        onNavigate={onNavigate}
+      />
+    );
   }
 
-  const filteredMissions = useMemo(() => {
-    if (selectedCat === 'ALL') return PROJECTS_DATA;
-    return PROJECTS_DATA.filter(m => m.category === selectedCat);
-  }, [selectedCat]);
-
-  const handleSelectMission = useCallback(
-    (mission: ProjectMission) => {
-      if (selectedMission.id === mission.id) return;
-      playSfx('select');
-      setSelectedMission(mission);
-      setDossierTab('brief');
-      setLightboxIndex(null);
-    },
-    [selectedMission.id, playSfx]
+  return (
+    <PlateLayout title="Quest" currentRoute="/projects" onNavigate={onNavigate} onBackToMenu={onBackToMenu}>
+      <PlateHero
+        title="Quest"
+        characterId="shinjiro"
+        lead="Seven projects: the problem, the architecture, and what is still unfinished."
+      />
+      <section className="pl-deep" aria-label="Projects">
+        <div className="pl-wrap">
+          {GROUPS.map(({ category, title }) => (
+            <div key={category} className="pl-deep-block">
+              <h2 className="pl-deep-title">{title}</h2>
+              <ul className="pl-rows">
+                {ORDERED.filter((m) => m.category === category).map((mission) => (
+                  <PlateRow
+                    key={mission.id}
+                    id={mission.id}
+                    name={missionName(mission)}
+                    onSelect={() => onNavigate(`/projects?mission=${mission.id}`)}
+                  >
+                    {mission.subtitle}
+                    <span className="pl-row-note">{STATUS_LABEL[mission.implementationStatus]}</span>
+                  </PlateRow>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </PlateLayout>
   );
+};
 
-  const handleSelectCategory = useCallback(
-    (catId: string) => {
-      setSelectedCat(catId);
-      // The dossier must never show a mission hidden by the active filter
-      const nextPool =
-        catId === 'ALL'
-          ? PROJECTS_DATA
-          : PROJECTS_DATA.filter(m => m.category === catId);
-      if (!nextPool.some(m => m.id === selectedMission.id)) {
-        setSelectedMission(nextPool[0]);
-        setDossierTab('brief');
-        setLightboxIndex(null);
-      }
-    },
-    [selectedMission.id]
-  );
+interface QuestCaseProps {
+  selectedMission: ProjectMission;
+  onNavigate: (route: string) => void;
+}
 
-  const theme = DOSSIER_THEMES[selectedMission.id];
+const QuestCase: FC<QuestCaseProps> = ({ selectedMission, onNavigate }) => {
+  const { playSfx } = useAudioContext();
+  const [captureIndex, setCaptureIndex] = useState<number | null>(null);
+  const name = missionName(selectedMission);
   const captures = selectedMission.screenshots ?? [];
+  const nextMission = ORDERED[(ORDERED.indexOf(selectedMission) + 1) % ORDERED.length];
 
-  // Chapters exist only when the mission has something to put in them
-  const chapters: PlateTab<DossierTab>[] = [
-    { id: 'brief', label: 'BRIEF' },
-    ...(selectedMission.architecture ? [{ id: 'architecture', label: 'ARCHITECTURE' } as const] : []),
-    { id: 'build', label: 'IMPLEMENTATION' },
-    ...(captures.length > 0 ? [{ id: 'evidence', label: 'EVIDENCE' } as const] : []),
-    ...(selectedMission.limitations.length > 0 ? [{ id: 'limits', label: 'LIMITATIONS' } as const] : []),
-  ];
-  // A deep link can swap the mission under an open chapter it does not have
-  const chapter = chapters.some((c) => c.id === dossierTab) ? dossierTab : 'brief';
+  const facts = [
+    ['Status', STATUS_LABEL[selectedMission.implementationStatus]],
+    ['My role', selectedMission.role],
+    ['Codename', selectedMission.codename],
+    ['Difficulty', selectedMission.difficulty.replace('RANK', 'Rank')],
+    ['Arcana', selectedMission.targetArcana],
+  ] as const;
 
   return (
-    <InternalPageLayout
-      title="QUEST"
-      sublabel="PROJECT ARCHIVE & MISSION DOSSIERS"
-      sectionId="005"
-      characterId="shinjiro"
+    <PlateLayout
+      title={name}
       currentRoute="/projects"
       onNavigate={onNavigate}
-      onBackToMenu={onBackToMenu}
+      onBackToMenu={() => onNavigate('/projects')}
+      backLabel="Back to all projects"
+      next={{ name: missionName(nextMission), route: `/projects?mission=${nextMission.id}` }}
     >
-      <div className="p3r-quest-screen">
-        <div className="p3r-quest-toolbar">
-          <PlateTabs
-            idBase="quest"
-            label="Mission Categories"
-            items={CATEGORIES}
-            value={selectedCat}
-            onChange={handleSelectCategory}
-          />
-          <span className="p3r-quest-count">
-            <b>{filteredMissions.length} / {PROJECTS_DATA.length}</b> MISSIONS
-          </span>
-        </div>
-
-        <div
-          className="p3r-quest-grid"
-          id="quest-panel"
-          role="tabpanel"
-          aria-labelledby={`quest-tab-${selectedCat}`}
-        >
-          <div className="p3r-mission-list" role="listbox" aria-label="Missions Archive">
-            {filteredMissions.map((m, dealIndex) => (
-              <div
-                key={m.id}
-                style={{ '--deal-i': dealIndex } as CSSProperties}
-                role="option"
-                aria-selected={selectedMission.id === m.id}
-                tabIndex={0}
-                className={`p3r-mission-card ${selectedMission.id === m.id ? 'selected' : ''}`}
-                onClick={() => handleSelectMission(m)}
-                onMouseEnter={() => playSfx('hover')}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    handleSelectMission(m);
-                  } else if (e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    (e.currentTarget.nextElementSibling as HTMLElement | null)?.focus();
-                  } else if (e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    (e.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
-                  }
-                }}
-              >
-                <span className="p3r-mission-code">{m.code}</span>
-                <span className="p3r-mission-title">{m.title}</span>
-                <span className="p3r-mission-meta">
-                  {CATEGORY_TAG[m.category]}
-                  <b>{m.difficulty}</b>
-                </span>
-                <span className={`p3r-mission-status-badge ${statusBadgeClass(m.implementationStatus)}`}>
-                  {m.implementationStatus}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <article key={selectedMission.id} className="p3r-panel p3r-dossier" aria-live="polite">
-            <header className={`p3r-dossier-hero ${theme.motifClass}`}>
-              <span className="p3r-dossier-motif" aria-hidden="true" />
-              <span className="p3r-ghost" aria-hidden="true">{selectedMission.code.replace('M-', '')}</span>
-              <p className="p3r-dossier-motif-label">{theme.motifLabel}</p>
-              <h2 className="p3r-dossier-title">{selectedMission.title}</h2>
-              <p className="p3r-dossier-subtitle">{selectedMission.subtitle}</p>
-              <div className="p3r-dossier-status-row">
-                <span className={`p3r-mission-status-badge ${statusBadgeClass(selectedMission.implementationStatus)}`}>
-                  {selectedMission.implementationStatus}
-                </span>
-                <span className="p3r-dossier-codename">{selectedMission.codename}</span>
-              </div>
-              <div className="p3r-acts">
-                <a
-                  href={selectedMission.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p3r-act"
-                  onMouseEnter={() => playSfx('hover')}
-                >
-                  <span>
-                    SOURCE REPOSITORY
-                    <ArchiveIcon name="arrow-up-right" size={16} />
-                  </span>
-                </a>
+      <section className="pl-hero qc-hero" aria-label="Project overview">
+        <div className="pl-wrap pl-hero-copy">
+          <h1 className="pl-hero-title">{name}</h1>
+          <div className="pl-columns qc-hero-body">
+            <div>
+              <p className="pl-hero-lead qc-subtitle">{selectedMission.subtitle}</p>
+              <p className="qc-summary">{selectedMission.summary}</p>
+              <div className="pl-actions">
                 {selectedMission.demoUrl && (
-                  <a
-                    href={selectedMission.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p3r-act p3r-act--red"
-                    onMouseEnter={() => playSfx('hover')}
-                  >
-                    <span>
-                      LIVE DEPLOYMENT
-                      <ArchiveIcon name="arrow-up-right" size={16} />
-                    </span>
-                  </a>
+                  <PlateLink button href={selectedMission.demoUrl}>Open the live demo</PlateLink>
+                )}
+                {selectedMission.repoUrl && (
+                  <PlateLink button={!selectedMission.demoUrl} href={selectedMission.repoUrl}>
+                    Read the source
+                  </PlateLink>
                 )}
               </div>
-            </header>
-
-            <PlateTabs
-              idBase="dossier"
-              label="Dossier chapters"
-              items={chapters}
-              value={chapter}
-              onChange={setDossierTab}
-            />
-
-            <SlashPanel idBase="dossier" active={chapter} className="p3r-dossier-body">
-              {chapter === 'brief' && (
-                <div className="p3r-stack p3r-cascade">
-                  <p className="p3r-dossier-brief">{selectedMission.summary}</p>
-                  <dl className="p3r-facts">
-                    <div className="p3r-fact"><dt>MISSION CODE</dt><dd>{selectedMission.code}</dd></div>
-                    <div className="p3r-fact"><dt>CATEGORY</dt><dd>{CATEGORY_TAG[selectedMission.category]}</dd></div>
-                    <div className="p3r-fact"><dt>DIFFICULTY</dt><dd>{selectedMission.difficulty}</dd></div>
-                    <div className="p3r-fact"><dt>ARCANA</dt><dd>{selectedMission.targetArcana}</dd></div>
-                    <div className="p3r-fact p3r-fact--wide"><dt>ROLE</dt><dd>{selectedMission.role}</dd></div>
-                  </dl>
-                  <div className="p3r-dossier-pair">
-                    <div className="p3r-block">
-                      <h3 className="p3r-subhead">THE PROBLEM</h3>
-                      <p className="p3r-prose">{selectedMission.problem}</p>
-                    </div>
-                    <div className="p3r-block">
-                      <h3 className="p3r-subhead">THE APPROACH</h3>
-                      <p className="p3r-prose">{selectedMission.solution}</p>
-                    </div>
-                  </div>
+            </div>
+            <dl className="pl-facts">
+              {facts.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
                 </div>
-              )}
+              ))}
+            </dl>
+          </div>
+        </div>
+        <Waterline />
+      </section>
 
-              {chapter === 'architecture' && selectedMission.architecture && (
-                <ArchitectureExplorer
-                  diagram={selectedMission.architecture}
-                  systemName={selectedMission.title}
-                />
-              )}
+      {selectedMission.architecture && (
+        <section className="pl-deep" aria-labelledby="qc-arch-title">
+          <div className="pl-wrap">
+            <h2 id="qc-arch-title" className="pl-deep-title">How it fits together</h2>
+            <ArchitectureExplorer diagram={selectedMission.architecture} systemName={name} />
+          </div>
+        </section>
+      )}
 
-              {chapter === 'build' && (
-                <div className="p3r-stack p3r-cascade">
-                  <ul className="p3r-ticks">
-                    {selectedMission.features.map((feat) => (
-                      <li key={feat}>{feat}</li>
-                    ))}
-                  </ul>
-                  <div className="p3r-block">
-                    <h3 className="p3r-subhead">TECHNOLOGY SPECS</h3>
-                    <ul className="p3r-chips">
-                      {selectedMission.techStack.map((tech) => (
-                        <li key={tech} className="p3r-chip"><span>{tech}</span></li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              )}
-
-              {chapter === 'evidence' && (
-                <div className="p3r-dossier-gallery p3r-cascade">
-                  {captures.map((capture, idx) => (
-                    <button
-                      key={capture.src}
-                      type="button"
-                      className="p3r-capture"
-                      aria-label={`Inspect capture: ${capture.alt}`}
-                      onMouseEnter={() => playSfx('hover')}
-                      onClick={() => {
-                        playSfx('select');
-                        setLightboxIndex(idx);
-                      }}
-                    >
-                      <img src={capture.src} alt={capture.alt} loading="lazy" decoding="async" />
-                      <span className="p3r-capture-hint" aria-hidden="true">
-                        <ArchiveIcon name="inspect" size={16} />
-                        INSPECT
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {chapter === 'limits' && (
-                <div className="p3r-stack p3r-cascade">
-                  <h3 className="p3r-subhead">LIMITATIONS &amp; CURRENT BOUNDARIES</h3>
-                  <ul className="p3r-ticks p3r-ticks--red">
-                    {selectedMission.limitations.map((lim) => (
-                      <li key={lim}>{lim}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </SlashPanel>
-          </article>
+      <PlateSheet title="The case">
+        <div className="pl-columns pl-columns--even pl-sheet-first qc-case">
+          <div>
+            <h3>The problem</h3>
+            <p>{selectedMission.problem}</p>
+          </div>
+          <div>
+            <h3>What I built</h3>
+            <p>{selectedMission.solution}</p>
+          </div>
         </div>
 
-        {/* Capture inspection overlay (QUEST dossiers with real screenshots) */}
-        <CaptureLightbox
-          captures={captures}
-          index={lightboxIndex}
-          onClose={() => setLightboxIndex(null)}
-          onNavigate={setLightboxIndex}
-        />
-      </div>
-    </InternalPageLayout>
+        {captures.length > 0 && (
+          <section className="pl-section">
+            <h3>Evidence</h3>
+            <ul className="qc-captures">
+              {captures.map((capture, i) => (
+                <li key={capture.src}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSfx('confirm');
+                      setCaptureIndex(i);
+                    }}
+                    onMouseEnter={() => playSfx('hover')}
+                  >
+                    <img src={capture.src} alt={capture.alt} loading="lazy" decoding="async" />
+                    <span>{capture.alt}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section className="pl-section">
+          <div className="pl-columns">
+            <div className="qc-stack">
+              <h3>What it does</h3>
+              <PlateList items={selectedMission.features} />
+            </div>
+            <PlateTags label="Built with" items={selectedMission.techStack} />
+          </div>
+        </section>
+
+        <section className="pl-section qc-stack">
+          <h3>What it does not do yet</h3>
+          <PlateList items={selectedMission.limitations} />
+        </section>
+      </PlateSheet>
+
+      <CaptureLightbox
+        captures={captures}
+        index={captureIndex}
+        onClose={() => setCaptureIndex(null)}
+        onNavigate={setCaptureIndex}
+      />
+    </PlateLayout>
   );
 };

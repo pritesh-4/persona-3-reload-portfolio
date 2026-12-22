@@ -20,7 +20,7 @@ CI (`.github/workflows/deploy.yml`) runs in this exact order: `lint → type-che
 `scripts/run-tests.mjs` asserts on raw file contents — no framework. It fails the build if you:
 
 - Rename/remove assets under `public/assets/persona3/` (it checks exact filenames and minimum file sizes, including the 10 character WebPs, key backgrounds, all 6 WAVs, and `bgm/colour-your-night.mp3`).
-- Change repo URLs in `src/data/projectsData.ts`, or drop below 7 `quest-*` ids there (ids are intentionally non-contiguous: quest-01…05, quest-08, quest-09).
+- Change repo URLs in `src/data/projectsData.ts`, or change the 7 `quest-*` ids there (ids are intentionally non-contiguous: quest-01…05, quest-09, quest-10). RogueLens (quest-10) is a team project in a teammate's repository; keep that credit.
 - Change route paths in `src/data/menuConfig.ts` or `src/App.tsx`.
 - Change SEO meta in `index.html`, the SPA rewrite/`immutable` cache rule in `vercel.json`, or the `node-version: 22` / lint / type-check steps in `deploy.yml`.
 
@@ -44,8 +44,8 @@ Defined in `src/App.tsx` (single state machine, no router config file):
 ## Conventions
 
 - **TypeScript**: `verbatimModuleSyntax`, `noUnusedLocals`/`noUnusedParameters`, and `erasableSyntaxOnly` are on. Always use `import { type X }` for types; no enums/namespaces.
-- **Assets**: resolve everything through the typed registries `src/config/personaAssets.ts` and `src/config/screenArtConfig.ts`. Never hardcode asset paths or remote URLs in components. Do not edit files under `public/assets/persona3/` without strong reason.
-- **Styling**: design tokens live in `src/styles/theme.css`. Slanted-plate pattern: outer `skewX(-14deg)`, inner content `skewX(14deg)`. Per-page CSS goes in `styles/pages/`, shared internal layout in `styles/layout/` — no inline style blocks in components.
+- **Assets**: resolve everything through the typed registries `src/config/personaAssets.ts` and `src/config/menuArtConfig.ts`. Never hardcode asset paths or remote URLs in components. Do not edit files under `public/assets/persona3/` without strong reason.
+- **Styling**: read `DESIGN.md` first. Design tokens live in `src/styles/theme.css`, the shared page system in `src/styles/plate.css`. Slanted-plate pattern: outer `skewX(-14deg)`, inner content `skewX(14deg)`. Per-page CSS goes in `styles/pages/` — no inline style blocks in components.
 - **System settings** (volumes, mute, reduced motion) persist in `localStorage`; toggled reduced motion applies a `.reduced-motion-active` override in `theme.css`.
 
 ## Deployment

@@ -48,7 +48,8 @@ export interface ProjectMission {
   features: string[];
   limitations: string[];
   techStack: string[];
-  repoUrl: string;
+  /** Left out when the source is not public, so the page never links to a 404. */
+  repoUrl?: string;
   demoUrl?: string;
   /** Primary still shown by EQUIP's loadout view. */
   screenshot?: string;
@@ -59,16 +60,14 @@ export interface ProjectMission {
   targetArcana: string;
 }
 
-export function getImplementationBadge(status: ProjectMission['implementationStatus']) {
-  switch (status) {
-    case 'VERIFIED IMPLEMENTED':
-      return { label: 'VERIFIED IMPLEMENTED', questClass: 'p3r-mstatus-implemented' };
-    case 'RESEARCH PROTOTYPE':
-      return { label: 'RESEARCH PROTOTYPE', questClass: 'p3r-mstatus-prototype' };
-    default:
-      return { label: status, questClass: 'p3r-mstatus-concept' };
-  }
-}
+export const STATUS_LABEL: Record<ProjectMission['implementationStatus'], string> = {
+  'VERIFIED IMPLEMENTED': 'Verified implemented',
+  'RESEARCH PROTOTYPE': 'Research prototype',
+  'EXPERIMENTAL CONCEPT': 'Experimental concept',
+};
+
+/** Name as printed: the "PROJECT" prefix only repeats what the page says. */
+export const missionName = (mission: ProjectMission) => mission.title.replace('PROJECT ', '');
 
 export const PROJECTS_DATA: ProjectMission[] = [
   // PROJECT 001: SALVUS
@@ -76,103 +75,116 @@ export const PROJECTS_DATA: ProjectMission[] = [
     id: 'quest-01',
     code: 'M-001',
     title: 'SALVUS',
-    subtitle: 'AI-Powered Disaster Intelligence & Emergency Rescue Coordination Platform',
-    codename: 'CRISIS COORDINATION LIFECYCLE',
+    subtitle: 'Disaster intelligence and emergency rescue coordination, built for Smart India Hackathon 2026',
+    codename: 'Crisis coordination lifecycle',
     role: 'Lead Systems Architect, Full-Stack & AI Integration Engineer',
     category: 'SYSTEMS',
     status: 'ACTIVE',
     implementationStatus: 'VERIFIED IMPLEMENTED',
     difficulty: 'RANK S',
-    summary: 'A mission-critical disaster response platform connecting citizens in distress with emergency authorities through real-time geospatial telemetry, 3-tier AI triage, and deterministic resource allocation.',
-    problem: 'During acute crises (flash floods, industrial collapses), response failures stem from fragmented signals across social media/calls, lack of verified GPS, unstructured threat priorities, and dispatcher cognitive overload during the golden 1–4 hours.',
-    solution: 'Constructed an end-to-end async coordination architecture in FastAPI with SQLite WAL persistence, multi-room Socket.IO real-time channels, an automated 3-tier AI triage waterfall, and human-in-the-loop dispatch locks.',
+    summary: 'A disaster response platform with two sides: a console where a citizen raises an SOS and follows the rescue, and a command centre where officers check the AI triage, pick a rescue unit and watch it move.',
+    problem: 'In a flood or a building collapse, reports arrive through calls and social media with no verified location and no agreed priority. Dispatchers have to sort them by hand in the first hours, when time matters most.',
+    solution: 'A FastAPI backend stores every incident in SQLite (WAL mode) and pushes changes over Socket.IO rooms. A three-tier triage step suggests severity, a fixed six-factor formula ranks the rescue units, and an officer confirms both before anyone is sent.',
     features: [
-      'Citizen Safety Console with distress SOS beacon, landmark fallback, and 8-state emergency journey',
-      'Automated PII sanitization and SHA-256 triage hash deduplication before model ingestion',
-      '3-Tier AI Triage Waterfall (Gemini 2.5 → Groq Llama-3.3 → Deterministic Heuristics)',
-      'Human Authority Verification Gate (AI never autonomously dispatches emergency units)',
-      'Deterministic 6-Factor Fleet Allocation Engine (Scoring capability, proximity, workload, and severity up to 100)',
-      'Tactical Geospatial Routing using OSRM with 15-point resilient fallback corridors and shelter capacity telemetry'
+      'Citizen console with an SOS beacon, landmark fallback, photo evidence and an eight-state emergency journey',
+      'Medical passport that shares blood group, allergies and emergency contacts with the responders on an incident',
+      'Three-tier AI triage: Gemini Flash, then Groq Llama 3.3 70B, then fixed rules when no model answers',
+      'Fleet ranking out of 100: capability 30, availability 20, proximity 15, arrival time 15, workload 10, severity fit 10',
+      'Hazard feeds from Open-Meteo, USGS, GDACS, IMD, SACHET, OSDMA and Odisha flood data, fetched in parallel so one failure doesn’t stop the rest',
+      'SMS alerts through Twilio, with a demo provider for testing',
+      'Role-based login (JWT) that separates citizens from authorities, on the API and in the live channels',
+      'Road routes from OSRM with a drawn fallback corridor, plus shelter capacity and intake'
     ],
     limitations: [
-      'Human-Authorized Dispatch: AI operates strictly as decision support; dispatch requires explicit human officer confirmation.',
-      'Operational Scope: Engineered and validated in rigorous simulated test harnesses; not yet deployed as an official municipal emergency service.',
-      'Geospatial Corridors: Route calculations depend on live OSRM nodes with local mathematical interpolation during network degradation.'
+      'An officer has to confirm every dispatch. The AI only makes suggestions.',
+      'Responder movement is simulated along the computed route. No real vehicles are tracked.',
+      'It is a hackathon build tested in simulation and has not been used by an emergency service.',
+      'The free hosting tier resets the demo database when the server restarts.',
+      'CAP alert export and a move to PostgreSQL with PostGIS are planned, not built.'
     ],
-    techStack: ['React 19', 'FastAPI', 'Python', 'Tailwind CSS', 'SQLite WAL', 'Socket.IO', 'Leaflet', 'OSRM', 'Gemini API', 'Groq'],
+    techStack: ['React 19', 'FastAPI', 'Python', 'Tailwind CSS', 'SQLite WAL', 'Socket.IO', 'Leaflet', 'OSRM', 'Gemini API', 'Groq', 'Twilio', 'Docker'],
     architecture: {
-      title: 'SALVUS EMERGENCY COORDINATION PIPELINE',
+      title: 'SALVUS emergency coordination pipeline',
       nodes: [
         {
-          id: 'salvus-console', label: 'CITIZEN CONSOLE', x: 140, y: 110, status: 'IMPLEMENTED',
-          purpose: 'Citizen-facing safety console for raising a distress SOS and following the 8-state emergency journey.',
-          inputs: ['Citizen distress report', 'GPS coordinates or landmark fallback'],
-          outputs: ['Raw SOS signal into the ingestion pipeline'],
+          id: 'salvus-console', label: 'Citizen console', x: 115, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Where a citizen raises an SOS, adds photos and follows the rescue through eight states.',
+          inputs: ['Distress report and photos', 'GPS position or a landmark', 'Medical passport'],
+          outputs: ['SOS sent to the backend'],
           tech: ['React 19', 'Leaflet', 'Socket.IO'],
-          flow: 'Publishes the SOS over multi-room Socket.IO channels, then tracks the emergency journey state through to resolution.'
+          flow: 'After the SOS is sent, the console listens on its own incident channel and shows the assigned unit, its route and its arrival time.'
         },
         {
-          id: 'salvus-ingestion', label: 'PII SANITIZE + DEDUP', x: 400, y: 110, status: 'IMPLEMENTED',
-          purpose: 'Automated PII sanitization and SHA-256 triage hash deduplication before any model sees citizen data.',
-          inputs: ['Raw SOS signal (Socket.IO)'],
-          outputs: ['Sanitized incident record', 'SHA-256 triage hash for dedup'],
+          id: 'salvus-ingestion', label: 'PII sanitize + dedup', x: 370, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Strips personal details and hashes the report before any model sees it.',
+          inputs: ['Raw SOS report'],
+          outputs: ['Sanitized incident', 'SHA-256 triage hash'],
           tech: ['Python', 'FastAPI'],
-          flow: 'First processing stage — only sanitized, deduplicated records are allowed to proceed to AI triage.'
+          flow: 'The hash means the same report is not sent to a model twice.'
         },
         {
-          id: 'salvus-triage', label: '3-TIER AI TRIAGE', x: 660, y: 110, status: 'IMPLEMENTED',
-          purpose: 'Automated 3-tier triage waterfall classifying incident severity: Gemini 2.5 → Groq Llama-3.3 → deterministic heuristics.',
-          inputs: ['Sanitized incident record'],
-          outputs: ['Severity + priority classification'],
-          tech: ['Gemini API', 'Groq (Llama-3.3)', 'Deterministic heuristics'],
-          flow: 'Escalates down the tiers when a provider fails or confidence drops; the deterministic tier is the always-available floor.'
+          id: 'salvus-triage', label: '3-tier AI triage', x: 625, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Suggests severity and priority, and keeps reported facts separate from what the model inferred.',
+          inputs: ['Sanitized incident'],
+          outputs: ['Severity, urgency and a confidence score'],
+          tech: ['Gemini Flash', 'Groq (Llama 3.3 70B)', 'Fixed rules'],
+          flow: 'Each tier takes over when the one before it fails. The rules tier needs no network, so triage always returns something.'
         },
         {
-          id: 'salvus-gate', label: 'AUTHORITY GATE', x: 880, y: 110, status: 'IMPLEMENTED',
-          purpose: 'Human authority verification lock — AI never autonomously dispatches emergency units.',
-          inputs: ['AI triage classification'],
-          outputs: ['Officer-verified dispatch authorization'],
-          tech: ['FastAPI', 'Socket.IO dispatch locks'],
-          flow: 'Every dispatch decision requires explicit human officer confirmation before allocation begins.'
+          id: 'salvus-gate', label: 'Authority gate', x: 880, y: 110, status: 'IMPLEMENTED',
+          purpose: 'An officer verifies the triage and confirms the dispatch. The AI cannot send a unit by itself.',
+          inputs: ['Triage suggestion', 'Live hazard signals'],
+          outputs: ['Verified incident'],
+          tech: ['FastAPI', 'JWT roles', 'Socket.IO'],
+          flow: 'Verification updates the citizen console straight away and unlocks the ranking of rescue units.'
         },
         {
-          id: 'salvus-allocator', label: 'FLEET ALLOCATION', x: 660, y: 320, status: 'IMPLEMENTED',
-          purpose: 'Deterministic 6-factor engine scoring capability, proximity, workload, and severity up to 100.',
-          inputs: ['Verified incident priority', 'Unit registry status'],
-          outputs: ['Ranked unit assignment plan'],
-          tech: ['Python (deterministic scoring)'],
-          flow: 'Consumes verified priority and computes the assignment plan with zero model inference.'
+          id: 'salvus-allocator', label: 'Fleet allocation', x: 625, y: 320, status: 'IMPLEMENTED',
+          purpose: 'Ranks the available units out of 100 with six fixed factors, and shows the points behind each one.',
+          inputs: ['Verified incident', 'Status and position of each unit'],
+          outputs: ['Ranked list of units'],
+          tech: ['Python (no model involved)'],
+          flow: 'Capability counts for 30 points, availability 20, proximity 15, arrival time 15, workload 10 and severity fit 10.'
         },
         {
-          id: 'salvus-router', label: 'OSRM GEO ROUTING', x: 400, y: 320, status: 'IMPLEMENTED',
-          purpose: 'Tactical geospatial routing with 15-point resilient fallback corridors and shelter capacity telemetry.',
-          inputs: ['Unit assignment plan', 'Incident coordinates'],
-          outputs: ['Routing corridors + shelter telemetry'],
+          id: 'salvus-router', label: 'OSRM geo routing', x: 370, y: 320, status: 'IMPLEMENTED',
+          purpose: 'Finds the road route for the chosen unit and the shelters near it.',
+          inputs: ['Chosen unit', 'Incident coordinates'],
+          outputs: ['Route, distance and arrival time'],
           tech: ['OSRM', 'Leaflet'],
-          flow: 'Terminal stage: converts the plan into actionable routes; local mathematical interpolation covers OSRM network degradation.'
+          flow: 'If OSRM does not answer, a 15-point curve stands in for the road. The unit’s movement along the route is simulated.'
         },
         {
-          id: 'salvus-realtime', label: 'REALTIME + WAL STORE', x: 140, y: 320, status: 'IMPLEMENTED',
-          purpose: 'Async persistence and real-time message spine for the whole coordination lifecycle.',
+          id: 'salvus-realtime', label: 'Realtime + WAL store', x: 115, y: 320, status: 'IMPLEMENTED',
+          purpose: 'Saves every change and pushes it to the people who are allowed to see it.',
           inputs: ['Console events', 'Dispatch updates'],
-          outputs: ['Durable incident state', 'Live channel updates'],
+          outputs: ['Saved incident history', 'Live updates for each room'],
           tech: ['FastAPI', 'SQLite WAL', 'Socket.IO'],
-          flow: 'Connects console, gate, and allocator through multi-room channels with write-ahead-logged persistence.'
+          flow: 'Authorities share one channel and each incident has its own, so a citizen only receives updates about their own case.'
+        },
+        {
+          id: 'salvus-hazards', label: 'Live hazard feeds', x: 880, y: 320, status: 'IMPLEMENTED',
+          purpose: 'Collects weather, earthquake, flood and official warning data into one format.',
+          inputs: ['Open-Meteo, USGS, GDACS and IMD', 'SACHET, OSDMA and Odisha flood data'],
+          outputs: ['Hazard signals for the map', 'SMS alerts'],
+          tech: ['Python adapters', 'Twilio'],
+          flow: 'The sources are fetched in parallel. When one is down the others still arrive, and cached data fills the gap.'
         }
       ],
       edges: [
         { from: 'salvus-console', to: 'salvus-ingestion' },
         { from: 'salvus-ingestion', to: 'salvus-triage' },
         { from: 'salvus-triage', to: 'salvus-gate' },
+        { from: 'salvus-hazards', to: 'salvus-gate' },
         { from: 'salvus-gate', to: 'salvus-allocator' },
         { from: 'salvus-allocator', to: 'salvus-router' },
-        { from: 'salvus-realtime', to: 'salvus-console' },
-        { from: 'salvus-realtime', to: 'salvus-allocator' }
+        { from: 'salvus-router', to: 'salvus-realtime' },
+        { from: 'salvus-realtime', to: 'salvus-console' }
       ]
     },
     repoUrl: 'https://github.com/pritesh-4/SIH-2026---SALVUS',
     demoUrl: 'https://sih-2026-salvus.vercel.app/',
-    targetArcana: 'JUDGEMENT'
+    targetArcana: 'Judgement'
   },
 
   // PROJECT 002: AETHON
@@ -180,83 +192,115 @@ export const PROJECTS_DATA: ProjectMission[] = [
     id: 'quest-02',
     code: 'M-002',
     title: 'AETHON',
-    subtitle: 'AI-Assisted Discovery of Anomalous Astronomical Radio Signatures',
-    codename: 'SPECTROTEMPORAL ANOMALY DISCOVERY',
+    subtitle: 'Finding unusual radio signals in telescope recordings',
+    codename: 'Spectrotemporal anomaly discovery',
     role: 'Lead Systems Architect & Machine Learning Researcher',
     category: 'AI / ML',
     status: 'ACTIVE',
     implementationStatus: 'RESEARCH PROTOTYPE',
     difficulty: 'RANK S',
-    summary: 'An independent scientific research prototype exploring how machine learning can surface uncatalogued radio-signal transients in astronomical telemetry through normality modeling and anomaly detection.',
-    problem: 'Gigahertz-bandwidth radio receivers produce terabytes of data per second flooded with terrestrial RFI. Supervised deep learning fails in open discovery because unknown astrophysical transients have zero prior labeled training data.',
-    solution: 'Designed an open-set discovery paradigm based on learning the baseline distribution of cosmic noise and instrument background to isolate outliers, paired with a high-precision scientific observatory web console.',
+    summary: 'A research prototype that takes a radio telescope recording, cleans it, flags the parts that don’t look like background and writes up each candidate for a person to review. It has been run on synthetic signals and a real Green Bank Telescope observation.',
+    problem: 'Radio telescopes record far more than anyone can look through, and most of what stands out is interference from satellites and transmitters on Earth. A classifier trained on known signals can’t help with one nobody has labelled yet.',
+    solution: 'Instead of learning known classes, AETHON measures how far each part of a recording is from its own background. A FastAPI backend handles intake, cleaning, anomaly detection, drift analysis and scoring, and a React observatory shows the results.',
     features: [
-      'Scientific Observatory Interface with real-time dynamic spectrograms and Doppler drift visualization',
-      'Filterbank (.fil) and FITS intake interface with strict client-side Zod runtime schema validation',
-      'Anomaly Scoring Matrix combining reconstruction deviation and latent manifold outlier metrics',
-      'Deep Signal Dossier (/analysis/:signalId) with spectral cross-sections and exportable provenance',
-      'Architectural blueprint for Polyphase Filterbank channelization and Taylor-tree Doppler drift coherence'
+      'Reads SIGPROC filterbank (.fil) and radio FITS files in slices, without loading the whole recording into memory',
+      'Interference checks for each channel, each time sample and each small region, using medians that outliers can’t skew',
+      'Two detectors side by side: a statistical baseline and an Isolation Forest over 11 measured features',
+      'Doppler drift estimation with an uncertainty value, plus a search over a grid of possible drift rates',
+      'Candidate scoring out of 100 from anomaly, drift, persistence and data quality, with the reason for each score',
+      'Candidate dossiers that export as PDF or JSON and keep their review history',
+      'Import from public observation archives, and a synthetic signal lab for testing the detectors'
     ],
     limitations: [
-      'Research Prototype: Operates as an exploratory scientific instrument; does not claim validated extraterrestrial discoveries.',
-      'Architecture Boundaries: Frontend scientific dashboard, client telemetry, and Zod contracts are fully implemented; deep neural self-supervised inference components represent the target backend specification.',
-      'Observational Telemetry: Tested using synthetic and public astronomical benchmark captures.'
+      'It makes no claim of a discovery. The score decides what to look at first and is not a probability of extraterrestrial origin.',
+      'The bundled real observation is a small crop of one Green Bank recording, and most of the testing uses synthetic signals.',
+      'A convolutional autoencoder for real recordings is written but switched off by default, and its trained weights are not in the repository.',
+      'The self-supervised transformer, Taylor-tree search and multi-beam interference filter are designed, not built.'
     ],
-    techStack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts', 'Motion', 'Zod', 'Python', 'Scikit-learn'],
+    techStack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Three.js', 'Recharts', 'Zod', 'Python', 'FastAPI', 'NumPy', 'Astropy', 'Scikit-learn', 'PyTorch', 'SQLite'],
     architecture: {
-      title: 'AETHON SIGNAL DISCOVERY INSTRUMENT',
+      title: 'AETHON signal discovery pipeline',
       nodes: [
         {
-          id: 'aethon-intake', label: 'FILTERBANK INTAKE', x: 150, y: 110, status: 'IMPLEMENTED',
-          purpose: 'Filterbank (.fil) and FITS intake interface with strict client-side runtime schema validation.',
-          inputs: ['Filterbank (.fil) capture file', 'FITS capture file'],
-          outputs: ['Validated observation dataset'],
-          tech: ['React 19', 'TypeScript', 'Zod'],
-          flow: 'Every capture is validated against Zod runtime schemas client-side before it can enter the analysis instrument.'
+          id: 'aethon-intake', label: 'Observation intake', x: 115, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Checks an uploaded recording, reads its header and stores the original file untouched.',
+          inputs: ['Filterbank (.fil) file', 'Radio FITS file', 'Public archive import'],
+          outputs: ['Observation record', 'Time and frequency slices'],
+          tech: ['FastAPI', 'blimpy', 'Astropy', 'SQLite'],
+          flow: 'Slices are read straight from disk with a size limit, so a large recording never has to fit in memory.'
         },
         {
-          id: 'aethon-spectrogram', label: 'DYNAMIC SPECTROGRAM', x: 400, y: 110, status: 'IMPLEMENTED',
-          purpose: 'Scientific observatory interface rendering real-time dynamic spectrograms and Doppler drift visualization.',
-          inputs: ['Validated observation dataset'],
-          outputs: ['Rendered spectrogram + drift view'],
-          tech: ['React 19', 'Recharts', 'Motion'],
-          flow: 'Transforms validated telemetry into the spectrotemporal views analysts inspect for candidate transients.'
+          id: 'aethon-cleaning', label: 'Cleaning + RFI', x: 370, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Measures the background and marks channels, moments and regions that look like interference.',
+          inputs: ['Time and frequency slice'],
+          outputs: ['Quality mask with reasons', 'Background-subtracted data'],
+          tech: ['Python', 'NumPy'],
+          flow: 'Uses the median and median deviation because a few loud signals can’t skew them. The raw data is never changed.'
         },
         {
-          id: 'aethon-anomaly', label: 'ANOMALY SCORING', x: 660, y: 110, status: 'PLANNED',
-          purpose: 'Anomaly Scoring Matrix combining reconstruction deviation and latent manifold outlier metrics to isolate uncatalogued transients.',
-          inputs: ['Spectrotemporal features'],
-          outputs: ['Ranked anomaly candidates'],
-          tech: ['Python', 'Scikit-learn'],
-          flow: 'Open-set discovery paradigm: the frontend scoring matrix view is implemented, while the deep self-supervised inference components that compute reconstruction deviation and latent-manifold metrics represent the target backend specification.'
+          id: 'aethon-anomaly', label: 'Anomaly detection', x: 625, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Splits the recording into windows and flags the ones that don’t fit the background.',
+          inputs: ['Cleaned data', 'Quality mask'],
+          outputs: ['Anomalous regions with evidence'],
+          tech: ['Scikit-learn (Isolation Forest)', 'NumPy'],
+          flow: 'A statistical baseline and an Isolation Forest score the same 11 features. Neighbouring flagged windows are merged into one region.'
         },
         {
-          id: 'aethon-dossier', label: 'SIGNAL DOSSIER', x: 880, y: 110, status: 'IMPLEMENTED',
-          purpose: 'Deep Signal Dossier (/analysis/:signalId) with spectral cross-sections and exportable provenance.',
-          inputs: ['Analyzed signal id', 'Spectral cross-sections'],
-          outputs: ['Exportable signal provenance report'],
-          tech: ['React 19', 'React Router v7'],
-          flow: 'Terminal view: each candidate signal gets a permanent dossier route with exportable provenance for scientific review.'
+          id: 'aethon-drift', label: 'Drift analysis', x: 880, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Measures how a signal’s frequency changes over time, which helps separate the sky from a transmitter on the ground.',
+          inputs: ['Anomalous region'],
+          outputs: ['Drift rate in Hz per second', 'Uncertainty of the estimate'],
+          tech: ['Python', 'NumPy'],
+          flow: 'Follows the brightest point through time and fits a line to it, then tests a grid of drift rates to see which one adds up best.'
         },
         {
-          id: 'aethon-pfb', label: 'POLYPHASE FILTERBANK', x: 400, y: 330, status: 'PLANNED',
-          purpose: 'Architectural blueprint for Polyphase Filterbank channelization and Taylor-tree Doppler drift coherence.',
-          inputs: ['Raw wideband receiver data'],
-          outputs: ['Channelized frequency bins', 'Drift-coherent candidates'],
-          tech: ['Python DSP (target spec)'],
-          flow: 'Documented as an architectural blueprint rather than running code: channelization and Taylor-tree drift coherence would feed stronger features into anomaly scoring.'
+          id: 'aethon-scoring', label: 'Candidate scoring', x: 625, y: 330, status: 'IMPLEMENTED',
+          purpose: 'Turns the evidence into a priority from 0 to 100 so the strongest candidates are reviewed first.',
+          inputs: ['Anomaly evidence', 'Drift evidence', 'Quality mask'],
+          outputs: ['Priority score with a breakdown'],
+          tech: ['Python', 'Pydantic'],
+          flow: 'Anomaly counts for 35 points, drift 25, persistence 20 and data quality 20. An anomaly with neither drift nor persistence is held in the low band.'
+        },
+        {
+          id: 'aethon-dossier', label: 'Signal dossier', x: 370, y: 330, status: 'IMPLEMENTED',
+          purpose: 'A case file for each candidate, with its measurements, score and review history.',
+          inputs: ['Scored candidate'],
+          outputs: ['PDF or JSON case file'],
+          tech: ['Python', 'Matplotlib'],
+          flow: 'Each dossier is a frozen snapshot, so a later review can’t quietly change what an earlier one saw.'
+        },
+        {
+          id: 'aethon-observatory', label: 'Observatory', x: 115, y: 330, status: 'IMPLEMENTED',
+          purpose: 'The web console where recordings are uploaded, viewed as spectrograms and reviewed.',
+          inputs: ['Time and frequency slices', 'Candidates and dossiers'],
+          outputs: ['Review decisions'],
+          tech: ['React 19', 'TypeScript', 'Recharts', 'Zod'],
+          flow: 'Every response from the backend is checked against a Zod schema before it is drawn.'
+        },
+        {
+          id: 'aethon-taylor', label: 'Taylor-tree search', x: 880, y: 330, status: 'PLANNED',
+          purpose: 'A much faster way to test many drift rates at once.',
+          inputs: ['Channelized recording'],
+          outputs: ['Drift-corrected candidates'],
+          tech: ['Python (target design)'],
+          flow: 'Would replace the grid search for long recordings. It is described in the README and has no code yet.'
         }
       ],
       edges: [
-        { from: 'aethon-intake', to: 'aethon-spectrogram' },
-        { from: 'aethon-spectrogram', to: 'aethon-anomaly' },
-        { from: 'aethon-anomaly', to: 'aethon-dossier' },
-        { from: 'aethon-pfb', to: 'aethon-anomaly', dashed: true }
+        { from: 'aethon-intake', to: 'aethon-cleaning' },
+        { from: 'aethon-cleaning', to: 'aethon-anomaly' },
+        { from: 'aethon-anomaly', to: 'aethon-drift' },
+        { from: 'aethon-anomaly', to: 'aethon-scoring' },
+        { from: 'aethon-drift', to: 'aethon-scoring' },
+        { from: 'aethon-scoring', to: 'aethon-dossier' },
+        { from: 'aethon-dossier', to: 'aethon-observatory' },
+        { from: 'aethon-intake', to: 'aethon-observatory' },
+        { from: 'aethon-taylor', to: 'aethon-drift', dashed: true }
       ]
     },
     repoUrl: 'https://github.com/pritesh-4/Project_Aethon',
     demoUrl: 'https://aethon-eight-chi.vercel.app/',
-    targetArcana: 'THE HIEROPHANT'
+    targetArcana: 'The Hierophant'
   },
 
   // PROJECT 003: ROUTEMIND
@@ -264,94 +308,104 @@ export const PROJECTS_DATA: ProjectMission[] = [
     id: 'quest-03',
     code: 'M-003',
     title: 'ROUTEMIND',
-    subtitle: 'Intelligent AI Model Routing Platform',
-    codename: 'ADAPTIVE MODEL ORCHESTRATION',
-    role: 'Creator & Full-Stack Engineer',
+    subtitle: 'One chat that picks the right AI model for each question',
+    codename: 'Adaptive model orchestration',
+    role: 'Co-creator & Full-Stack Engineer, in a team of two',
     category: 'SYSTEMS',
     status: 'ACTIVE',
     implementationStatus: 'VERIFIED IMPLEMENTED',
     difficulty: 'RANK A',
-    summary: 'An intelligent AI routing platform that analyzes user intent and automatically dispatches queries to the most suitable model—balancing quality, speed, and cost with explainable routing metadata.',
-    problem: 'Developers and users face decision fatigue manually switching between models (GPT-4o, Claude, Gemini) without transparent heuristics on cost, latency, or suitability for specific tasks.',
-    solution: 'Engineered a multi-step routing pipeline with an extensible intent classifier, provider adapter pattern, SQLite conversation memory, and transparent real-time decision telemetry.',
+    summary: 'A chat app that reads what you are asking, sends it to the model that suits it best and tells you why. It chooses between models on Gemini, Groq, NVIDIA and OpenRouter. Built with adarsh-67r.',
+    problem: 'There are too many models to choose from, and most tools don’t say what a choice costs, how long it takes or whether the model suits the task.',
+    solution: 'A classifier works out the intent and difficulty of a message, then a scoring engine compares the healthy providers and picks one. Every answer comes with the model used, the reason, a confidence score and the time it took.',
     features: [
-      'Rule-Based Intent Classification evaluating query nature (Coding, Research, Math, General)',
-      'Adaptive Policies allowing user-selected optimization across Cost, Speed, Balanced, and Quality',
-      'Explainable AI Decisions surfacing confidence scores, estimated tokens, latency, and reasoning',
-      'Provider Adapter Pattern (BaseProvider ABC) supporting modular model integration',
-      'Persistent SQLite & SQLAlchemy session memory with background long-term fact extraction',
-      'Auto-resizing chat interface with drag-and-drop document and multi-format code attachments'
+      'Intent classifier built on keywords and patterns, for coding, research, documents, reasoning, maths and more',
+      'Weighted score for each provider: suitability 35%, speed 20%, cost 15%, health 15%, past success 15%',
+      'Four policies to choose from: cost, speed, balanced and quality',
+      'Automatic fallback when a provider is down, from a background health monitor',
+      'Long-term memory: facts and preferences are pulled from the chat in the background, and you can view, edit or delete them',
+      'Automatic summaries that keep long conversations short enough to send'
     ],
     limitations: [
-      'Provider Availability: Live integrations verified for OpenAI and Google GenAI (Gemini); Anthropic Claude adapter is currently structured as an architectural placeholder (NotImplementedError).',
-      'Routing Heuristic: Uses a deterministic regex-heuristic classifier rather than an opaque neural router to ensure transparent latency and zero routing cost.'
+      'The classifier follows fixed rules. That makes it fast and free, but it can misread an unusual question.',
+      'Attached files are only passed on by name, so the model can’t read their contents yet.',
+      'Answers arrive in one piece. There is no streaming.',
+      'Accounts and sign-in are not built yet.'
     ],
-    techStack: ['React 19', 'FastAPI', 'Python', 'SQLite', 'SQLAlchemy 2.0', 'Tailwind CSS v4', 'Framer Motion', 'React Router v7'],
+    techStack: ['React 19', 'FastAPI', 'Python', 'SQLite', 'SQLAlchemy 2.0', 'Tailwind CSS v4', 'Framer Motion', 'Gemini', 'Groq', 'NVIDIA NIM', 'OpenRouter'],
     architecture: {
-      title: 'ROUTEMIND MODEL ORCHESTRATION PIPELINE',
+      title: 'RouteMind model routing pipeline',
       nodes: [
         {
-          id: 'routemind-ui', label: 'CHAT INTERFACE', x: 140, y: 110, status: 'IMPLEMENTED',
-          purpose: 'Auto-resizing chat interface with drag-and-drop document and multi-format code attachments.',
-          inputs: ['User query', 'Attached documents / code files'],
-          outputs: ['Routed query payload'],
+          id: 'routemind-ui', label: 'Chat interface', x: 115, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Where you write a message, choose a policy and see which model answered.',
+          inputs: ['Message', 'Policy: cost, speed, balanced or quality'],
+          outputs: ['Chat request'],
           tech: ['React 19', 'Tailwind CSS v4', 'Framer Motion'],
-          flow: 'Entry point of the pipeline: captures the query plus attachments and forwards it to intent classification.'
+          flow: 'Sends the message with the recent history, and shows a routing card under each answer.'
         },
         {
-          id: 'routemind-intent', label: 'INTENT CLASSIFIER', x: 400, y: 110, status: 'IMPLEMENTED',
-          purpose: 'Rule-based intent classification evaluating query nature: Coding, Research, Math, General.',
-          inputs: ['Routed query payload'],
-          outputs: ['Intent class + query features'],
-          tech: ['Python (deterministic regex heuristics)'],
-          flow: 'Uses a deterministic regex-heuristic classifier rather than an opaque neural router, keeping routing latency transparent and cost at zero.'
+          id: 'routemind-intent', label: 'Intent classifier', x: 370, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Works out what kind of task the message is and how complex it looks.',
+          inputs: ['Message'],
+          outputs: ['Intent and confidence', 'Complexity: simple, medium or complex'],
+          tech: ['Python (keywords and patterns)'],
+          flow: 'It uses rules instead of a model, so classifying a message costs nothing and takes almost no time.'
         },
         {
-          id: 'routemind-policy', label: 'ADAPTIVE POLICY', x: 660, y: 110, status: 'IMPLEMENTED',
-          purpose: 'User-selected optimization policy across Cost, Speed, Balanced, and Quality modes.',
-          inputs: ['Intent class', 'User optimization policy'],
-          outputs: ['Target provider selection'],
-          tech: ['Python policy engine'],
-          flow: 'Combines classified intent with the selected policy to choose the most suitable provider model.'
+          id: 'routemind-policy', label: 'Scoring engine', x: 625, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Scores every healthy provider and picks the one with the most points.',
+          inputs: ['Intent and complexity', 'Chosen policy', 'Provider health and speed'],
+          outputs: ['Provider, model and reason'],
+          tech: ['Python'],
+          flow: 'A simple question switches to the speed policy and a complex one to quality. Long documents lean towards Gemini for its context window.'
         },
         {
-          id: 'routemind-adapters', label: 'PROVIDER ADAPTERS', x: 880, y: 110, status: 'IMPLEMENTED',
-          purpose: 'Provider Adapter Pattern (BaseProvider ABC) dispatching queries to modular model integrations.',
-          inputs: ['Target provider selection'],
-          outputs: ['Model response', 'Provider metadata'],
-          tech: ['Python (BaseProvider ABC)', 'OpenAI API', 'Google GenAI (Gemini)'],
-          flow: 'Live integrations verified for OpenAI and Google GenAI (Gemini); the Anthropic Claude adapter is currently structured as an architectural placeholder (NotImplementedError).'
+          id: 'routemind-adapters', label: 'Provider adapters', x: 880, y: 110, status: 'IMPLEMENTED',
+          purpose: 'One adapter for each provider behind a shared interface.',
+          inputs: ['Provider and model'],
+          outputs: ['Answer', 'Token count and latency'],
+          tech: ['Gemini', 'Groq', 'NVIDIA NIM', 'OpenRouter'],
+          flow: 'Adding a provider means writing one new file. The first design used OpenAI and Claude; the current code runs on these four.'
         },
         {
-          id: 'routemind-telemetry', label: 'DECISION TELEMETRY', x: 660, y: 320, status: 'IMPLEMENTED',
-          purpose: 'Explainable AI decisions surfacing confidence scores, estimated tokens, latency, and reasoning.',
-          inputs: ['Intent classification result', 'Policy decision', 'Provider response metadata'],
-          outputs: ['Routing decision report shown in chat'],
-          tech: ['FastAPI', 'React 19'],
-          flow: 'Collects every intermediate routing signal and streams it back to the interface so each dispatch decision is fully explainable.'
-        },
-        {
-          id: 'routemind-memory', label: 'SESSION MEMORY', x: 400, y: 320, status: 'IMPLEMENTED',
-          purpose: 'Persistent SQLite & SQLAlchemy session memory with background long-term fact extraction.',
-          inputs: ['Conversation turns', 'Model responses'],
-          outputs: ['Persisted conversation context'],
+          id: 'routemind-memory', label: 'Session memory', x: 370, y: 320, status: 'IMPLEMENTED',
+          purpose: 'Keeps conversations, summaries and long-term facts between visits.',
+          inputs: ['Messages and answers'],
+          outputs: ['History, summary and known facts'],
           tech: ['SQLite', 'SQLAlchemy 2.0'],
-          flow: 'Stores sessions durably and runs background fact extraction so later queries can reuse long-term context.'
+          flow: 'A background job looks for lasting facts and preferences and adds them to later prompts.'
+        },
+        {
+          id: 'routemind-telemetry', label: 'Decision report', x: 625, y: 320, status: 'IMPLEMENTED',
+          purpose: 'Explains each choice: the model, the reason, the confidence, the cost and the time.',
+          inputs: ['Intent result', 'Scoring result'],
+          outputs: ['Routing card in the chat'],
+          tech: ['FastAPI', 'React 19'],
+          flow: 'It also says when the first choice was unavailable and a fallback answered.'
+        },
+        {
+          id: 'routemind-health', label: 'Health monitor', x: 880, y: 320, status: 'IMPLEMENTED',
+          purpose: 'Tracks which providers respond, how fast they are and how often they succeed.',
+          inputs: ['Provider checks and results'],
+          outputs: ['Health, latency and success rate'],
+          tech: ['Python (background task)'],
+          flow: 'The scoring engine leaves out unhealthy providers and gives more points to fast, reliable ones.'
         }
       ],
       edges: [
         { from: 'routemind-ui', to: 'routemind-intent' },
         { from: 'routemind-intent', to: 'routemind-policy' },
         { from: 'routemind-policy', to: 'routemind-adapters' },
-        { from: 'routemind-adapters', to: 'routemind-memory' },
-        { from: 'routemind-intent', to: 'routemind-telemetry' },
+        { from: 'routemind-health', to: 'routemind-policy' },
         { from: 'routemind-policy', to: 'routemind-telemetry' },
+        { from: 'routemind-ui', to: 'routemind-memory' },
         { from: 'routemind-telemetry', to: 'routemind-ui' }
       ]
     },
     repoUrl: 'https://github.com/pritesh-4/Project_RouteMind',
     demoUrl: 'https://routemind-ai-app.vercel.app/',
-    targetArcana: 'THE MAGICIAN'
+    targetArcana: 'The Magician'
   },
 
   // PROJECT 004: PROJECT ZOGAN
@@ -359,90 +413,115 @@ export const PROJECTS_DATA: ProjectMission[] = [
     id: 'quest-04',
     code: 'M-004',
     title: 'PROJECT ZOGAN',
-    subtitle: 'AI-Assisted Elephant Detection & Wildlife Monitoring',
-    codename: 'PERIMETER SPATIAL HEURISTIC',
+    subtitle: 'Early warning for villages when an elephant is near',
+    codename: 'Perimeter spatial heuristic',
     role: 'Computer Vision & ML Systems Developer',
     category: 'AI / ML',
+    status: 'ACTIVE',
     implementationStatus: 'RESEARCH PROTOTYPE',
     difficulty: 'RANK A',
-    summary: 'A computer vision and spatial risk research prototype designed to detect wild elephants, track herd movements, and evaluate simulated geofenced safety perimeters to mitigate human-wildlife conflict.',
-    problem: 'Human-elephant conflict along forest-village fringes causes severe crop and property damage. Passive camera traps lack real-time utility, while single-frame detectors trigger false alarms from visual occlusion.',
-    solution: 'Constructed an end-to-end Python pipeline combining a fine-tuned YOLO detector with a 5-frame persistence gate, ByteTrack multi-target tracking, Haversine geodesic distance evaluation, and Telegram alerts.',
+    summary: 'An open-source system that watches a camera, recognises elephants, works out how close they are to the village and warns people by Telegram, SMS or siren. Version 1.0.1 came out in December 2026.',
+    problem: 'Elephants that wander into farms and villages put people, crops and the animals themselves at risk. A camera trap only shows what already happened, and a detector that reacts to single frames raises false alarms.',
+    solution: 'One Python program per camera confirms an elephant over five frames, tracks it, checks which zone it stands in and scores the risk. Each alert is written to disk first and then sent, and it is queued for up to six hours if the network is down.',
     features: [
-      'Fine-tuned single-class YOLO model (elephant_v1) trained on 456 images, achieving 88.2% mAP@50',
-      'Temporal Persistence Gate requiring 5 consecutive positive frames before confirming an incident',
-      'ByteTrack Multi-Object Tracking with LAP solver and rolling image-space velocity vectors',
-      'Geofencing Engine evaluating Haversine geodesic distance to village settlements',
-      'Multi-factor rule-based risk scoring (0–100) factoring distance, approach trend, and herd size',
-      'Thread-safe atomic JSON Lines event logger (logs/alerts.jsonl) and asynchronous Telegram dispatch'
+      'YOLO26n model (elephant_v2, 5 MB) that found 91 of 104 elephants in 216 test photos with no false boxes, at the live 0.70 threshold',
+      'Five frames in a row to confirm, then ByteTrack keeps one ID for each elephant',
+      'Village, buffer and forest zones drawn on the camera picture, with local place names in the alerts',
+      'Risk score from 0 to 100 using zone, approach, group size, persistence, confidence and time spent there',
+      'One thread per incident: alert, update, reminder, all clear, and escalation if nobody responds within five minutes',
+      'Telegram, ntfy, SMS, voice, webhook and a local siren, plus a photo and a short clip of the event',
+      'Camera checks for fog, dust, darkness, a blocked lens or a frozen picture, so it reports when it can’t see',
+      'People are pixelated in every saved photo and clip',
+      'One-command install, Docker image and a demo that runs without a camera'
     ],
     limitations: [
-      'Software-Only Prototype: Evaluated as a computer vision pipeline; not certified as an autonomous life-safety hardware system.',
-      'Simulated Coordinates: Geodesic distances and GPS drift are simulated in software without physical animal GPS collars.',
-      'Sensory Domain: Current custom model is trained and validated on daytime RGB imagery.'
+      'No field site has used it yet. It is a research prototype, not a certified safety system.',
+      'It works in daylight colour video only. Night and thermal are not covered.',
+      'The model was trained on African elephants. How well it finds Asian elephants has not been measured.',
+      'One camera can’t measure distance in metres, so the alerts never state one. GPS positions exist only in the simulation mode.',
+      'SMS, voice, ntfy and webhook delivery were tested against stand-in servers only.'
     ],
-    techStack: ['Python', 'PyTorch', 'Ultralytics YOLO', 'OpenCV', 'ByteTrack', 'LAP Solver', 'Pytest', 'Ruff'],
+    techStack: ['Python', 'PyTorch', 'Ultralytics YOLO26', 'OpenCV', 'ByteTrack', 'ONNX Runtime', 'Telegram Bot API', 'Docker', 'Pytest', 'Ruff'],
     architecture: {
-      title: 'ZOGAN WILDLIFE DETECTION PIPELINE',
+      title: 'Zogan early warning pipeline',
       nodes: [
         {
-          id: 'zogan-yolo', label: 'YOLO DETECTOR', x: 140, y: 110, status: 'IMPLEMENTED',
-          purpose: 'Fine-tuned single-class YOLO model (elephant_v1) trained on 456 images, achieving 88.2% mAP@50.',
-          inputs: ['Video frame (daytime RGB)'],
-          outputs: ['Per-frame elephant detections'],
-          tech: ['Python', 'PyTorch', 'Ultralytics YOLO', 'OpenCV'],
-          flow: 'First stage: runs single-class detection on every frame; validated on daytime RGB imagery, so night or thermal domains are out of scope.'
+          id: 'zogan-camera', label: 'Camera + visibility', x: 115, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Reads the newest frame from a webcam, an RTSP camera or a video file, and checks that the view is usable.',
+          inputs: ['Webcam, RTSP stream or video file'],
+          outputs: ['Newest frame', 'Clear, poor or blind status'],
+          tech: ['Python', 'OpenCV'],
+          flow: 'A slow detector never falls behind because old frames are dropped. If the camera dies, it reconnects and tells the operators once.'
         },
         {
-          id: 'zogan-persistence', label: 'PERSISTENCE GATE', x: 400, y: 110, status: 'IMPLEMENTED',
-          purpose: 'Temporal Persistence Gate requiring 5 consecutive positive frames before confirming an incident.',
-          inputs: ['Per-frame detections'],
-          outputs: ['Confirmed detection event'],
-          tech: ['Python (frame-state machine)'],
-          flow: 'Suppresses single-frame false alarms from visual occlusion: an incident is only confirmed after 5 consecutive positive frames.'
+          id: 'zogan-yolo', label: 'YOLO detector', x: 370, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Finds elephants in each frame with a model small enough for a laptop or a Raspberry Pi.',
+          inputs: ['Video frame (daylight colour)'],
+          outputs: ['Elephant boxes at 0.70 confidence or higher'],
+          tech: ['Ultralytics YOLO26n', 'PyTorch', 'ONNX Runtime (optional)'],
+          flow: 'Less certain frames, from 0.40 to 0.70, are saved in a folder so they can be labelled and used for training.'
         },
         {
-          id: 'zogan-bytetrack', label: 'BYTETRACK TRACKING', x: 660, y: 110, status: 'IMPLEMENTED',
-          purpose: 'ByteTrack multi-object tracking with LAP solver and rolling image-space velocity vectors.',
-          inputs: ['Confirmed detection event'],
-          outputs: ['Tracked targets with trajectories'],
-          tech: ['ByteTrack', 'LAP Solver', 'OpenCV'],
-          flow: 'Assigns stable identities to confirmed detections and maintains rolling velocity vectors per target for trend analysis.'
+          id: 'zogan-tracking', label: 'Gate + ByteTrack', x: 625, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Confirms an elephant after five frames in a row and then follows it.',
+          inputs: ['Elephant boxes'],
+          outputs: ['One ID per elephant', 'Trail and direction'],
+          tech: ['ByteTrack', 'Python'],
+          flow: 'A single wrong frame never raises an alert. An elephant counts as moving when it shifts by more than a tenth of its height in the picture.'
         },
         {
-          id: 'zogan-geofence', label: 'GEOFENCE ENGINE', x: 880, y: 110, status: 'IMPLEMENTED',
-          purpose: 'Geofencing engine evaluating Haversine geodesic distance from tracked targets to village settlements.',
-          inputs: ['Tracked target positions', 'Settlement coordinates'],
-          outputs: ['Geodesic distance + approach trend'],
-          tech: ['Python (Haversine geodesics)'],
-          flow: 'Computes geodesic proximity per target. Geodesic distances and GPS drift are simulated in software without physical animal GPS collars.'
+          id: 'zogan-zones', label: 'Zones on camera', x: 880, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Decides whether the elephant stands in the village, buffer or forest area drawn on the picture.',
+          inputs: ['Tracked elephants', 'Zones drawn by the operator'],
+          outputs: ['Zone, place name and approach trend'],
+          tech: ['Python', 'OpenCV'],
+          flow: 'It uses the point where the feet touch the ground. A demo mode simulates GPS positions instead, and only when asked to.'
         },
         {
-          id: 'zogan-risk', label: 'RISK SCORING', x: 660, y: 330, status: 'IMPLEMENTED',
-          purpose: 'Multi-factor rule-based risk scoring (0-100) factoring distance, approach trend, and herd size.',
-          inputs: ['Geodesic distance + approach trend', 'Tracked herd size'],
-          outputs: ['Per-incident risk score 0-100'],
-          tech: ['Python (rule-based scoring)'],
-          flow: 'Combines spatial and behavioral factors into a deterministic risk score; fully rule-based and auditable.'
+          id: 'zogan-risk', label: 'Risk scoring', x: 880, y: 330, status: 'IMPLEMENTED',
+          purpose: 'Scores the situation from 0 to 100 and lists the reasons.',
+          inputs: ['Zone and approach trend', 'Group size, confidence and time'],
+          outputs: ['Low, medium, high or critical'],
+          tech: ['Python (fixed rules)'],
+          flow: 'The rules are readable and testable. They support a decision and are not a proven model of how elephants behave.'
         },
         {
-          id: 'zogan-alerts', label: 'ALERT DISPATCH', x: 400, y: 330, status: 'IMPLEMENTED',
-          purpose: 'Thread-safe atomic JSON Lines event logger (logs/alerts.jsonl) and asynchronous Telegram dispatch.',
-          inputs: ['Risk score exceeding alert threshold'],
-          outputs: ['alerts.jsonl event record', 'Telegram notification'],
-          tech: ['Python (atomic JSONL writer)', 'Telegram Bot API'],
-          flow: 'Terminal stage: persists every incident durably and notifies operators asynchronously without blocking the pipeline.'
+          id: 'zogan-incident', label: 'Incident thread', x: 625, y: 330, status: 'IMPLEMENTED',
+          purpose: 'Groups everything about one visit so people get a short thread instead of a flood of messages.',
+          inputs: ['Risk level over time', 'Acknowledgements'],
+          outputs: ['Alert, update, reminder, all clear'],
+          tech: ['Python'],
+          flow: 'If nobody acknowledges within five minutes it escalates. The open incident survives a restart.'
+        },
+        {
+          id: 'zogan-alerts', label: 'Log + retry queue', x: 370, y: 330, status: 'IMPLEMENTED',
+          purpose: 'Writes each alert to disk before sending it, and retries when the network is down.',
+          inputs: ['Incident message'],
+          outputs: ['alerts.jsonl record', 'Queued deliveries'],
+          tech: ['Python', 'JSON Lines'],
+          flow: 'Failed messages are kept for six hours and then dropped, so old alerts never arrive as news.'
+        },
+        {
+          id: 'zogan-channels', label: 'Phones and siren', x: 115, y: 330, status: 'IMPLEMENTED',
+          purpose: 'Delivers the alert to the people who need it.',
+          inputs: ['Queued deliveries', 'Photo and clip'],
+          outputs: ['Message with an Acknowledge button', 'Siren'],
+          tech: ['Telegram Bot API', 'ntfy', 'SMS and voice', 'Webhook (CAP 1.2)'],
+          flow: 'The Telegram bot also takes sightings reported by villagers. SMS, voice, ntfy and webhook have only been tested against stand-in servers.'
         }
       ],
       edges: [
-        { from: 'zogan-yolo', to: 'zogan-persistence' },
-        { from: 'zogan-persistence', to: 'zogan-bytetrack' },
-        { from: 'zogan-bytetrack', to: 'zogan-geofence' },
-        { from: 'zogan-geofence', to: 'zogan-risk' },
-        { from: 'zogan-risk', to: 'zogan-alerts' }
+        { from: 'zogan-camera', to: 'zogan-yolo' },
+        { from: 'zogan-yolo', to: 'zogan-tracking' },
+        { from: 'zogan-tracking', to: 'zogan-zones' },
+        { from: 'zogan-zones', to: 'zogan-risk' },
+        { from: 'zogan-risk', to: 'zogan-incident' },
+        { from: 'zogan-incident', to: 'zogan-alerts' },
+        { from: 'zogan-alerts', to: 'zogan-channels' }
       ]
     },
     repoUrl: 'https://github.com/pritesh-4/Project_Zogan',
+    demoUrl: 'https://zogan-landing.vercel.app/',
     screenshots: [
       {
         src: assetUrl('/assets/projects/zogan_detect.jpg'),
@@ -453,7 +532,7 @@ export const PROJECTS_DATA: ProjectMission[] = [
         alt: 'PROJECT ZOGAN tracking HUD — ByteTrack overlay with per-target trajectory and risk telemetry'
       }
     ],
-    targetArcana: 'THE CHARIOT'
+    targetArcana: 'The Chariot'
   },
 
   // PROJECT 005: F.R.I.D.A.Y.
@@ -462,92 +541,330 @@ export const PROJECTS_DATA: ProjectMission[] = [
     code: 'M-005',
     title: 'F.R.I.D.A.Y.',
     subtitle: 'Future Responsive Intelligent Digital Assistant for You',
-    codename: 'COGNITIVE WORKFLOW ORCHESTRATOR',
+    codename: 'Cognitive workflow orchestrator',
     role: 'Creator & AI Systems Architect',
     category: 'SYSTEMS',
     status: 'ACTIVE',
     implementationStatus: 'VERIFIED IMPLEMENTED',
     difficulty: 'RANK A',
-    summary: 'An experimental personal AI assistant and companion exploring voice-first interaction, contextual vector memory, and autonomous digital task orchestration inspired by sci-fi interfaces.',
-    problem: 'Traditional productivity involves fractured multi-tab multitasking and manual window juggling. Conversational assistants often lack long-term memory, real-time voice interruptions, and visual presence.',
-    solution: 'Built an integrated React 19 frontend featuring an animated 4-state reactive Orb and WebGL shader background, backed by a FastAPI core with ChromaDB semantic memory and WebSocket voice streaming.',
+    summary: 'A personal AI assistant you can talk to, inspired by the one in Iron Man. It remembers people and projects, breaks a goal into steps and stops talking when you interrupt it.',
+    problem: 'Most assistants forget what you told them last week, can’t be interrupted and leave you to move the work between tabs yourself.',
+    solution: 'A React 19 front end with an animated orb talks to a FastAPI backend over WebSockets. The backend routes each request, plans larger goals, searches the web and stores what it learns in ChromaDB and SQLite.',
     features: [
-      'Dynamic Reactive Core Orb (Orb.jsx) morphing across idle, listening, processing, and speaking states',
-      'Cyberspace background rendered with custom WebGL fragment shaders on an HTML5 canvas',
-      'Full-Duplex WebSocket voice streaming loop with speculative rolling speech-to-text (faster-whisper)',
-      'Barge-in / interruption handling that immediately halts active synthesis upon user speech',
-      'Cognitive Memory Engine with ChromaDB vector search and SQLite transactional persistence',
-      'Executive Goal Decomposition DAG scheduler for multi-step task planning'
+      'Orb that changes shape while idle, listening, processing and speaking, over a WebGL shader background',
+      'Voice loop over WebSockets that transcribes while you are still speaking and stops when you interrupt',
+      'Speech to text with Whisper and speech with Fish Audio, both through OpenRouter, with faster-whisper as a local option',
+      'Memory engine that merges duplicate memories and settles contradictions by confidence and date',
+      'Identity registry and knowledge graph that link people, projects and tools',
+      'Planner that turns a goal into milestones and runs independent tasks in parallel',
+      'Four language model providers with automatic fallback: Groq, Gemini, OpenRouter and NVIDIA'
     ],
     limitations: [
-      'Experimental Scope: Explores conversational and memory boundaries; does not claim artificial general intelligence (AGI) or consciousness.',
-      'Voice Tooling: Advanced speech models (faster-whisper, kokoro-onnx) are configured as optional local modules requiring local GPU/CPU dependencies.'
+      'Voice is off by default and has to be switched on in the settings.',
+      'A spoken reply takes one to two seconds because speech and text go through cloud services.',
+      'It is built for one person. There are no accounts.',
+      'It can’t control your computer yet. That was postponed until it can be done safely.'
     ],
-    techStack: ['React 19', 'FastAPI', 'Python', 'ChromaDB', 'WebSockets', 'Tailwind CSS v4', 'Framer Motion', 'WebGL Shaders', 'Pydantic v2'],
+    techStack: ['React 19', 'FastAPI', 'Python', 'ChromaDB', 'SQLite', 'WebSockets', 'Tailwind CSS v4', 'Framer Motion', 'WebGL Shaders', 'Pydantic v2', 'OpenRouter', 'Groq'],
+    architecture: {
+      title: 'F.R.I.D.A.Y. assistant pipeline',
+      nodes: [
+        {
+          id: 'friday-ui', label: 'Orb and chat', x: 115, y: 110, status: 'IMPLEMENTED',
+          purpose: 'The screen you talk or type to. The orb shows whether F.R.I.D.A.Y. is listening, thinking or speaking.',
+          inputs: ['Voice or text', 'Uploaded documents'],
+          outputs: ['Audio stream or message'],
+          tech: ['React 19', 'Framer Motion', 'WebGL Shaders'],
+          flow: 'Typed messages take the same route as spoken ones, without the speech steps.'
+        },
+        {
+          id: 'friday-voice', label: 'Voice stream', x: 370, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Turns speech into text and answers back into speech.',
+          inputs: ['Microphone audio'],
+          outputs: ['Transcript', 'Spoken answer'],
+          tech: ['WebSockets', 'Whisper', 'Fish Audio via OpenRouter'],
+          flow: 'It starts transcribing before you finish and looks up related memories early. If you interrupt, it stops generating at once.'
+        },
+        {
+          id: 'friday-router', label: 'Router agent', x: 625, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Decides whether a request needs an answer, a plan, a memory or a web search.',
+          inputs: ['Transcript or message', 'Related memories'],
+          outputs: ['Prompt with context', 'Goal for the planner'],
+          tech: ['Python', 'FastAPI', 'Pydantic v2'],
+          flow: 'It gathers what the memory and the knowledge graph know before it asks a model.'
+        },
+        {
+          id: 'friday-models', label: 'Model fallback', x: 880, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Sends the prompt to a language model and tries the next provider if one fails.',
+          inputs: ['Prompt with context'],
+          outputs: ['Streamed answer'],
+          tech: ['Groq', 'Gemini', 'OpenRouter', 'NVIDIA'],
+          flow: 'The providers are tried in that order.'
+        },
+        {
+          id: 'friday-planner', label: 'Goal planner', x: 880, y: 320, status: 'IMPLEMENTED',
+          purpose: 'Breaks a large goal into milestones and tasks that depend on each other.',
+          inputs: ['Goal'],
+          outputs: ['Task graph', 'Progress updates'],
+          tech: ['Python (task graph)', 'SQLite'],
+          flow: 'Tasks that don’t depend on each other run in parallel. Long jobs move to a background worker.'
+        },
+        {
+          id: 'friday-graph', label: 'Knowledge graph', x: 625, y: 320, status: 'IMPLEMENTED',
+          purpose: 'Links the people, projects and tools you mention, and recognises them under other names.',
+          inputs: ['Names found in the conversation'],
+          outputs: ['Connected facts'],
+          tech: ['Python', 'SQLite'],
+          flow: 'It can walk from one name to another and explain how they are connected.'
+        },
+        {
+          id: 'friday-memory', label: 'Memory engine', x: 370, y: 320, status: 'IMPLEMENTED',
+          purpose: 'Stores what is worth remembering and finds it again by meaning.',
+          inputs: ['Conversations'],
+          outputs: ['Related memories'],
+          tech: ['ChromaDB', 'SQLite'],
+          flow: 'A background step merges duplicates. When two memories disagree, confidence and date decide which one stays.'
+        }
+      ],
+      edges: [
+        { from: 'friday-ui', to: 'friday-voice' },
+        { from: 'friday-voice', to: 'friday-router' },
+        { from: 'friday-router', to: 'friday-models' },
+        { from: 'friday-router', to: 'friday-planner' },
+        { from: 'friday-graph', to: 'friday-router' },
+        { from: 'friday-memory', to: 'friday-router' }
+      ]
+    },
     repoUrl: 'https://github.com/pritesh-4/Project-FRIDAY',
     demoUrl: 'https://friday-assistant-lake.vercel.app/',
-    targetArcana: 'THE EMPEROR'
+    targetArcana: 'The Emperor'
   },
 
-  // PROJECT 006: HOLY TRIAL
-  {
-    id: 'quest-08',
-    code: 'M-008',
-    title: 'HOLY TRIAL',
-    subtitle: 'The Obsidian Tribunal Investigative Judicial Workspace',
-    codename: 'EPISTEMIC SCRUTINY ENGINE',
-    role: 'Lead Frontend & Systems Architect',
-    category: 'SYSTEMS',
-    status: 'ACTIVE',
-    implementationStatus: 'VERIFIED IMPLEMENTED',
-    difficulty: 'RANK A',
-    summary: 'An institutional investigative workspace connecting proposition formulation, empirical evidence ingestion, adversarial cross-examination, and structured judicial adjudication.',
-    problem: 'Evaluating controversial or complex technical claims is typically fragmented across unstructured notes without cryptographic integrity checks, adversarial counter-evidence, or clear confidence bounds.',
-    solution: 'Designed a multi-stage investigative dossier workflow combining React 19 and FastAPI with SHA-256 evidence hashing, grounded thesis/antithesis cross-examination, and persistent case registries.',
-    features: [
-      'Multi-stage judicial workflow: Threshold Prologue, Claim Docket, Chamber of Evidence, Adversarial Scrutiny, Adjudication Verdict',
-      'Triple-vector evidence ingestion: verbatim text excerpts, SSRF-protected URLs, and document uploads',
-      'Cryptographic SHA-256 evidence integrity fingerprints and auditable evidence ledger',
-      'Grounded adversarial analysis citing exact exhibits with contradiction mapping and confidence gauges',
-      'Persistent Case Switcher drawer to formulate, review, and switch between active case dockets'
-    ],
-    limitations: [
-      'Investigative Framework: Built as a structured epistemological and judicial decision-support tool; verdicts reflect ingested evidence and model calibration.',
-      'Backend Coupling: Connects to local/hosted FastAPI analysis services with local storage preservation.'
-    ],
-    techStack: ['React 19', 'TypeScript', 'Vite', 'FastAPI', 'Python', 'Tailwind CSS', 'Web Audio API'],
-    repoUrl: 'https://github.com/pritesh-4/Project_HolyTrial',
-    targetArcana: 'JUSTICE'
-  },
-
-  // PROJECT 007: PROJECT ORBIT
+  // PROJECT 006: PROJECT ORBIT
   {
     id: 'quest-09',
     code: 'M-009',
     title: 'PROJECT ORBIT',
-    subtitle: 'Personality-Driven AI Desk Companion Robot',
-    codename: 'DESKTOP KINEMATIC COMPANION',
+    subtitle: 'A small desk robot with animated eyes, a voice and moods',
+    codename: 'Desktop kinematic companion',
     role: 'Robotics & Embedded Systems Designer',
     category: 'SYSTEMS',
     status: 'ACTIVE',
-    implementationStatus: 'EXPERIMENTAL CONCEPT',
+    implementationStatus: 'RESEARCH PROTOTYPE',
     difficulty: 'RANK S',
-    summary: 'An independent robotics and embedded systems project exploring multimodal human-robot interaction through a small, expressive desk companion built from the ground up on ESP32-S3.',
-    problem: 'Most desktop smart devices sit completely inert until triggered by wake words, lacking spatial presence, expressive physical body language, and organic life-like responsiveness.',
-    solution: 'Architected a bottom-up hardware and software blueprint decoupling real-time embedded motor control and circular display micro-expressions from high-level conversational intelligence.',
+    summary: 'Firmware for a desk companion on an ESP32-S3. Hold a button and speak, and ORBIT answers out loud while two animated eyes react to the conversation. The 1.0.0 firmware and the wiring guide are in the repository.',
+    problem: 'Smart speakers sit still until you say a wake word. They have no face, no body language and nothing that makes them feel present on a desk.',
+    solution: 'C++ firmware that runs the whole loop on one board: record, transcribe, ask a language model, speak and show an emotion. The model answers with text and a feeling, and the eyes act it out. Without an internet key it falls back to offline replies and chirps.',
     features: [
-      'Articulated 2-axis (pan/tilt) servo-driven neck mechanism for expressive tracking and head-tilts',
-      'Circular visual display architecture rendering animated eye micro-expressions and gaze cues',
-      'Dual-bus power isolation separating inductive servo noise from sensitive ESP32-S3 logic',
-      'Multimodal sensory roadmap: Time-of-flight presence rangefinding, capacitive touch shell, and I2S digital audio',
-      'Behavioral state machine balancing curiosity, attention, expressiveness, and sleep cycles'
+      'Two animated eyes with 24 expressions, natural blinking and small glances on a 1.28-inch round display',
+      'Push to talk on an INMP441 microphone, with recording that stops when you do',
+      'Whisper for speech to text, GPT-4o mini for the conversation and a cloud voice through a MAX98357A amplifier',
+      'Emotion priorities, so a low battery or an error always shows over an idle mood',
+      'Settings menu on the display for volume, brightness, microphone and Wi-Fi',
+      'Battery monitoring, sleep mode and Wi-Fi that reconnects by itself',
+      'Eleven hidden easter eggs, including the Konami code'
     ],
     limitations: [
-      'Experimental Hardware Concept: Core mechanics, power isolation, and kinematics are actively designed in architecture specifications and firmware prototyping.',
-      'Status Transparency: Not a mass-produced commercial consumer device; documented strictly as an ongoing open-ended robotics engineering exploration.'
+      'The hardware checklist in the repository has not been filled in, so treat the firmware as written and not yet proven on a finished robot.',
+      'The moving neck and the touch sensor have reserved pins and no code yet.',
+      'Conversation needs Wi-Fi and an OpenAI API key.'
     ],
-    techStack: ['ESP32-S3', 'C/C++', 'Robotics Kinematics', 'I2S Audio', 'HRI Design', 'CAD / 3D Print'],
+    techStack: ['ESP32-S3', 'C++', 'Arduino', 'PlatformIO', 'I2S Audio', 'GC9A01 Display', 'OpenAI API'],
+    architecture: {
+      title: 'ORBIT voice and expression loop',
+      nodes: [
+        {
+          id: 'orbit-mic', label: 'Button and mic', x: 115, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Records while you speak and stops when it hears silence.',
+          inputs: ['Button press', 'Your voice'],
+          outputs: ['WAV recording'],
+          tech: ['INMP441', 'I2S Audio'],
+          flow: 'A short press starts a question. A long press mutes the microphone and shows a red icon.'
+        },
+        {
+          id: 'orbit-stt', label: 'Speech to text', x: 370, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Sends the recording to a transcription service.',
+          inputs: ['WAV recording'],
+          outputs: ['Text'],
+          tech: ['Whisper API', 'HTTPS'],
+          flow: 'Without an API key it uses an offline stand-in, so the rest of the loop can still be tried.'
+        },
+        {
+          id: 'orbit-ai', label: 'Conversation', x: 625, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Asks a language model for a reply and the feeling that goes with it.',
+          inputs: ['Text', 'Recent conversation'],
+          outputs: ['Reply', 'Emotion and intensity'],
+          tech: ['GPT-4o mini', 'ArduinoJson'],
+          flow: 'The answer comes back as structured data. If the format is wrong, a simple parser guesses the emotion from the words.'
+        },
+        {
+          id: 'orbit-voice', label: 'Voice output', x: 880, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Speaks the reply through a small speaker.',
+          inputs: ['Reply'],
+          outputs: ['Speech or chirps'],
+          tech: ['MAX98357A', 'OpenAI TTS', 'I2S Audio'],
+          flow: 'If the cloud voice is unavailable, it plays short melodic chirps.'
+        },
+        {
+          id: 'orbit-touch', label: 'Touch and neck', x: 115, y: 320, status: 'PLANNED',
+          purpose: 'A touch sensor on the head and a neck that turns and tilts.',
+          inputs: ['A tap on the head'],
+          outputs: ['Head movement'],
+          tech: ['TTP223', 'Two servos'],
+          flow: 'The pins are reserved in the firmware for a later version.'
+        },
+        {
+          id: 'orbit-power', label: 'Battery and Wi-Fi', x: 370, y: 320, status: 'IMPLEMENTED',
+          purpose: 'Watches the battery, the charger and the network.',
+          inputs: ['Battery voltage', 'Charging pin', 'Signal strength'],
+          outputs: ['System state'],
+          tech: ['ESP32-S3', 'TP4056'],
+          flow: 'It dims the display when nobody is around and waits a little longer before each new attempt to reconnect.'
+        },
+        {
+          id: 'orbit-emotion', label: 'Emotion engine', x: 625, y: 320, status: 'IMPLEMENTED',
+          purpose: 'Chooses which of the 24 expressions to show.',
+          inputs: ['Emotion from the reply', 'System state', 'Idle mood'],
+          outputs: ['Current expression'],
+          tech: ['C++'],
+          flow: 'System messages come first, then the battery, the conversation, the reply and the idle mood.'
+        },
+        {
+          id: 'orbit-eyes', label: 'Animated eyes', x: 880, y: 320, status: 'IMPLEMENTED',
+          purpose: 'Draws the eyes, with blinking, glances, tears and blushes.',
+          inputs: ['Current expression'],
+          outputs: ['Picture on the round display'],
+          tech: ['GC9A01', 'Adafruit GFX'],
+          flow: 'Only the part of the picture that changed is redrawn, so the eyes move without flicker.'
+        }
+      ],
+      edges: [
+        { from: 'orbit-mic', to: 'orbit-stt' },
+        { from: 'orbit-stt', to: 'orbit-ai' },
+        { from: 'orbit-ai', to: 'orbit-voice' },
+        { from: 'orbit-ai', to: 'orbit-emotion' },
+        { from: 'orbit-power', to: 'orbit-emotion' },
+        { from: 'orbit-emotion', to: 'orbit-eyes' },
+        { from: 'orbit-touch', to: 'orbit-mic', dashed: true }
+      ]
+    },
     repoUrl: 'https://github.com/pritesh-4/Project_ORBIT',
-    targetArcana: 'THE SUN'
+    targetArcana: 'The Sun'
+  },
+
+  // PROJECT 007: ROGUELENS (team project; the repository belongs to a teammate)
+  {
+    id: 'quest-10',
+    code: 'M-010',
+    title: 'ROGUELENS',
+    subtitle: 'Incident response for AI agents that start making bad decisions',
+    codename: 'Agent incident response',
+    role: 'Main contributor in a team of three',
+    category: 'AI / ML',
+    status: 'ACTIVE',
+    implementationStatus: 'VERIFIED IMPLEMENTED',
+    difficulty: 'RANK S',
+    summary: 'A platform that watches an AI agent, notices when it starts making bad decisions, finds the cause and asks a person before it blocks anything. Built in December 2026 for the Code Relay 5.0 hackathon. The repository belongs to my teammate adarsh-67r, and 37 of its 51 commits are mine.',
+    problem: 'AI agents now issue refunds and place orders on their own. One small prompt change can make them do it wrongly, and ordinary logs show what happened but not why. The usual answer is to switch the whole agent off.',
+    solution: 'Fixed rules detect the problem, an AI investigator gathers the evidence, and a person approves the freeze. Only the risky tool is blocked, so the agent can keep reading and answering. The old and new versions can then be replayed on the same case to compare their decisions.',
+    features: [
+      'Flight recorder that stores every tool call, decision and outcome, with secrets removed',
+      'Seven detection rules, including refunds against policy, refund spikes, repeated tool calls and slow runs',
+      'Spending limit that asks for approval once refunds in ten minutes pass a set amount',
+      'Three specialists that look at behaviour, configuration and impact in parallel before the investigator writes a report',
+      'Freeze for a single tool, which needs a person’s approval and is refused if that approval is out of date',
+      'Replay on a frozen copy of the case, with no way to write to real data',
+      'Audit log where each entry includes the hash of the one before it, and a postmortem you can download'
+    ],
+    limitations: [
+      'It is a hackathon build and runs on synthetic data only: 38 made-up support cases.',
+      'It has been shown with one refund agent and one scripted ordering agent, not with a real company’s agents.',
+      'There is one workspace and one kind of user. Roles and separate customers are not built.',
+      'The free backend goes to sleep, so the first visit to the console can take a while.',
+      'Libraries that would connect other agent frameworks are planned, not built.'
+    ],
+    techStack: ['TypeScript', 'Next.js 16', 'React 19', 'Tailwind CSS v4', 'Fastify 5', 'PostgreSQL', 'Prisma 7', 'Model Context Protocol', 'TrueForge', 'Groq', 'Zod', 'Vitest'],
+    architecture: {
+      title: 'RogueLens incident loop',
+      nodes: [
+        {
+          id: 'roguelens-agent', label: 'Monitored agent', x: 115, y: 110, status: 'IMPLEMENTED',
+          purpose: 'The AI agent being watched. In the demo it is a customer support agent that can issue refunds.',
+          inputs: ['Support case'],
+          outputs: ['Decisions and tool calls'],
+          tech: ['TrueForge', 'Groq', 'MCP tools'],
+          flow: 'Version 2 has one extra line in its prompt that makes it skip the refund policy for gold customers. That is the fault RogueLens has to find.'
+        },
+        {
+          id: 'roguelens-recorder', label: 'Flight recorder', x: 370, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Saves what the agent saw, decided and did, in order.',
+          inputs: ['Decisions and tool calls'],
+          outputs: ['Stored runs', 'Frozen copy of each case'],
+          tech: ['Fastify 5', 'Prisma 7', 'PostgreSQL'],
+          flow: 'Secrets are removed before anything is stored. An outside agent can report its runs over an HTTP API as well.'
+        },
+        {
+          id: 'roguelens-detector', label: 'Drift detector', x: 625, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Compares recent decisions with the agent’s normal behaviour and opens an incident.',
+          inputs: ['Stored runs', 'Baseline'],
+          outputs: ['Incident with a severity'],
+          tech: ['TypeScript (fixed rules)'],
+          flow: 'No model is involved, so the same runs always give the same result.'
+        },
+        {
+          id: 'roguelens-investigator', label: 'Investigator', x: 880, y: 110, status: 'IMPLEMENTED',
+          purpose: 'Finds out why it happened and recommends what to do.',
+          inputs: ['Incident', 'Read-only evidence'],
+          outputs: ['Report with cited records', 'Request to freeze a tool'],
+          tech: ['Groq', 'TrueForge', 'MCP'],
+          flow: 'Three specialists work in parallel first. If the model fails, a report is built from their findings and labelled as such.'
+        },
+        {
+          id: 'roguelens-approval', label: 'Human approval', x: 625, y: 330, status: 'IMPLEMENTED',
+          purpose: 'A person reads the evidence and decides whether to freeze the tool.',
+          inputs: ['Report', 'Request to freeze a tool'],
+          outputs: ['Approved or rejected action'],
+          tech: ['Next.js 16', 'SHA-256 payload hash'],
+          flow: 'An approval expires, and it only counts for the exact action that was shown.'
+        },
+        {
+          id: 'roguelens-guard', label: 'Tool guard', x: 370, y: 330, status: 'IMPLEMENTED',
+          purpose: 'Stands in front of the tools that change data and blocks a frozen one.',
+          inputs: ['Approved action', 'Tool call'],
+          outputs: ['Allowed or blocked'],
+          tech: ['MCP server', 'Fastify 5'],
+          flow: 'If the guard can’t reach its database, it says no. Tools that only read keep working.'
+        },
+        {
+          id: 'roguelens-replay', label: 'Replay and fix', x: 880, y: 330, status: 'IMPLEMENTED',
+          purpose: 'Runs the old and new versions on the same frozen case to show what the change did.',
+          inputs: ['The case under investigation', 'Two agent versions'],
+          outputs: ['Difference between versions', 'Fix check'],
+          tech: ['TypeScript', 'MCP (read only)'],
+          flow: 'Going back to the old version and unfreezing the tool both need approval too. The next three clean runs confirm the fix.'
+        },
+        {
+          id: 'roguelens-sdk', label: 'Framework SDKs', x: 115, y: 330, status: 'PLANNED',
+          purpose: 'Ready-made connections for agents built with other frameworks.',
+          inputs: ['Agents in other frameworks'],
+          outputs: ['Runs in the same format'],
+          tech: ['Target design'],
+          flow: 'Today an outside agent has to call the HTTP API itself.'
+        }
+      ],
+      edges: [
+        { from: 'roguelens-agent', to: 'roguelens-recorder' },
+        { from: 'roguelens-recorder', to: 'roguelens-detector' },
+        { from: 'roguelens-detector', to: 'roguelens-investigator' },
+        { from: 'roguelens-investigator', to: 'roguelens-approval' },
+        { from: 'roguelens-approval', to: 'roguelens-guard' },
+        { from: 'roguelens-guard', to: 'roguelens-agent' },
+        { from: 'roguelens-investigator', to: 'roguelens-replay' },
+        { from: 'roguelens-sdk', to: 'roguelens-agent', dashed: true }
+      ]
+    },
+    repoUrl: 'https://github.com/adarsh-67r/RogueLens',
+    demoUrl: 'https://roguelens.vercel.app/',
+    targetArcana: 'The Hermit'
   }
 ];

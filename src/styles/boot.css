@@ -1,142 +1,62 @@
-/* ================================================================
-   BOOT SEQUENCE & SCREEN TRANSITIONS STYLES
-   ================================================================ */
+/* Boot screen and the wipe between screens */
 
 .boot-screen {
+  --focus: var(--plate);
   position: fixed;
   inset: 0;
-  background: var(--p3r-ink);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   z-index: 1000;
   overflow: hidden;
-}
-
-.boot-screen::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--p3r-ink);
-  pointer-events: none;
-}
-
-.boot-scanlines {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.15) 2px,
-    rgba(0, 0, 0, 0.15) 4px
-  );
-  pointer-events: none;
-  z-index: 2;
+  background: var(--field-sky);
+  color: var(--ink);
 }
 
 .boot-content {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 32px;
-  z-index: 3;
+  position: absolute;
+  top: 26%;
+  left: var(--page-gutter);
+  right: var(--page-gutter);
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
-.boot-system-label {
-  font-family: var(--font-ui);
-  font-size: 13px;
-  letter-spacing: 0.35em;
-  color: var(--p3r-cyan);
-  text-transform: uppercase;
-}
-
-.boot-title-group {
-  text-align: center;
-}
-
-.boot-pre-title {
-  font-family: var(--font-ui);
-  font-size: 13px;
-  letter-spacing: 0.25em;
-  color: var(--p3r-ice);
-  margin-bottom: 6px;
-  opacity: 0.85;
-}
-
-.boot-title {
+.boot-screen .boot-title {
+  margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: clamp(38px, 6vw, 76px);
-  font-style: italic;
-  color: var(--p3r-snow);
-  letter-spacing: 0.03em;
-  line-height: 1;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
-}
-
-.boot-progress-container {
-  width: min(340px, 75vw);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.boot-progress-bar {
-  width: 100%;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 2px;
-  overflow: hidden;
-  position: relative;
-}
-
-.boot-progress-fill {
-  height: 100%;
-  width: 100%;
-  background: var(--p3r-cyan);
-  border-radius: 2px;
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 220ms var(--ease-out-expo);
-}
-
-.boot-status-text {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: var(--p3r-ice);
-  opacity: 0.75;
+  font-size: clamp(3rem, 10vw, 9.5rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.005em;
   text-transform: uppercase;
+  color: var(--ink);
+}
+
+.boot-water {
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: var(--field-deep);
+  transform: translateY(calc((1 - var(--level)) * 100%));
+  transition: transform 900ms var(--ease-out-expo);
+}
+
+.boot-water .pl-water {
+  inset: auto 0 calc(100% - 1px);
 }
 
 .boot-skip {
   position: absolute;
-  bottom: 36px;
-  font-family: var(--font-ui);
-  font-size: 13px;
-  letter-spacing: 0.2em;
-  color: rgba(255, 255, 255, 0.35);
-  background: none;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  cursor: pointer;
-  transition: 
-    color var(--duration-fast),
-    border-color var(--duration-fast);
-  padding: 8px 18px;
-  z-index: 5;
+  right: calc(var(--page-gutter) - 16px);
+  bottom: 24px;
+  min-width: 64px;
+  min-height: 48px;
+  padding: 0 16px;
+  font-weight: 700;
+  color: var(--plate);
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
-.boot-skip:hover {
-  color: var(--p3r-cyan);
-  border-color: var(--p3r-cyan);
-}
-
-/* Screen transition slash */
+/* ---------------------------------------------------------------- wipe */
 .screen-transition {
   position: fixed;
   inset: 0;
@@ -148,25 +68,19 @@
 .transition-slash-bar {
   position: absolute;
   inset: -20% -50%;
+  background: var(--field-deep);
   transform: skewX(-15deg);
-  background: linear-gradient(
-    100deg,
-    #0a1e44 0%,
-    var(--p3r-royal) 40%,
-    var(--p3r-blue) 70%,
-    #0a1e44 100%
-  );
 }
 
-/* Thin blades either side of the main slash; skew lives in the clip so Framer can own transform. */
+/* Thin blades either side of the main slash; the slant lives in the clip so
+   Framer can own transform. */
 .transition-slash-bar--lead,
 .transition-slash-bar--trail {
-  background: var(--p3r-cyan);
-  clip-path: polygon(96% 0, 100% 0, 97% 100%, 93% 100%);
+  background: var(--field-sky);
+  clip-path: polygon(94% 0, 100% 0, 97% 100%, 91% 100%);
 }
 
 .transition-slash-bar--trail {
-  background: var(--p3r-snow);
+  background: var(--plate);
   clip-path: polygon(0 0, 4% 0, 1% 100%, -3% 100%);
 }
-

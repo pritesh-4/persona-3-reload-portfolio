@@ -1,122 +1,89 @@
-export interface ProfileDossierCard {
+export interface ProfileProject {
+  /** Matches an id in projectsData.ts, which supplies the title and status. */
   id: string;
-  label: string;
-  primaryValue: string;
-  supportingInfo: string[];
-}
-
-export interface ProfileData {
-  name: string;
-  codename: string;
-  role: string;
-  headline: string;
-  institution: string;
-  affiliation: string;
-  location: string;
-  status: string;
   summary: string;
-  cards: ProfileDossierCard[];
-  biography: string[];
-  philosophy: {
-    title: string;
-    statement: string;
-  }[];
-  attributes: {
-    label: string;
-    value: string;
-    rating: string;
-  }[];
 }
 
-export const PROFILE_DATA: ProfileData = {
-  name: 'PRITESH KUMAR JENA',
-  codename: 'AI & SYSTEMS BUILDER // PERSONNEL DOSSIER',
-  role: 'Mining Engineering Undergraduate & Full-Stack Developer',
-  headline: 'MINING ENGINEERING STUDENT • FULL-STACK DEVELOPER • AI BUILDER',
-  institution: 'National Institute of Technology, Rourkela (NIT Rourkela)',
-  affiliation: 'NIT ROURKELA // MINING ENGINEERING',
-  location: 'Rourkela, Odisha, India',
-  status: '2ND YEAR UNDERGRADUATE // ACTIVE BUILDER',
-  summary:
-    'Second-year Mining Engineering undergraduate at National Institute of Technology, Rourkela, with a strong interest in technology and independent software development.',
-  cards: [
+export interface ProfileBelief {
+  title: string;
+  statement: string;
+}
+
+export interface ProfileInterest {
+  id: string;
+  title: string;
+  points: string[];
+}
+
+export const PROFILE_DATA = {
+  nameLines: ['Pritesh', 'Kumar', 'Jena'],
+  headline: 'Mining Engineering student, full-stack developer and AI builder.',
+  about:
+    'I’m driven by a strong independent interest in artificial intelligence, full-stack software development and intelligent systems architecture, and I like turning ambitious ideas into production-ready software.',
+  facts: [
+    { label: 'Degree', value: 'Mining Engineering' },
+    { label: 'Year', value: 'Second-year undergraduate' },
+    { label: 'Institute', value: 'National Institute of Technology, Rourkela' },
+    { label: 'Based in', value: 'Rourkela, Odisha, India' },
+  ],
+  projects: [
     {
-      id: 'education',
-      label: 'EDUCATION',
-      primaryValue: 'MINING ENGINEERING',
-      supportingInfo: [
-        'Second-year undergraduate student.',
-        'National Institute of Technology, Rourkela.'
-      ]
+      id: 'quest-01',
+      summary:
+        'Disaster response for Smart India Hackathon 2026. I’m the lead systems architect and full-stack and AI integration engineer. It takes a citizen’s SOS through 3-tier AI triage to a rescue unit that an officer confirms.',
+    },
+    {
+      id: 'quest-02',
+      summary:
+        'A research prototype that searches radio telescope recordings for signals that don’t look like background, measures their Doppler drift and writes up each candidate for review.',
+    },
+    {
+      id: 'quest-03',
+      summary:
+        'A chat app, built in a team of two, that sends each question to the best-suited model on Gemini, Groq, NVIDIA or OpenRouter and explains the choice.',
+    },
+    {
+      id: 'quest-04',
+      summary:
+        'An open-source early warning system for villages near elephants. It detects, tracks and scores the risk from a camera, then alerts people by Telegram, SMS or siren. Version 1.0.1 is out.',
+    },
+  ] satisfies ProfileProject[],
+  beliefs: [
+    {
+      title: 'Open discovery and systems curiosity',
+      statement:
+        'Software reaches its peak when tackling difficult, open-ended discovery problems, whether routing between AI model trade-offs or finding unknown spectral anomalies in radio astronomy.',
+    },
+    {
+      title: 'Human-centered cognitive architecture',
+      statement:
+        'AI should empower human agency rather than replace it. From human-authorized emergency response in SALVUS to explainable model routing in RouteMind, intelligent systems must be transparent and auditable.',
+    },
+    {
+      title: 'Narrative and interactive craftsmanship',
+      statement:
+        'Code and design are two halves of the same story. Interfaces should feel alive, atmospheric and deliberate, transforming technical utility into an unforgettable journey.',
+    },
+  ] satisfies ProfileBelief[],
+  interests: [
+    {
+      id: 'research',
+      title: 'Astrophysics',
+      points: [
+        'Exploring astrophysics through astronomical observations, radio-signal analysis and the study of celestial phenomena.',
+        'Interested in detecting unusual astronomical radio signatures using time-frequency analysis and anomaly detection.',
+        'Participating in the NASA-recognised International Astronomical Search Collaboration (IASC), a citizen-science asteroid search programme.',
+      ],
     },
     {
       id: 'technology',
-      label: 'TECHNOLOGY INTERESTS',
-      primaryValue: 'AI & SOFTWARE ENGINEERING',
-      supportingInfo: [
-        'Artificial Intelligence and Machine Learning.',
-        'Full-Stack Development.',
-        'Intelligent Systems and AI Agents.',
-        'Developer Tools and System Architecture.'
-      ]
+      title: 'AI and software engineering',
+      points: [
+        'Artificial intelligence and machine learning',
+        'Full-stack development',
+        'Intelligent systems and AI agents',
+        'Developer tools and system architecture',
+      ],
     },
-    {
-      id: 'research',
-      label: 'RESEARCH INTEREST',
-      primaryValue: 'ASTROPHYSICS',
-      supportingInfo: [
-        'Exploring astrophysics through astronomical observations, radio-signal analysis and the study of celestial phenomena.',
-        'Interested in detecting unusual astronomical radio signatures using time-frequency analysis and anomaly detection.',
-        'Participating in the NASA-recognised International Astronomical Search Collaboration (IASC), a citizen-science asteroid search programme.'
-      ]
-    },
-    {
-      id: 'projects',
-      label: 'SELECTED PROJECT WORK',
-      primaryValue: 'INTELLIGENT SYSTEMS',
-      supportingInfo: [
-        'SALVUS — Disaster Intelligence',
-        'RouteMind — AI Model Routing',
-        'Zogan — Wildlife Computer Vision'
-      ]
-    },
-    {
-      id: 'location',
-      label: 'LOCATION',
-      primaryValue: 'ROURKELA, ODISHA',
-      supportingInfo: ['INDIA']
-    }
-  ],
-  biography: [
-    'Second-year undergraduate student pursuing Mining Engineering at the National Institute of Technology, Rourkela (NIT Rourkela).',
-    'Driven by a strong independent interest in artificial intelligence, full-stack software development, and intelligent systems architecture, turning ambitious ideas into production-ready software.',
-    'Lead Systems Architect, Full-Stack & AI Integration Engineer for SALVUS (Smart India Hackathon 2026), building emergency coordination pipelines with FastAPI microservices and 3-tier AI triage.',
-    'Author of Project AETHON, an independent scientific computing research prototype investigating unsupervised anomaly detection to surface uncatalogued astronomical radio transients.',
-    'Creator of RouteMind (an intelligent multi-model LLM router evaluating query intent across speed, cost, and quality trade-offs) and Project Zogan (YOLO-based elephant detection, ByteTrack tracking, and geofenced risk heuristics).'
-  ],
-  philosophy: [
-    {
-      title: 'OPEN DISCOVERY & SYSTEMS CURIOSITY',
-      statement:
-        'Software reaches its peak when tackling difficult, open-ended discovery problems—whether routing between AI model trade-offs or finding unknown spectral anomalies in radio astronomy.'
-    },
-    {
-      title: 'HUMAN-CENTERED COGNITIVE ARCHITECTURE',
-      statement:
-        'AI should empower human agency rather than replace it. From human-authorized emergency response in SALVUS to explainable model routing in RouteMind, intelligent systems must be transparent and auditable.'
-    },
-    {
-      title: 'NARRATIVE & INTERACTIVE CRAFTSMANSHIP',
-      statement:
-        'Code and design are two halves of the same story. Interfaces should feel alive, atmospheric, and deliberate—transforming technical utility into an unforgettable journey.'
-    }
-  ],
-  attributes: [
-    { label: 'DEGREE PROGRAM', value: 'MINING ENGINEERING (2ND YEAR)', rating: 'ACTIVE' },
-    { label: 'INSTITUTION', value: 'NIT ROURKELA', rating: 'VERIFIED' },
-    { label: 'TECHNICAL FOCUS', value: 'AI & SOFTWARE ENGINEERING', rating: 'VERIFIED' },
-    { label: 'RESEARCH DOMAIN', value: 'SCIENTIFIC COMPUTING (AETHON)', rating: 'ACTIVE' },
-    { label: 'KEY PROJECTS', value: 'SALVUS • ROUTEMIND • ZOGAN', rating: 'SHIPPED' },
-    { label: 'LOCATION', value: 'ROURKELA, ODISHA (INDIA)', rating: 'LOCAL' }
-  ]
+  ] satisfies ProfileInterest[],
 };

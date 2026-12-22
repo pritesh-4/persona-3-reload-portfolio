@@ -33,24 +33,24 @@ export const DEVELOPER_STATUS: DeveloperStatus = {
     'Distributed systems architecture and deterministic state routing'
   ],
   currentlyBuilding: {
-    project: 'SALVUS (SIH 2026)',
-    description: 'AI-assisted disaster intelligence & emergency responder coordination platform with 3-tier triage and authority safety gates.',
-    missionId: 'quest-01'
+    project: 'Project Zogan',
+    description: 'Early warning for villages near elephants. Version 1.0.1 came out on 22 December 2026. The next step is a field partner and footage of Asian elephants to test on.',
+    missionId: 'quest-04'
   },
   technicalFocus: [
     'FastAPI & Asynchronous Python Services',
-    'Computer Vision & Object Tracking (YOLO, ByteTrack)',
+    'Computer Vision & Object Tracking (YOLO26, ByteTrack)',
     'Intelligent Model Routing & Heuristic LLM Orchestration (RouteMind)',
     'React 19 & High-Performance UI Architecture',
     'Real-Time WebSockets & Telemetry Pipelines'
   ],
   availability: {
     status: 'AVAILABLE',
-    label: 'SUMMER 2025 / 2026 INTERNSHIPS & RESEARCH',
-    period: 'Summer 2025 – 2026',
+    label: 'Summer 2027 internships and research',
+    period: 'Summer 2027',
     notes: 'Open to software engineering internships, AI/ML engineering roles, and academic research collaborations.'
   },
-  lastUpdated: 'NOVEMBER 2026',
-  verifiedSource: 'MANUALLY VERIFIED PERSONNEL RECORD'
+  lastUpdated: 'December 2026',
+  verifiedSource: 'Manually verified personnel record'
 };
 

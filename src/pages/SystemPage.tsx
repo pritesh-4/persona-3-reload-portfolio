@@ -1,7 +1,9 @@
-import { useState, useCallback, type CSSProperties, type FC } from 'react';
-import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { useCallback, useState, type CSSProperties, type FC, type ReactNode } from 'react';
+import { PlateLayout } from '../components/layout/PlateLayout';
 import { ArchiveIcon } from '../components/shared/ArchiveIcons';
-import { SYSTEM_INFO } from '../data/systemConfig';
+import { PlateHero } from '../components/shared/PlateHero';
+import { PlateSheet } from '../components/shared/PlateSheet';
+import { KEYBOARD_CONTROLS, SYSTEM_INFO } from '../data/systemConfig';
 import { useAudioContext } from '../hooks/useAudioContext';
 import '../styles/pages/system.css';
 
@@ -10,25 +12,60 @@ interface SystemPageProps {
   onBackToMenu: () => void;
 }
 
-export const SystemPage: FC<SystemPageProps> = ({ onNavigate, onBackToMenu }) => {
-  const {
-    bgmEnabled,
-    bgmVolume,
-    sfxEnabled,
-    sfxVolume,
-    trackInfo,
-    reducedMotion,
-    artworkIntensity,
-    toggleBgm,
-    setBgmVolume,
-    toggleSfx,
-    setSfxVolume,
-    setReducedMotion,
-    setArtworkIntensity,
-    resetAllSettings,
-    playSfx,
-  } = useAudioContext();
+const Setting: FC<{ name: string; note: string; children: ReactNode }> = ({ name, note, children }) => (
+  <div className="sy-row">
+    <div>
+      <h3>{name}</h3>
+      <p>{note}</p>
+    </div>
+    {children}
+  </div>
+);
 
+const Switch: FC<{ label: string; on: boolean; onToggle: () => void }> = ({ label, on, onToggle }) => {
+  const { playSfx } = useAudioContext();
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      className="sy-switch"
+      onClick={() => {
+        onToggle();
+        playSfx('select');
+      }}
+    >
+      <span>Off</span>
+      <span>On</span>
+    </button>
+  );
+};
+
+const Slider: FC<{ label: string; value: number; min?: number; onChange: (value: number) => void }> = ({
+  label,
+  value,
+  min = 0,
+  onChange,
+}) => (
+  <div className="sy-slider">
+    <input
+      type="range"
+      min={min}
+      max={1}
+      step={0.05}
+      value={value}
+      aria-label={label}
+      style={{ '--fill': `${((value - min) / (1 - min)) * 100}%` } as CSSProperties}
+      onChange={(e) => onChange(parseFloat(e.target.value))}
+    />
+    <output>{Math.round(value * 100)}%</output>
+  </div>
+);
+
+export const SystemPage: FC<SystemPageProps> = ({ onNavigate, onBackToMenu }) => {
+  const audio = useAudioContext();
+  const { playSfx, resetAllSettings, trackInfo } = audio;
   const [isConfirmingReset, setIsConfirmingReset] = useState(false);
 
   const handleReset = useCallback(() => {
@@ -44,274 +81,96 @@ export const SystemPage: FC<SystemPageProps> = ({ onNavigate, onBackToMenu }) =>
   }, [isConfirmingReset, resetAllSettings, playSfx]);
 
   return (
-    <InternalPageLayout
-      title="SYSTEM"
-      sublabel="SYSTEM CONFIGURATION & PREFERENCES"
-      sectionId="008"
-      characterId="koromaru"
-      currentRoute="/system"
-      onNavigate={onNavigate}
-      onBackToMenu={onBackToMenu}
-    >
-      <div className="p3r-system-screen">
-        <div className="p3r-system-console-grid">
-          {/* LEFT: FLAT CONFIGURATION ROWS */}
-          <div className="p3r-config-column">
-            {/* Audio Settings Group */}
-            <section className="p3r-panel p3r-config-group" aria-labelledby="audio-settings-title">
-              <h2 id="audio-settings-title" className="p3r-display">
-                AUDIO CALIBRATION
-              </h2>
+    <PlateLayout title="System" currentRoute="/system" onNavigate={onNavigate} onBackToMenu={onBackToMenu}>
+      <PlateHero title="System" characterId="koromaru" lead="Sound, motion and artwork. Your choices are kept in this browser." />
 
-              {/* Active Soundtrack Status */}
-              <div className="p3r-config-row">
-                <div className="p3r-config-meta">
-                  <span className="p3r-config-name">BACKGROUND SOUNDTRACK</span>
-                  <span className="p3r-config-desc">
-                    <b>{trackInfo.name}</b> &bull; {trackInfo.artist}
-                    {trackInfo.errorMessage ? ` — ${trackInfo.errorMessage}` : ''}
-                  </span>
-                </div>
-                <div className="p3r-config-control">
-                  <span className={`p3r-audio-status-pill ${bgmEnabled ? 'is-playing' : ''}`}>
-                    <span className="p3r-eq-bars" aria-hidden="true"><i /><i /><i /><i /></span>
-                    {trackInfo.isFallback ? 'ORIGINAL AMBIENT' : 'LOCAL OST'}
-                  </span>
-                </div>
-              </div>
-
-              {/* BGM Switch */}
-              <div className="p3r-config-row">
-                <div className="p3r-config-meta">
-                  <span className="p3r-config-name">BACKGROUND MUSIC (BGM)</span>
-                  <span className="p3r-config-desc">Ambient soundtrack loop during exploration (Key: M)</span>
-                </div>
-                <div className="p3r-config-control">
-                  <button
-                    type="button"
-                    className={`p3r-switch-btn ${bgmEnabled ? 'on' : 'off'}`}
-                    onClick={() => {
-                      toggleBgm();
-                      playSfx('select');
-                    }}
-                    role="switch"
-                    aria-checked={bgmEnabled}
-                    aria-label="Toggle Background Music"
-                  >
-                    <span className="p3r-switch-knob" aria-hidden="true" />
-                    <span>OFF</span>
-                    <span>ON</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* BGM Volume Slider */}
-              <div className="p3r-config-row">
-                <div className="p3r-config-meta">
-                  <span className="p3r-config-name">BGM VOLUME</span>
-                  <span className="p3r-config-desc">Soundtrack output gain</span>
-                </div>
-                <div className="p3r-config-control p3r-slider-box">
-                  <input
-                    type="range"
-                    min="0"
-                    max="1"
-                    step="0.05"
-                    value={bgmVolume}
-                    onChange={(e) => setBgmVolume(parseFloat(e.target.value))}
-                    className="p3r-flat-slider"
-                    style={{ '--fill': `${bgmVolume * 100}%` } as CSSProperties}
-                    aria-label="BGM Volume"
-                  />
-                  <span className="p3r-slider-percent">{Math.round(bgmVolume * 100)}%</span>
-                </div>
-              </div>
-
-              {/* SFX Switch */}
-              <div className="p3r-config-row">
-                <div className="p3r-config-meta">
-                  <span className="p3r-config-name">SOUND EFFECTS (SFX)</span>
-                  <span className="p3r-config-desc">Tactile audio feedback on selection and confirm</span>
-                </div>
-                <div className="p3r-config-control">
-                  <button
-                    type="button"
-                    className={`p3r-switch-btn ${sfxEnabled ? 'on' : 'off'}`}
-                    onClick={() => {
-                      toggleSfx();
-                      playSfx('select');
-                    }}
-                    role="switch"
-                    aria-checked={sfxEnabled}
-                    aria-label="Toggle SFX"
-                  >
-                    <span className="p3r-switch-knob" aria-hidden="true" />
-                    <span>OFF</span>
-                    <span>ON</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* SFX Volume Slider */}
-              <div className="p3r-config-row">
-                <div className="p3r-config-meta">
-                  <span className="p3r-config-name">SFX VOLUME</span>
-                  <span className="p3r-config-desc">Interface cue output gain</span>
-                </div>
-                <div className="p3r-config-control p3r-slider-box">
-                  <input
-                    type="range"
-                    min="0"
-                    max="1"
-                    step="0.05"
-                    value={sfxVolume}
-                    onChange={(e) => {
-                      setSfxVolume(parseFloat(e.target.value));
-                      playSfx('hover');
-                    }}
-                    className="p3r-flat-slider"
-                    style={{ '--fill': `${sfxVolume * 100}%` } as CSSProperties}
-                    aria-label="SFX Volume"
-                  />
-                  <span className="p3r-slider-percent">{Math.round(sfxVolume * 100)}%</span>
-                </div>
-              </div>
-            </section>
-
-            {/* Display & Visual Preferences */}
-            <section className="p3r-panel p3r-config-group" aria-labelledby="display-settings-title">
-              <h2 id="display-settings-title" className="p3r-display">
-                DISPLAY &amp; MOTION
-              </h2>
-
-              {/* Reduced Motion Switch */}
-              <div className="p3r-config-row">
-                <div className="p3r-config-meta">
-                  <span className="p3r-config-name">REDUCED MOTION</span>
-                  <span className="p3r-config-desc">Suppresses heavy transitions and rotational transforms</span>
-                </div>
-                <div className="p3r-config-control">
-                  <button
-                    type="button"
-                    className={`p3r-switch-btn ${reducedMotion ? 'on' : 'off'}`}
-                    onClick={() => {
-                      setReducedMotion(!reducedMotion);
-                      playSfx('select');
-                    }}
-                    role="switch"
-                    aria-checked={reducedMotion}
-                    aria-label="Toggle Reduced Motion"
-                  >
-                    <span className="p3r-switch-knob" aria-hidden="true" />
-                    <span>OFF</span>
-                    <span>ON</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Artwork Intensity Slider */}
-              <div className="p3r-config-row">
-                <div className="p3r-config-meta">
-                  <span className="p3r-config-name">BACKGROUND ARTWORK INTENSITY</span>
-                  <span className="p3r-config-desc">Opacity of atmospheric background wallpapers</span>
-                </div>
-                <div className="p3r-config-control p3r-slider-box">
-                  <input
-                    type="range"
-                    min="0.2"
-                    max="1"
-                    step="0.05"
-                    value={artworkIntensity}
-                    onChange={(e) => setArtworkIntensity(parseFloat(e.target.value))}
-                    className="p3r-flat-slider"
-                    style={{ '--fill': `${((artworkIntensity - 0.2) / 0.8) * 100}%` } as CSSProperties}
-                    aria-label="Artwork Intensity"
-                  />
-                  <span className="p3r-slider-percent">{Math.round(artworkIntensity * 100)}%</span>
-                </div>
-              </div>
-            </section>
-
-            {/* Reset Defaults Action Button */}
-            <div className="p3r-reset-action-box">
-              <button
-                type="button"
-                className={`p3r-act ${isConfirmingReset ? 'p3r-act--red' : 'p3r-act--quiet'}`}
-                onClick={handleReset}
-                onMouseEnter={() => playSfx('hover')}
-              >
-                {isConfirmingReset ? (
-                  <span>
-                    <ArchiveIcon name="alert" size={16} />
-                    CLICK AGAIN TO CONFIRM RESTORE
-                  </span>
-                ) : (
-                  <span>
-                    <ArchiveIcon name="reset" size={16} />
-                    RESTORE FACTORY DEFAULTS
-                  </span>
-                )}
-              </button>
-            </div>
+      <section className="pl-deep" aria-label="Settings">
+        <div className="pl-wrap">
+          <div className="pl-deep-block">
+            <h2 className="pl-deep-title">Sound</h2>
+            <Setting
+              name="Music"
+              note={`${trackInfo.name}, ${trackInfo.artist}.${trackInfo.errorMessage ? ` ${trackInfo.errorMessage}` : ''}`}
+            >
+              <Switch label="Music" on={audio.bgmEnabled} onToggle={audio.toggleBgm} />
+            </Setting>
+            <Setting name="Music volume" note="How loud the soundtrack plays.">
+              <Slider label="Music volume" value={audio.bgmVolume} onChange={audio.setBgmVolume} />
+            </Setting>
+            <Setting name="Sound effects" note="A short sound when you point at or pick something.">
+              <Switch label="Sound effects" on={audio.sfxEnabled} onToggle={audio.toggleSfx} />
+            </Setting>
+            <Setting name="Effects volume" note="Move the slider to hear it.">
+              <Slider
+                label="Effects volume"
+                value={audio.sfxVolume}
+                onChange={(value) => {
+                  audio.setSfxVolume(value);
+                  playSfx('hover');
+                }}
+              />
+            </Setting>
           </div>
 
-          {/* RIGHT: SHORTCUTS REFERENCE & ARCHITECTURE NOTES */}
-          <aside className="p3r-system-reference-column">
-            {/* Keyboard Shortcuts Guide */}
-            <div className="p3r-ref-card p3r-cascade">
-              <h2 className="p3r-subhead">KEYBOARD CONTROLS</h2>
-              <div className="p3r-shortcuts-list">
-                <div className="p3r-shortcut-row">
-                  <span className="p3r-key-badge">ESC</span>
-                  <span className="p3r-key-desc">Return to Main Menu / Close Dialog</span>
-                </div>
-                <div className="p3r-shortcut-row">
-                  <span className="p3r-key-badge">ENTER / SPACE</span>
-                  <span className="p3r-key-desc">Confirm Selection / Open Item</span>
-                </div>
-                <div className="p3r-shortcut-row">
-                  <span className="p3r-key-badge">W / S or ↑ / ↓</span>
-                  <span className="p3r-key-desc">Traverse Options along Menu Arc</span>
-                </div>
-                <div className="p3r-shortcut-row">
-                  <span className="p3r-key-badge">A / D or ← / →</span>
-                  <span className="p3r-key-desc">Step Previous / Next in Arc &amp; Sliders</span>
-                </div>
-                <div className="p3r-shortcut-row">
-                  <span className="p3r-key-badge">M</span>
-                  <span className="p3r-key-desc">Toggle Background Music (ON / OFF)</span>
-                </div>
-                <div className="p3r-shortcut-row">
-                  <span className="p3r-key-badge">CTRL + K</span>
-                  <span className="p3r-key-desc">Open Command Terminal</span>
-                </div>
-              </div>
-            </div>
+          <div className="pl-deep-block">
+            <h2 className="pl-deep-title">Display</h2>
+            <Setting name="Reduced motion" note="Stops the water and shows every page already open.">
+              <Switch
+                label="Reduced motion"
+                on={audio.reducedMotion}
+                onToggle={() => audio.setReducedMotion(!audio.reducedMotion)}
+              />
+            </Setting>
+            <Setting name="Artwork intensity" note="How strongly the artwork behind the main menu shows.">
+              <Slider
+                label="Artwork intensity"
+                min={0.2}
+                value={audio.artworkIntensity}
+                onChange={audio.setArtworkIntensity}
+              />
+            </Setting>
+          </div>
 
-            {/* Architecture Details */}
-            <div className="p3r-ref-card p3r-cascade">
-              <h2 className="p3r-subhead">SYSTEM ARCHITECTURE</h2>
-              <div className="p3r-arch-specs-list">
-                <div className="p3r-spec-item">
-                  <span className="p3r-spec-name">FRAMEWORK:</span>
-                  <span className="p3r-spec-val">{SYSTEM_INFO.engine}</span>
-                </div>
-                <div className="p3r-spec-item">
-                  <span className="p3r-spec-name">DEVELOPER:</span>
-                  <span className="p3r-spec-val">{SYSTEM_INFO.developer}</span>
-                </div>
-                <div className="p3r-spec-item">
-                  <span className="p3r-spec-name">AUDIO SUBSYSTEM:</span>
-                  <span className="p3r-spec-val">{SYSTEM_INFO.audioSpecs}</span>
-                </div>
-              </div>
-              <p className="p3r-legal-statement">
-                {SYSTEM_INFO.legalNotice}
-              </p>
-            </div>
-          </aside>
+          <button type="button" className="pl-button sy-reset" onClick={handleReset} onMouseEnter={() => playSfx('hover')}>
+            <span aria-live="polite">
+              <ArchiveIcon name={isConfirmingReset ? 'alert' : 'reset'} size={18} />
+              {isConfirmingReset ? 'Press again to reset everything' : 'Reset to defaults'}
+            </span>
+          </button>
         </div>
-      </div>
-    </InternalPageLayout>
+      </section>
+
+      <PlateSheet title="Controls">
+        <dl className="sy-keys">
+          {KEYBOARD_CONTROLS.map(({ keys, action }) => (
+            <div key={action}>
+              <dt>{keys}</dt>
+              <dd>{action}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <section className="pl-section">
+          <h3>About this site</h3>
+          <div className="pl-columns sy-about">
+            <p>{SYSTEM_INFO.legalNotice}</p>
+            <dl className="pl-facts">
+              <div>
+                <dt>Developer</dt>
+                <dd>{SYSTEM_INFO.developer}</dd>
+              </div>
+              <div>
+                <dt>Built with</dt>
+                <dd>{SYSTEM_INFO.engine}</dd>
+              </div>
+              <div>
+                <dt>Audio</dt>
+                <dd>{SYSTEM_INFO.audioSpecs}</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </PlateSheet>
+    </PlateLayout>
   );
 };

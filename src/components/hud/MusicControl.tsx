@@ -5,13 +5,11 @@ import { ArchiveIcon } from '../shared/ArchiveIcons';
 import '../../styles/hud.css';
 
 export interface MusicControlProps {
-  variant?: 'full' | 'compact' | 'title';
-  className?: string;
+  variant?: 'compact' | 'title';
 }
 
 export const MusicControl: FC<MusicControlProps> = ({
   variant = 'compact',
-  className = '',
 }) => {
   const { bgmEnabled, bgmPlaying, toggleBgm, readBgmLevels } = useAudioContext();
   const motionAllowed = useMotionAllowed();
@@ -51,18 +49,19 @@ export const MusicControl: FC<MusicControlProps> = ({
 
   return (
     <div
-      className={`p3r-music-toggle-wrap p3r-music-toggle--${variant} ${className}`}
+      className={`p3r-music-toggle-wrap p3r-music-toggle--${variant}`}
       onClick={(e) => e.stopPropagation()}
     >
       <button
         type="button"
         className={`p3r-music-toggle-btn ${bgmEnabled ? 'is-enabled' : 'is-disabled'} ${isMusicActive ? 'is-playing' : ''}`}
         onClick={handleClick}
-        aria-label={bgmEnabled ? 'Disable Background Music (Key: M)' : 'Enable Background Music (Key: M)'}
-        title={bgmEnabled ? 'BGM: ON (Press M to toggle)' : 'BGM: OFF (Press M to toggle)'}
+        aria-label="Music"
+        aria-pressed={bgmEnabled}
+        title={bgmEnabled ? 'Turn music off' : 'Turn music on'}
       >
         <span className="p3r-music-toggle-icon" aria-hidden="true">
-          <ArchiveIcon name="music" size={16} />
+          <ArchiveIcon name="music" size={20} />
         </span>
         <span ref={eqRef} className="p3r-music-eq" aria-hidden="true">
           <span />
@@ -71,10 +70,6 @@ export const MusicControl: FC<MusicControlProps> = ({
           <span />
           <span />
         </span>
-        <span className="p3r-music-toggle-label">
-          MUSIC {bgmEnabled ? 'ON' : 'OFF'}
-        </span>
-        <span className="p3r-music-toggle-dot" aria-hidden="true" />
       </button>
     </div>
   );

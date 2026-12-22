@@ -8,11 +8,9 @@ import { DeveloperStatusPanel } from './components/hud/DeveloperStatusPanel';
 import { ScreenTransition } from './components/shared/ScreenTransition';
 import { P3RLoader } from './components/shared/P3RLoader';
 import { PageErrorBoundary } from './components/shared/PageErrorBoundary';
-import { AchievementToast, type AchievementToastData } from './components/hud/AchievementToast';
 import { FullMoonFinale } from './components/hud/FullMoonFinale';
 import { CustomCursor } from './components/shared/CustomCursor';
 import { registerVisit, COMPENDIUM_TOTAL } from './hooks/useExploration';
-import { ALL_MENU_DESTINATIONS } from './data/menuConfig';
 import { useAudioContext } from './hooks/useAudioContext';
 import { pageMetaFor } from './lib/pageMeta';
 import './styles/theme.css';
@@ -81,23 +79,15 @@ export const App: FC = () => {
     };
   }, []);
 
-  // Compendium: the first visit to each section registers it and shows a toast.
+  // Compendium: each first visit is recorded; opening the last section runs the finale.
   const [finaleOpen, setFinaleOpen] = useState(false);
-  const [toast, setToast] = useState<AchievementToastData | null>(null);
   useEffect(() => {
-    const count = registerVisit(location.pathname);
-    const dest = ALL_MENU_DESTINATIONS.find((d) => d.route === location.pathname);
-    if (!count || !dest) return;
-    // The last section gets the finale instead of a toast.
+    if (registerVisit(location.pathname) !== COMPENDIUM_TOTAL) return;
     // Wait for the page wipe to clear. Not cleared on cleanup: the visit is
-    // already recorded, so a StrictMode re-run must not swallow the toast.
-    window.setTimeout(() => {
-      if (count === COMPENDIUM_TOTAL) setFinaleOpen(true);
-      else setToast({ id: Date.now(), label: dest.label, count, total: COMPENDIUM_TOTAL });
-    }, 700);
+    // already recorded, so a StrictMode re-run must not swallow the finale.
+    window.setTimeout(() => setFinaleOpen(true), 700);
   }, [location.pathname]);
   const closeFinale = useCallback(() => setFinaleOpen(false), []);
-  const dismissToast = useCallback(() => setToast(null), []);
 
   // Keep the tab title and description in step with the active route.
   useEffect(() => {
@@ -305,7 +295,6 @@ export const App: FC = () => {
 
       <ScreenTransition active={isTransitioning} />
 
-      <AchievementToast toast={toast} onDone={dismissToast} />
       {finaleOpen && (
         <FullMoonFinale
           total={COMPENDIUM_TOTAL}

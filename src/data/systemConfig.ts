@@ -44,3 +44,11 @@ export const SYSTEM_INFO = {
   audioSpecs: 'Web Audio / HTMLAudio (22.05 kHz 16-bit WAV fallback)'
 };
 
+export const KEYBOARD_CONTROLS = [
+  { keys: 'Esc', action: 'Go back to the menu, or close a window' },
+  { keys: 'Enter or Space', action: 'Open what is selected' },
+  { keys: 'W and S, or up and down', action: 'Move through the main menu' },
+  { keys: 'A and D, or left and right', action: 'Step to the previous or next item, and move sliders' },
+  { keys: 'M', action: 'Turn the music on or off' },
+  { keys: 'Ctrl K', action: 'Search every page and project' },
+] as const;

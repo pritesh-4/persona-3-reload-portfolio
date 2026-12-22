@@ -44,7 +44,7 @@ export interface ExperienceItem {
 export const HOARDSPACE_EXPERIENCE: ExperienceItem = {
   id: 'exp-hoardspace',
   category: 'INDUSTRY EXPERIENCE',
-  role: 'AI ENGINEER',
+  role: 'AI engineer',
   organization: 'HoardSpace Bookings Pvt. Ltd.',
   subOrganization: 'OOH / DOOH Advertising Technology Marketplace',
   location: 'Rourkela, Odisha, India',
@@ -61,35 +61,35 @@ export const HOARDSPACE_EXPERIENCE: ExperienceItem = {
   pipelineStages: [
     {
       step: '01',
-      title: 'VISUAL INPUT',
+      title: 'Visual input',
       subtitle: 'CCTV Stream Acquisition',
       description: 'Acquisition and video frame ingestion from camera feeds positioned at high-visibility outdoor advertising locations.',
       techFocus: 'Stream Ingestion & Frame Preprocessing',
     },
     {
       step: '02',
-      title: 'COMPUTER VISION',
+      title: 'Computer vision',
       subtitle: 'Pedestrian Detection & Counting',
       description: 'Real-time pedestrian detection, bounding, and cross-line traversal counting across observed frames.',
       techFocus: 'Object Detection & Motion Counting',
     },
     {
       step: '03',
-      title: 'TEMPORAL ANALYTICS',
+      title: 'Temporal analytics',
       subtitle: 'Time-Window Traffic Patterns',
       description: 'Aggregation of pedestrian traffic volume indexed by hour, day of week, and seasonal exposure windows.',
       techFocus: 'Time-Series Aggregation & Windowing',
     },
     {
       step: '04',
-      title: 'AUDIENCE INSIGHTS',
+      title: 'Audience insights',
       subtitle: 'Demographic Distribution Estimates',
       description: 'Statistical estimation of aggregate audience demographic patterns, including gender distribution where supported.',
       techFocus: 'Aggregate Demographic Estimation',
     },
     {
       step: '05',
-      title: 'REPORTING PIPELINE',
+      title: 'Reporting pipeline',
       subtitle: 'Structured Buyer Intelligence',
       description: 'Synthesis of raw observational metrics into executive footfall dossiers and exposure potential reports for campaign buyers.',
       techFocus: 'Automated Intelligence Dossiers',
@@ -111,20 +111,27 @@ export const HOARDSPACE_EXPERIENCE: ExperienceItem = {
   ],
   links: [
     {
-      label: 'VISIT HOARDSPACE.IN',
+      label: 'Visit hoardspace.in',
       url: 'https://www.hoardspace.in/',
     },
     {
-      label: 'COMPANY LINKEDIN',
+      label: 'Company LinkedIn',
       url: 'https://www.linkedin.com/company/hoardspace-bookings-private-limited/',
     },
   ],
 };
 
+export const HOARDSPACE_DOMAINS = [
+  { title: 'Camera ingestion and video streams', text: 'Stream acquisition and frame preprocessing pipelines from high-visibility advertising locations.' },
+  { title: 'Pedestrian detection and counting', text: 'Computer vision algorithms for real-time pedestrian bounding and cross-line traversal tracking.' },
+  { title: 'Temporal and demographic analytics', text: 'Associating footfall with time-window metadata and aggregate demographic distribution models.' },
+  { title: 'Structured buyer intelligence', text: 'Synthesizing observational telemetry into structured exposure dossiers for hoarding media buyers.' },
+] as const;
+
 export const GSSOC_EXPERIENCE: ExperienceItem = {
   id: 'exp-gssoc',
   category: 'OPEN SOURCE',
-  role: 'OPEN-SOURCE CONTRIBUTOR',
+  role: 'Open-source contributor',
   organization: 'GirlScript Summer of Code (GSSoC)',
   subOrganization: 'National Open-Source Development Programme',
   headline: 'Collaborative Open-Source Development & Repository Contributions',
@@ -146,11 +153,11 @@ export const GSSOC_EXPERIENCE: ExperienceItem = {
   ],
   links: [
     {
-      label: 'GSSOC OFFICIAL WEBSITE',
+      label: 'GSSoC official website',
       url: 'https://gssoc.girlscript.org/',
     },
     {
-      label: 'VIEW GITHUB PROFILE',
+      label: 'View GitHub profile',
       url: 'https://github.com/pritesh-4',
     },
   ],
@@ -159,9 +166,9 @@ export const GSSOC_EXPERIENCE: ExperienceItem = {
 export const HACKNITR_EXPERIENCE: ExperienceItem = {
   id: 'exp-hacknitr',
   category: 'LEADERSHIP & EVENTS',
-  role: 'ORGANISING MEMBER',
-  organization: 'HackNITR — National Institute of Technology, Rourkela',
-  subOrganization: 'OpenCode NIT Rourkela • Developer Student Club (GDSC)',
+  role: 'Organising member',
+  organization: 'HackNITR, National Institute of Technology, Rourkela',
+  subOrganization: 'OpenCode NIT Rourkela, Developer Student Club (GDSC)',
   headline: 'Hackathon Operations, Community Coordination & Sponsorship Outreach',
   summary:
     'Core organising team member for HackNITR, Eastern India’s flagship student-run hackathon hosted at NIT Rourkela. Contributed to event coordination, industry communication, sponsorship outreach and cross-team execution for a massive multi-track developer gathering.',
@@ -184,7 +191,7 @@ export const HACKNITR_EXPERIENCE: ExperienceItem = {
   ],
   links: [
     {
-      label: 'HACKNITR OFFICIAL WEBSITE',
+      label: 'HackNITR official website',
       url: 'https://hacknitr.com/',
     },
   ],
@@ -193,7 +200,7 @@ export const HACKNITR_EXPERIENCE: ExperienceItem = {
 export const SPONSORSHIP_EXPERIENCE: ExperienceItem = {
   id: 'exp-sponsorship',
   category: 'SPONSORSHIP & PARTNERSHIPS',
-  role: 'SPONSORSHIP COORDINATION & OUTREACH',
+  role: 'Sponsorship coordination & outreach',
   organization: 'Campus Technical Societies & Student Initiatives',
   subOrganization: 'National Institute of Technology, Rourkela',
   headline: 'Industry Engagement, Value Propositions & In-Kind Resource Mobilization',
@@ -219,7 +226,7 @@ export const SPONSORSHIP_EXPERIENCE: ExperienceItem = {
 export const ASTROPHYSICS_RESEARCH: ExperienceItem = {
   id: 'exp-astrophysics',
   category: 'SCIENTIFIC RESEARCH',
-  role: 'INDEPENDENT STUDENT RESEARCHER — ASTROPHYSICS',
+  role: 'Independent student researcher, astrophysics',
   organization: 'Independent Scientific Exploration',
   subOrganization: 'Computational Radio Astronomy & Signal Processing',
   headline: 'Time-Frequency Analysis, Radio Signal Processing & Anomaly Detection',
@@ -248,7 +255,7 @@ export const ASTROPHYSICS_RESEARCH: ExperienceItem = {
 export const IASC_EXPERIENCE: ExperienceItem = {
   id: 'exp-iasc',
   category: 'CITIZEN SCIENCE',
-  role: 'ASTEROID SEARCH CAMPAIGN PARTICIPANT',
+  role: 'Asteroid search campaign participant',
   organization: 'International Astronomical Search Collaboration (IASC)',
   subOrganization: 'Citizen Science Initiative Featured by NASA Science',
   headline: 'Observational Image Analysis & Asteroid Motion Candidate Detection',
@@ -274,11 +281,11 @@ export const IASC_EXPERIENCE: ExperienceItem = {
   ],
   links: [
     {
-      label: 'NASA SCIENCE CITIZEN SCIENCE IASC',
+      label: 'IASC at NASA Science',
       url: 'https://science.nasa.gov/citizen-science/international-astronomical-search-collaboration/',
     },
     {
-      label: 'IASC OFFICIAL PROJECT',
+      label: 'IASC official project',
       url: 'https://iasc.cosmosearch.org/',
     },
   ],
@@ -287,7 +294,7 @@ export const IASC_EXPERIENCE: ExperienceItem = {
 export const CHESS_EXPERIENCE: ExperienceItem = {
   id: 'exp-chess',
   category: 'BEYOND ENGINEERING',
-  role: 'CHESS ENTHUSIAST',
+  role: 'Chess enthusiast',
   organization: 'Chess.com Platform',
   subOrganization: 'Rapid & Tactical Decision-Making',
   headline: 'Strategic Thinking, Pattern Recognition & Clock Decision-Making',
