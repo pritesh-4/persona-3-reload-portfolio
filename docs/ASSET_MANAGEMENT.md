@@ -40,6 +40,8 @@ All 10 S.E.E.S. member portraits were retrieved directly from official SEGA Asia
 | **Ken Amada** | Spear Fighter &bull; Justice | 630 &times; 840 | WebP | 31,730 B | `.../top/character10_a301f968f599f0c8c5556d55da608f2d.webp` |
 | **Shinjiro Aragaki** | Heavy Axe &bull; Hierophant | 630 &times; 840 | WebP | 42,476 B | `.../top/character12_f2b86e413b00e552aeca9b0960ca96d6.webp` |
 
+**Filenames do not match the art.** From Junpei down, each file on disk shows a different character than its name says (`junpei-iori.webp` shows Akihiko, `akihiko-sanada.webp` shows Mitsuru). `src/config/personaAssets.ts` maps each character to the file that shows them. The set has no Junpei art, and `shinjiro-aragaki.webp` is unused.
+
 Each image was verified with VP8/VP8X header parsers to ensure non-empty, uncorrupted binary data.
 
 ---

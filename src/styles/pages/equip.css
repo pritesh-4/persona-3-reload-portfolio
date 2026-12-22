@@ -1,732 +1,203 @@
-/* ================================================================
-   MIDNIGHT EDITORIAL ARCHIVE — PAGE 003 · EQUIP
-   Development journey: scannable academic foundation, dedicated
-   character element, text-led chronological engineering timeline.
-   ================================================================ */
+/* PAGE 003 · EQUIP: degree plate, then one project record at a time */
 
 .p3r-equip-screen {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 56px;
   width: 100%;
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
-  animation: p3r-equip-fade-in 300ms var(--ease-out-expo);
 }
 
-@keyframes p3r-equip-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ================================================================
-   1. EDUCATION & RESUME HERO: Solid, Scannable Foundation
-   ================================================================ */
-.p3r-education-anchor-plate {
+.p3r-eq-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 340px);
-  gap: 36px;
-  align-items: stretch;
-  padding: 28px 32px;
-  background: var(--ed-surface);
-  border: 1px solid var(--ed-divider);
-  border-left: 3px solid var(--ed-red);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: 48px;
 }
 
-.p3r-edu-content-col {
+.p3r-eq-degree {
   display: flex;
   flex-direction: column;
-  gap: 14px;
   justify-content: center;
-}
-
-.p3r-edu-tag-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.p3r-edu-tag {
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--ed-text-2);
-}
-
-.p3r-edu-status-badge {
-  font-family: var(--font-body);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #8FCDA8;
-  background: rgba(143, 205, 168, 0.08);
-  border: 1px solid rgba(143, 205, 168, 0.25);
-  border-radius: 4px;
-  padding: 2px 8px;
-}
-
-.p3r-edu-title-row {
-  display: flex;
-  align-items: baseline;
   gap: 16px;
-  flex-wrap: wrap;
 }
 
-.p3r-edu-degree {
+.p3r-eq-title {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
-  font-style: normal;
   font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--ed-text);
+  font-size: clamp(2.8rem, 6.4vw, 5.8rem);
   line-height: 1;
-  margin: 0;
+  color: var(--p3r-snow);
+  text-wrap: balance;
 }
 
-.p3r-edu-tier-pill {
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--ed-cyan);
-  border: 1px solid var(--ed-divider-strong);
-  border-radius: 4px;
-  padding: 4px 10px;
-  background: var(--ed-elevated);
-}
-
-.p3r-edu-institution {
+.p3r-eq-institution {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  margin: 6px 0 0;
   font-family: var(--font-body);
-  font-size: 0.94rem;
+  font-size: 1.12rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--ed-text);
-  flex-wrap: wrap;
+  line-height: 1.5;
+  color: var(--p3r-snow);
 }
 
-.p3r-edu-loc {
-  font-weight: 400;
-  color: var(--ed-text-2);
+.p3r-eq-institution > span {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #b7c9e4;
 }
 
-.p3r-edu-summary {
-  font-family: var(--font-body);
-  font-size: 0.94rem;
-  line-height: 1.68;
-  color: var(--ed-text-body, #BAC5D1);
-  margin: 0;
-  max-width: 640px;
-}
-
-/* Resume action integrated cleanly with education metadata */
-.p3r-edu-resume-row {
-  display: flex;
+.p3r-eq-resume {
   align-items: center;
-  gap: 16px;
   margin-top: 6px;
-  flex-wrap: wrap;
 }
 
-.p3r-resume-dispatch-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.p3r-eq-note {
   font-family: var(--font-body);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--ed-bg);
-  background: var(--ed-text);
-  border: 1px solid var(--ed-text);
-  padding: 10px 22px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 160ms ease, color 160ms ease;
-}
-
-.p3r-resume-dispatch-btn:hover {
-  background: var(--ed-cyan);
-  border-color: var(--ed-cyan);
-  color: var(--ed-bg);
-}
-
-.p3r-resume-dispatch-btn:focus-visible {
-  outline: 2px solid var(--ed-cyan);
-  outline-offset: 2px;
-}
-
-.p3r-resume-arrow {
-  font-size: 0.82rem;
-  line-height: 1;
-}
-
-.p3r-resume-note {
-  font-family: var(--font-body);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--ed-text-2);
-  text-transform: uppercase;
-}
-
-/* Dedicated Right Character Visual Element */
-.p3r-edu-portrait-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--ed-elevated);
-  border: 1px solid var(--ed-divider);
-  position: relative;
-  overflow: hidden;
-  height: 300px;
-}
-
-.p3r-edu-portrait-art-wrap {
-  flex: 1 1 0;
-  position: relative;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 65% 48%, #3c5068 0%, #243447 72%, #182433 100%);
-}
-
-.p3r-edu-portrait-img {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  height: 115%;
-  width: auto;
-  object-fit: contain;
-  object-position: bottom right;
-  mix-blend-mode: multiply;
-  opacity: 0.95;
-  pointer-events: none;
-}
-
-.p3r-edu-portrait-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 14px;
-  background: rgba(8, 13, 21, 0.9);
-  border-top: 1px solid var(--ed-divider);
-  font-family: var(--font-body);
-  font-size: 0.6rem;
-  letter-spacing: 0.14em;
-  color: var(--ed-text-2);
-}
-
-.p3r-edu-portrait-tag {
-  color: var(--ed-text-2);
-  font-weight: 600;
-}
-
-.p3r-edu-portrait-arcana {
-  color: var(--ed-red);
-  font-weight: 700;
-}
-
-/* ================================================================
-   2. TIMELINE SECTION: Chronological Progression
-   ================================================================ */
-.p3r-journey-section {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.p3r-journey-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--ed-divider);
-}
-
-.p3r-journey-title-wrap {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.p3r-journey-header h2 {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  letter-spacing: 0.02em;
-  font-style: normal;
-  font-weight: 400;
-  color: var(--ed-text);
-  margin: 0;
-  line-height: 1;
-}
-
-.p3r-journey-count {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-  color: var(--ed-cyan);
+  color: #b7c9e4;
 }
 
-/* Timeline Layout */
-.p3r-vertical-timeline {
+.p3r-eq-journey {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  position: relative;
-  padding-left: 56px;
+  gap: 26px;
 }
 
-.p3r-timeline-spine {
-  position: absolute;
-  left: 20px;
-  top: 12px;
-  bottom: 24px;
-  width: 1px;
-  background: var(--ed-divider-strong);
-}
-
-.p3r-timeline-entry {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-
-.p3r-entry-marker-col {
-  position: absolute;
-  left: -56px;
-  top: 18px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.p3r-entry-numeral {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--ed-blue-muted);
-  width: 22px;
-  text-align: right;
-}
-
-.p3r-entry-node {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--ed-surface);
-  border: 2px solid var(--ed-red);
-}
-
-.p3r-timeline-entry:hover .p3r-entry-node {
-  background: var(--ed-red);
-}
-
-/* Text-Led Content Plate */
-.p3r-entry-content-plate {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 24px 28px;
-  background: var(--ed-surface);
-  border: 1px solid var(--ed-divider);
-  transition: border-color 160ms ease, background 160ms ease;
-}
-
-.p3r-timeline-entry:hover .p3r-entry-content-plate {
-  border-color: var(--ed-divider-strong);
-  background: var(--ed-elevated);
-}
-
-.p3r-entry-meta-row {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.p3r-entry-period {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--ed-cyan);
-  letter-spacing: 0.08em;
-}
-
-.p3r-entry-role {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--ed-text);
-  text-transform: uppercase;
-}
-
-.p3r-entry-loc {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  color: var(--ed-text-2);
-}
-
-.p3r-entry-title {
-  font-family: var(--font-body);
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--ed-text);
-  margin: 0;
-}
-
-.p3r-entry-summary {
-  font-family: var(--font-body);
-  font-size: 0.94rem;
-  line-height: 1.68;
-  color: var(--ed-text-body, #BAC5D1);
-  margin: 0;
-}
-
-/* Key Contributions & Architectural Impact */
-.p3r-entry-contributions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 14px 16px;
-  background: rgba(8, 13, 21, 0.6);
-  border: 1px solid var(--ed-divider);
-}
-
-.p3r-contrib-heading {
-  font-family: var(--font-body);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--ed-text-2);
-  text-transform: uppercase;
-}
-
-.p3r-contrib-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.p3r-contrib-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: var(--ed-text-body, #BAC5D1);
-}
-
-.p3r-contrib-bullet {
-  color: var(--ed-cyan);
-  font-size: 0.65rem;
-  line-height: 1.6;
-  flex-shrink: 0;
-}
-
-/* Tech Tags */
-.p3r-entry-tech-row {
+.p3r-eq-journey-head {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-}
-
-.p3r-tech-tag {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
-  color: var(--ed-cyan);
-  background: rgba(103, 188, 204, 0.08);
-  border: 1px solid rgba(103, 188, 204, 0.2);
-  padding: 3px 8px;
-}
-
-/* Explore Project Button */
-.p3r-entry-actions {
-  display: flex;
-  margin-top: 4px;
-}
-
-.p3r-explore-project-btn {
-  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ed-text);
-  background: transparent;
-  border: 1px solid var(--ed-divider-strong);
-  padding: 8px 16px;
-  cursor: pointer;
-  transition: background 150ms ease, border-color 150ms ease;
+  justify-content: space-between;
+  gap: 12px 24px;
 }
 
-.p3r-explore-project-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--ed-cyan);
-  color: var(--ed-cyan);
-}
-
-.p3r-explore-arrow {
-  font-size: 0.78rem;
-  line-height: 1;
-}
-
-/* ================================================================
-   3. PROJECT DETAIL DOSSIER MODAL
-   ================================================================ */
+/* ---- Project dossier dialog ---- */
 .p3r-dossier-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(5, 8, 15, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
-  backdrop-filter: blur(4px);
-  animation: p3r-modal-fade 200ms ease;
+  background: rgba(3, 11, 25, 0.86);
+  animation: p3rModalFade 180ms ease;
 }
 
-@keyframes p3r-modal-fade {
+@keyframes p3rModalFade {
   from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 .p3r-dossier-modal-window {
-  width: min(860px, 100%);
-  max-height: 90vh;
+  width: min(880px, 100%);
+  max-height: 88vh;
   overflow-y: auto;
-  background: var(--ed-surface);
-  border: 1px solid var(--ed-divider-strong);
-  border-left: 3px solid var(--ed-cyan);
-  display: flex;
-  flex-direction: column;
+  background: linear-gradient(135deg, #12409c 0%, #0b2a63 52%, #081d46 100%);
+  outline: none;
+  animation: p3rModalSlash 480ms var(--ease-out-expo);
+}
+
+@keyframes p3rModalSlash {
+  from {
+    clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%);
+    transform: skewX(-6deg);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transform: none;
+  }
 }
 
 .p3r-dossier-modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--ed-divider);
-  background: var(--ed-elevated);
+  padding: 10px 14px 10px 30px;
+  background: var(--p3r-snow);
+  color: var(--p3r-ink);
 }
 
 .p3r-dossier-head-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 18px;
+}
+
+.p3r-dossier-modal-head .p3r-chip {
+  background: var(--p3r-ink);
+  color: var(--p3r-snow);
 }
 
 .p3r-dossier-code {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--ed-cyan);
-}
-
-.p3r-dossier-badge {
-  font-family: var(--font-body);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--ed-text-2);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
 }
 
 .p3r-dossier-close-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   background: none;
   border: none;
-  color: var(--ed-text-2);
-  font-size: 1.1rem;
+  color: var(--p3r-ink);
   cursor: pointer;
-  padding: 4px;
-  line-height: 1;
-  transition: color 150ms ease;
+  transition: background-color 140ms linear, color 140ms linear;
 }
 
 .p3r-dossier-close-btn:hover {
-  color: var(--ed-text);
+  background: var(--p3r-red-deep);
+  color: var(--p3r-snow);
+}
+
+.p3r-dossier-close-btn:focus-visible {
+  outline: 3px solid var(--p3r-blue);
+  outline-offset: -3px;
 }
 
 .p3r-dossier-modal-body {
-  padding: 28px 24px;
   display: flex;
   flex-direction: column;
   gap: 20px;
-}
-
-.p3r-dossier-modal-title {
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-style: italic;
-  color: var(--ed-text);
-  margin: 0;
-  line-height: 1.1;
+  padding: 30px 34px 38px;
 }
 
 .p3r-dossier-modal-subtitle {
+  margin-top: -12px;
   font-family: var(--font-body);
-  font-size: 0.88rem;
-  color: var(--ed-cyan);
-  margin-top: -8px;
-}
-
-.p3r-dossier-modal-description {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: var(--ed-text-body, #BAC5D1);
-  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #9beefa;
 }
 
 .p3r-dossier-modal-section {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
-.p3r-dossier-modal-section h3 {
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--ed-text-2);
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.p3r-dossier-modal-section p {
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  line-height: 1.65;
-  color: var(--ed-text-body, #BAC5D1);
-  margin: 0;
-}
-
-.p3r-modal-tech-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.p3r-modal-tech-item {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
-  color: var(--ed-cyan);
-  background: rgba(103, 188, 204, 0.08);
-  border: 1px solid rgba(103, 188, 204, 0.2);
-  padding: 4px 10px;
-}
-
-.p3r-dossier-modal-actions {
-  display: flex;
-  gap: 12px;
-  padding-top: 8px;
-  flex-wrap: wrap;
-}
-
-.p3r-dossier-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ed-text);
-  background: var(--ed-elevated);
-  border: 1px solid var(--ed-divider-strong);
-  padding: 10px 18px;
-  text-decoration: none;
-  transition: background 150ms ease;
-}
-
-.p3r-dossier-action-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.p3r-dossier-action-btn.live {
-  color: var(--ed-bg);
-  background: var(--ed-text);
-  border-color: var(--ed-text);
-}
-
-.p3r-dossier-action-btn.live:hover {
-  background: var(--ed-cyan);
-  border-color: var(--ed-cyan);
-}
-
-/* ================================================================
-   RESPONSIVE BREAKPOINTS
-   ================================================================ */
 @media (max-width: 960px) {
-  .p3r-education-anchor-plate {
-    grid-template-columns: 1fr;
+  .p3r-eq-hero {
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
-    padding: 24px;
   }
 
-  .p3r-edu-portrait-card {
-    height: 240px;
-    max-width: 420px;
+  .p3r-dossier-modal-backdrop {
+    padding: 10px;
   }
 
-  .p3r-vertical-timeline {
-    padding-left: 36px;
+  .p3r-dossier-modal-body {
+    padding: 24px 20px 30px;
   }
 
-  .p3r-timeline-spine {
-    left: 10px;
-  }
-
-  .p3r-entry-marker-col {
-    left: -36px;
-  }
-
-  .p3r-entry-numeral {
-    display: none;
-  }
-}
-
-@media (max-width: 600px) {
-  .p3r-education-anchor-plate {
-    padding: 20px 16px;
-  }
-
-  .p3r-entry-content-plate {
-    padding: 18px 16px;
-  }
-
-  .p3r-vertical-timeline {
+  .p3r-dossier-modal-head {
     padding-left: 20px;
-  }
-
-  .p3r-timeline-spine {
-    left: 4px;
-  }
-
-  .p3r-entry-marker-col {
-    left: -20px;
   }
 }

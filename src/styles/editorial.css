@@ -7,89 +7,93 @@
    ================================================================ */
 
 .p3r-internal-page {
-  /* ---- Editorial tokens (strict contrast and matte surfaces) ---- */
-  --ed-bg: #080D15;
-  --ed-surface: #101923;
-  --ed-elevated: #162230;
-  --ed-text: #EEF1F5;
-  --ed-text-body: #BAC5D1;
-  --ed-text-2: #8997A7;
-  --ed-blue-muted: #547FA5;
-  --ed-cyan: #67BCCC;
-  --ed-red: #E44763;
-  --ed-divider: rgba(222, 232, 242, 0.10);
-  --ed-divider-strong: rgba(222, 232, 242, 0.18);
+  /* ---- Night-sea editorial tokens: P3R blues, kept readable ---- */
+  --ed-bg: #04102A;
+  --ed-surface: #0A1E44;
+  --ed-elevated: #10295A;
+  --ed-text: #F1F5FA;
+  --ed-text-body: #C6D4E6;
+  --ed-text-2: #93A9C6;
+  --ed-blue-muted: #5B8FD6;
+  --ed-cyan: #37D9F2;
+  --ed-red: #F0195B;
+  --ed-divider: rgba(55, 217, 242, 0.14);
+  --ed-divider-strong: rgba(55, 217, 242, 0.28);
   --ed-max: 1240px;
 
-  /* ---- Calm re-mapping of inherited P3R tokens (internal pages only) ---- */
-  --abyss-midnight: #080D15;
-  --abyss-navy: #101923;
-  --abyss-deep: #162230;
-  --abyss-reload: #1E3A5F;
-  --abyss-cyan: #67BCCC;
-  --abyss-ice: #EEF1F5;
-  --abyss-mist: #8997A7;
-  --abyss-pink: #E44763;
-  --abyss-white: #EEF1F5;
+  /* ---- Re-mapping of inherited P3R tokens for reading surfaces ---- */
+  --abyss-midnight: #04102A;
+  --abyss-navy: #0A1E44;
+  --abyss-deep: #10295A;
+  --abyss-reload: #1558D6;
+  --abyss-cyan: #37D9F2;
+  --abyss-ice: #F1F5FA;
+  --abyss-mist: #93A9C6;
+  --abyss-pink: #F0195B;
+  --abyss-white: #F1F5FA;
 
-  --p3r-ink: #080D15;
-  --p3r-deep: #0B1220;
-  --p3r-navy: #101923;
-  --p3r-slate: #162230;
-  --p3r-blue: #1E3A5F;
-  --p3r-royal: #1E3A5F;
-  --p3r-cyan: #67BCCC;
-  --p3r-ice: #EEF1F5;
-  --p3r-mist: #8997A7;
-  --p3r-white: #EEF1F5;
-  --p3r-red: #E44763;
+  --p3r-ink: #04102A;
+  --p3r-deep: #071835;
+  --p3r-navy: #0A1E44;
+  --p3r-slate: #10295A;
+  --p3r-blue: #1558D6;
+  --p3r-royal: #1558D6;
+  --p3r-cyan: #37D9F2;
+  --p3r-ice: #F1F5FA;
+  --p3r-mist: #93A9C6;
+  --p3r-white: #F1F5FA;
+  --p3r-red: #F0195B;
 
-  --p3r-panel: #101923;
-  --p3r-panel-light: #162230;
-  --p3r-panel-border: rgba(222, 232, 242, 0.10);
-  --p3r-glass: rgba(222, 232, 242, 0.02);
+  --p3r-panel: rgba(10, 30, 68, 0.92);
+  --p3r-panel-light: rgba(16, 41, 90, 0.92);
+  --p3r-panel-border: rgba(55, 217, 242, 0.16);
+  --p3r-glass: rgba(55, 217, 242, 0.04);
 
   background-color: var(--ed-bg);
   color: var(--ed-text);
 }
 
 /* ----------------------------------------------------------------
-   SCOPED BACKDROP CONTROL: Quiet, non-competing atmosphere
+   SCOPED BACKDROP: the night sea behind every reading surface
    ---------------------------------------------------------------- */
 .p3r-internal-page .p3r-character-backdrop {
-  background-color: var(--ed-bg);
+  background:
+    radial-gradient(ellipse 90% 70% at 85% 10%, rgba(21, 88, 214, 0.35), transparent 60%),
+    linear-gradient(160deg, #04102A 0%, #061A3D 55%, #0A2A5E 100%);
   z-index: 0;
 }
 
-/* Wallpaper opacity reduced to 0.08–0.10 for subtle atmospheric whisper */
+/* Key art reduced to a whisper; the WebGL sea carries the atmosphere */
 .p3r-internal-page .p3r-backdrop-wallpaper {
-  opacity: 0.08 !important;
-  filter: brightness(0.4) contrast(1.1) grayscale(0.2) !important;
+  opacity: 0.1 !important;
+  filter: brightness(0.5) saturate(1.2) !important;
 }
 
-/* Eliminate distracting cyan microgrid lines across internal reading surfaces */
 .p3r-internal-page .p3r-backdrop-grid-overlay {
   display: none !important;
 }
 
 .p3r-internal-page .p3r-backdrop-tint-overlay {
-  background: #080D15;
-  opacity: 0.85;
+  background: transparent;
 }
 
+/* Reading side (left) stays deep; the sea opens up on the right */
 .p3r-internal-page .p3r-backdrop-gradient {
   background: linear-gradient(
     90deg,
-    #080D15 0%,
-    #080D15 50%,
-    rgba(8, 13, 21, 0.9) 75%,
-    rgba(8, 13, 21, 0.75) 100%
+    rgba(4, 16, 42, 0.92) 0%,
+    rgba(4, 16, 42, 0.78) 45%,
+    rgba(4, 16, 42, 0.3) 80%,
+    rgba(4, 16, 42, 0.15) 100%
   ) !important;
+  z-index: 4 !important;
 }
 
-/* On internal pages, hide the fixed background watermark
-   so it NEVER floats behind scrolling text or overlaps content.
-   Characters are composed intentionally within the page layout or dedicated visual columns! */
+.p3r-internal-page .p3r-character-backdrop .p3r-sea {
+  z-index: 2;
+}
+
+/* Characters are composed inside each page, never floating behind text */
 .p3r-internal-page .p3r-backdrop-char-stage {
   display: none !important;
 }
@@ -98,48 +102,10 @@
    SHARED EDITORIAL PRIMITIVES
    ---------------------------------------------------------------- */
 
-/* De-skew every decorative internal plate / pill / button; skew stays
-   on the arc menu and title screen only. */
-.p3r-internal-page .p3r-back-btn,
-.p3r-internal-page .p3r-nav-pill,
-.p3r-internal-page .p3r-hero-status-pill,
-.p3r-internal-page .p3r-resume-dispatch-btn,
-.p3r-internal-page .p3r-exp-portal-btn,
-.p3r-internal-page .p3r-disclosure-btn,
-.p3r-internal-page .p3r-quest-action-btn,
-.p3r-internal-page .p3r-quest-tab-btn,
-.p3r-internal-page .p3r-send-email-cta-btn,
-.p3r-internal-page .p3r-dossier-action-btn,
-.p3r-internal-page .p3r-inspector-doc-btn,
-.p3r-internal-page .p3r-explore-project-btn,
-.p3r-internal-page .p3r-tile-action-pill,
-.p3r-internal-page .p3r-edu-status-badge,
-.p3r-internal-page .p3r-stats-tab-btn,
-.p3r-internal-page .p3r-reset-button {
-  transform: none !important;
-}
-
-.p3r-internal-page .p3r-back-btn > *,
-.p3r-internal-page .p3r-nav-pill > *,
-.p3r-internal-page .p3r-resume-dispatch-btn > *,
-.p3r-internal-page .p3r-exp-portal-btn > *,
-.p3r-internal-page .p3r-quest-action-btn > *,
-.p3r-internal-page .p3r-quest-tab-btn > *,
-.p3r-internal-page .p3r-send-email-cta-btn > *,
-.p3r-internal-page .p3r-dossier-action-btn > *,
-.p3r-internal-page .p3r-inspector-doc-btn > *,
-.p3r-internal-page .p3r-explore-project-btn > *,
-.p3r-internal-page .p3r-tile-action-pill > *,
-.p3r-internal-page .p3r-stats-tab-btn > * {
-  transform: none !important;
-}
-
 /* Editorial section numbers (01, 02, etc.) */
-.p3r-sec-num,
-.p3r-journey-sec-num,
 .p3r-chap-num {
   font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--ed-red);

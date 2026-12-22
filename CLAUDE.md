@@ -18,7 +18,7 @@ There is no unit-test framework and no way to run a single test. `npm test` runs
 - `bootCompleted`: skipped on deep links, and remembered per tab in `sessionStorage` (`p3r_boot_completed`).
 - `navigateWithTransition`: every navigation goes through it. It shows `ScreenTransition` (diagonal slash), waits 300 ms, navigates, then clears the overlay after 260 ms. Pages never call `useNavigate` directly; they get `onNavigate(route)` and `onBackToMenu()` props, which also play the confirm/back/transition SFX.
 - Global overlays that sit outside `<Routes>`: `CommandTerminal` (Ctrl/Cmd+K) and `DeveloperStatusPanel`.
-- Extra routes not listed in AGENTS.md: `/recruiter` (RecruiterPage, the "quick profile" reached from the Title Screen), `/quick-profile` → `/recruiter` redirect, and a `*` NotFoundPage.
+- Extra routes not listed in AGENTS.md: `/recruiter` and `/quick-profile` → `/about` redirects (retired page, old shared links), and a `*` NotFoundPage.
 
 **Menu data drives navigation** (`src/data/menuConfig.ts`): `MENU_ITEMS` is exactly 7 arc destinations (001–007), because the Bézier plate spacing in `ArcNavigation.tsx` is tuned for 7 (math in `docs/ARCHITECTURE.md`). SYSTEM (008) is a separate `SYSTEM_MENU_ITEM`, reached through the HUD gear and the terminal rather than the arc. `ALL_MENU_DESTINATIONS` and `ROUTE_TO_SCREEN_ID` are built from these. To add a section, update menuConfig, App.tsx routes, the three SPA fallback files, and `run-tests.mjs` together.
 

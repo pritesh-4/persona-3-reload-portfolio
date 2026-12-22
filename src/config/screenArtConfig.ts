@@ -1,3 +1,5 @@
+import { assetUrl } from '../lib/assetUrl';
+
 export interface ScreenArtConfig {
   screenId: string;
   title: string;
@@ -37,7 +39,7 @@ export const SCREEN_ART_CONFIG: Record<string, ScreenArtConfig> = {
   title: {
     screenId: 'title',
     title: 'TITLE SCREEN',
-    desktopBg: '/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png',
+    desktopBg: assetUrl('/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png'),
     characterId: 'makoto',
     characterName: 'Makoto Yuki',
     characterScaleDesktop: 1.0,
@@ -51,7 +53,7 @@ export const SCREEN_ART_CONFIG: Record<string, ScreenArtConfig> = {
   menu: {
     screenId: 'menu',
     title: 'MAIN COMMAND MENU',
-    desktopBg: '/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png',
+    desktopBg: assetUrl('/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png'),
     bgPositionDesktop: 'center 25%',
     bgPositionMobile: 'center 20%',
     characterId: 'makoto',
@@ -67,8 +69,8 @@ export const SCREEN_ART_CONFIG: Record<string, ScreenArtConfig> = {
   persona: {
     screenId: 'persona',
     title: 'PERSONA // ABOUT ME',
-    desktopBg: '/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png',
-    mobileBg: '/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png',
+    desktopBg: assetUrl('/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png'),
+    mobileBg: assetUrl('/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png'),
     bgPositionDesktop: 'center 30%',
     bgPositionMobile: 'center 35%',
     characterId: 'makoto',
@@ -85,8 +87,8 @@ export const SCREEN_ART_CONFIG: Record<string, ScreenArtConfig> = {
   skill: {
     screenId: 'skill',
     title: 'SKILL // TECHNICAL COMPETENCIES',
-    desktopBg: '/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png',
-    mobileBg: '/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png',
+    desktopBg: assetUrl('/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png'),
+    mobileBg: assetUrl('/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png'),
     bgPositionDesktop: '68% center',
     bgPositionMobile: '60% center',
     characterId: 'aigis',
@@ -103,8 +105,8 @@ export const SCREEN_ART_CONFIG: Record<string, ScreenArtConfig> = {
   equip: {
     screenId: 'equip',
     title: 'EQUIP // PROGRESSION & LOADOUT',
-    desktopBg: '/assets/persona3/backgrounds/promotional-art/persona3-reload-promo-group.jpg',
-    mobileBg: '/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png',
+    desktopBg: assetUrl('/assets/persona3/backgrounds/promotional-art/persona3-reload-promo-group.jpg'),
+    mobileBg: assetUrl('/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png'),
     bgPositionDesktop: '22% center',
     bgPositionMobile: 'center 30%',
     characterId: 'akihiko',
@@ -122,8 +124,8 @@ export const SCREEN_ART_CONFIG: Record<string, ScreenArtConfig> = {
   experience: {
     screenId: 'experience',
     title: 'EXPERIENCE // FIELD RECORD & ACHIEVEMENTS',
-    desktopBg: '/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png',
-    mobileBg: '/assets/persona3/backgrounds/promotional-art/persona3-reload-promo-group.jpg',
+    desktopBg: assetUrl('/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png'),
+    mobileBg: assetUrl('/assets/persona3/backgrounds/promotional-art/persona3-reload-promo-group.jpg'),
     bgPositionDesktop: '32% center',
     bgPositionMobile: 'center 25%',
     characterId: 'mitsuru',
@@ -140,8 +142,8 @@ export const SCREEN_ART_CONFIG: Record<string, ScreenArtConfig> = {
   stats: {
     screenId: 'stats',
     title: 'STATS // DEVELOPER TELEMETRY',
-    desktopBg: '/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png',
-    mobileBg: '/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png',
+    desktopBg: assetUrl('/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png'),
+    mobileBg: assetUrl('/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png'),
     bgPositionDesktop: 'center 18%',
     bgPositionMobile: 'center 12%',
     characterId: 'makoto',
@@ -159,12 +161,12 @@ export const SCREEN_ART_CONFIG: Record<string, ScreenArtConfig> = {
   quest: {
     screenId: 'quest',
     title: 'QUEST // MISSION ARCHIVE',
-    desktopBg: '/assets/persona3/backgrounds/promotional-art/persona3-reload-promo-group.jpg',
-    mobileBg: '/assets/persona3/backgrounds/promotional-art/persona3-reload-promo-group.jpg',
+    desktopBg: assetUrl('/assets/persona3/backgrounds/promotional-art/persona3-reload-promo-group.jpg'),
+    mobileBg: assetUrl('/assets/persona3/backgrounds/promotional-art/persona3-reload-promo-group.jpg'),
     bgPositionDesktop: '62% center',
     bgPositionMobile: '40% center',
-    characterId: 'junpei',
-    characterName: 'Junpei Iori',
+    characterId: 'shinjiro',
+    characterName: 'Shinjiro Aragaki',
     characterScaleDesktop: 1.0,
     characterRightDesktop: 'clamp(20px, 6vw, 140px)',
     characterBottomDesktop: '0',
@@ -177,8 +179,8 @@ export const SCREEN_ART_CONFIG: Record<string, ScreenArtConfig> = {
   item: {
     screenId: 'item',
     title: 'ITEM // DEVELOPER INVENTORY',
-    desktopBg: '/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png',
-    mobileBg: '/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png',
+    desktopBg: assetUrl('/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png'),
+    mobileBg: assetUrl('/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png'),
     bgPositionDesktop: '75% center',
     bgPositionMobile: '70% center',
     characterId: 'aigis',
@@ -195,8 +197,8 @@ export const SCREEN_ART_CONFIG: Record<string, ScreenArtConfig> = {
   social: {
     screenId: 'social',
     title: 'SOCIAL LINK // COMMUNICATION TERMINAL',
-    desktopBg: '/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png',
-    mobileBg: '/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png',
+    desktopBg: assetUrl('/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png'),
+    mobileBg: assetUrl('/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png'),
     bgPositionDesktop: '18% center',
     bgPositionMobile: 'center 40%',
     characterId: 'yukari',
@@ -213,8 +215,8 @@ export const SCREEN_ART_CONFIG: Record<string, ScreenArtConfig> = {
   system: {
     screenId: 'system',
     title: 'SYSTEM // CONFIGURATION & AUDIO',
-    desktopBg: '/assets/persona3/backgrounds/title/persona3-reload-title.jpg',
-    mobileBg: '/assets/persona3/backgrounds/title/persona3-reload-title.jpg',
+    desktopBg: assetUrl('/assets/persona3/backgrounds/title/title-screen-composition.jpg'),
+    mobileBg: assetUrl('/assets/persona3/backgrounds/title/title-screen-composition.jpg'),
     bgPositionDesktop: 'center 30%',
     bgPositionMobile: 'center 25%',
     characterId: 'koromaru',
@@ -231,7 +233,7 @@ export const SCREEN_ART_CONFIG: Record<string, ScreenArtConfig> = {
   notFound: {
     screenId: 'notFound',
     title: '404 // TARTARUS ANOMALY',
-    desktopBg: '/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png',
+    desktopBg: assetUrl('/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png'),
     bgPositionDesktop: 'center 40%',
     characterId: 'makoto',
     characterName: 'Makoto Yuki',

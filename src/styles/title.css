@@ -18,17 +18,70 @@
   z-index: 0;
 }
 
+.title-screen {
+  --px: 0;
+  --py: 0;
+  perspective: 1200px;
+}
+
+/* Key art drifts against the pointer; the name drifts with it (3D parallax) */
 .title-bg-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
-  transform: scale(1.02);
-  transition: transform 10s ease-out;
+  transform:
+    scale(1.08)
+    translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0);
+  animation: titleArtBreathe 18s ease-in-out infinite alternate;
 }
 
-.title-screen:hover .title-bg-image {
-  transform: scale(1.04);
+@keyframes titleArtBreathe {
+  from { scale: 1; }
+  to { scale: 1.035; }
+}
+
+/* Slanted P3R plane: separates the name from the logo inside the key art */
+.title-plane {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(1100px, 76vw);
+  height: 78%;
+  background:
+    linear-gradient(105deg, rgba(3, 11, 25, 0.99) 0%, rgba(6, 22, 48, 0.99) 45%, rgba(9, 38, 75, 0.94) 72%, rgba(21, 88, 214, 0.5) 100%);
+  clip-path: polygon(0 12%, 100% 0, 84% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.title-plane::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--p3r-cyan);
+  clip-path: polygon(99.2% 0, 100% 0, 84.6% 100%, 83.8% 100%);
+  opacity: 0.9;
+}
+
+/* A thin light blade that crosses the screen every few seconds */
+.title-sweep {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 18vw;
+  background: linear-gradient(90deg, transparent, rgba(55, 217, 242, 0.22), rgba(241, 245, 250, 0.35), rgba(55, 217, 242, 0.22), transparent);
+  transform: translateX(-30vw) skewX(-18deg);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: titleSweep 7s var(--ease-in-out-expo) 1.4s infinite;
+}
+
+@keyframes titleSweep {
+  0% { transform: translateX(-30vw) skewX(-18deg); opacity: 0; }
+  8% { opacity: 1; }
+  30% { transform: translateX(130vw) skewX(-18deg); opacity: 0; }
+  100% { transform: translateX(130vw) skewX(-18deg); opacity: 0; }
 }
 
 .title-bg-overlay {
@@ -68,143 +121,119 @@
   padding: 0 clamp(28px, 6vw, 96px) clamp(64px, 11vh, 130px);
 }
 
-.title-metadata {
-  font-family: var(--font-ui);
-  font-size: 13px;
-  letter-spacing: 0.4em;
-  color: var(--p3r-cyan);
-  margin-bottom: 8px;
-}
-
 .title-main-text {
   margin-bottom: 12px;
+  transform: translate3d(calc(var(--px) * 10px), calc(var(--py) * 6px), 0)
+    rotateY(calc(var(--px) * 3deg));
+  transform-style: preserve-3d;
 }
 
 .title-name {
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-display);
-  font-size: clamp(38px, 6vw, 96px);
-  font-style: italic;
+  font-weight: 400;
   color: var(--p3r-snow);
-  line-height: 0.96;
-  letter-spacing: -0.01em;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+  text-shadow: 0 6px 30px rgba(3, 11, 25, 0.85);
+  perspective: 900px;
+  margin: 0;
+}
+
+.title-name-line {
+  display: block;
   white-space: nowrap;
+  font-size: clamp(44px, 8.4vw, 148px);
 }
 
-@media (max-width: 640px) {
-  .title-name {
-    white-space: normal;
-    font-size: clamp(32px, 8.5vw, 48px);
-    line-height: 1.05;
-  }
+.title-name-line + .title-name-line {
+  font-size: clamp(36px, 6.2vw, 110px);
+  color: var(--p3r-cyan);
+  padding-left: clamp(16px, 4vw, 72px);
 }
 
-.title-subtitle {
-  font-family: var(--font-ui);
-  font-size: clamp(15px, 2.2vw, 26px);
-  letter-spacing: 0.22em;
-  color: var(--p3r-ice);
-  margin-top: 6px;
-  text-transform: uppercase;
+.title-name-char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+.title-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  overflow: hidden; /* clips the divider of a role that wraps to a new line */
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+}
+
+.title-role {
+  position: relative;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--p3r-snow);
+}
+
+.title-role + .title-role::before {
+  content: '';
+  position: absolute;
+  left: -15px;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 2px;
+  background: var(--p3r-cyan);
+  transform: skewX(-14deg);
 }
 
 .title-prompt {
-  margin-top: 44px;
+  margin-top: 40px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  gap: 18px 26px;
 }
 
+.title-prompt-box:focus-visible {
+  outline: 3px solid var(--p3r-cyan);
+  outline-offset: 5px;
+}
+
+/* The one action on this screen: the game's white plate */
 .title-prompt-box {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 16px;
-  background: rgba(6, 19, 33, 0.85);
-  border: 1px solid var(--p3r-panel-border);
-  border-left: 4px solid var(--p3r-cyan);
-  transform: skewX(-10deg);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  min-height: 64px;
+  padding: 0 34px;
+  background: var(--p3r-snow);
+  box-shadow: -7px 7px 0 var(--p3r-red);
+  transform: skewX(-14deg);
+  transition: transform 220ms var(--ease-out-expo), box-shadow 220ms var(--ease-out-expo);
+}
+
+.title-prompt-box:hover {
+  transform: skewX(-14deg) translate(4px, -4px);
+  box-shadow: -11px 11px 0 var(--p3r-red);
+}
+
+.title-prompt-box:active {
+  transform: skewX(-14deg) translate(-4px, 4px);
+  box-shadow: -3px 3px 0 var(--p3r-red);
 }
 
 .title-prompt-text {
-  font-family: var(--font-ui);
-  font-size: 16px;
-  letter-spacing: 0.16em;
-  color: var(--p3r-snow);
-  transform: skewX(10deg);
-}
-
-.title-prompt-line {
-  flex: 1;
-  max-width: 240px;
-  height: 2px;
-  background: var(--p3r-cyan);
-  opacity: 0.6;
-}
-
-/* Title Screen Quick Profile Pill */
-.title-quick-profile-wrap {
-  margin-top: 14px;
-  display: flex;
-  align-items: center;
-}
-
-.title-quick-profile-btn {
   display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 6px 14px;
-  background: rgba(6, 19, 33, 0.85);
-  border: 1px solid var(--p3r-panel-border);
-  border-left: 3px solid var(--p3r-red);
-  color: var(--p3r-ice);
-  font-family: var(--font-ui);
-  font-size: 13px;
-  letter-spacing: 0.16em;
-  transform: skewX(-10deg);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) ease,
-    border-color var(--duration-fast) ease,
-    color var(--duration-fast) ease;
-}
-
-.title-quick-profile-inner {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transform: skewX(10deg);
-}
-
-.title-quick-keycap {
-  padding: 2px 6px;
-  background: var(--p3r-snow);
-  color: var(--p3r-ink);
-  border-radius: 2px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: 32px;
   line-height: 1;
+  color: var(--p3r-ink);
+  transform: skewX(14deg);
 }
 
-.title-quick-label {
-  color: var(--p3r-snow);
-}
-
-.title-quick-sub {
-  color: var(--p3r-mist);
-  font-size: 12px;
-  opacity: 0.85;
-}
-
-.title-quick-arrow {
-  color: var(--p3r-cyan);
-}
-
-.title-quick-profile-btn:hover {
-  background: var(--p3r-navy);
-  border-color: var(--p3r-cyan);
-  color: var(--p3r-snow);
+.title-prompt-save {
+  font-family: var(--font-ui);
+  font-size: 24px;
+  color: var(--p3r-red-deep);
 }
 
 /* Subtle CD Music Identity on Title Screen */
@@ -218,34 +247,49 @@
 
 @media (max-width: 768px) {
   .title-content {
-    justify-content: center;
-    text-align: center;
-    align-items: center;
-    padding-bottom: 110px;
+    padding: 0 22px 104px;
   }
-  
+
+  .title-name-line {
+    font-size: min(25.5vw, 190px);
+  }
+
+  .title-name-line + .title-name-line {
+    font-size: min(17.4vw, 130px);
+    padding-left: 0;
+    margin-top: 6px;
+  }
+
+  .title-roles {
+    margin-top: 16px;
+  }
+
+  .title-role {
+    font-size: 16px;
+  }
+
   .title-prompt {
-    justify-content: center;
+    margin-top: 28px;
+    gap: 18px;
   }
 
-  .title-quick-profile-wrap {
-    justify-content: center;
+  .title-prompt-box {
+    margin-left: 8px;
   }
 
-  .title-quick-sub {
-    display: none;
+  .title-plane {
+    width: 100%;
+    height: 66%;
+    clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%);
   }
 
-  .title-prompt-line {
-    display: none;
+  .title-plane::after {
+    clip-path: polygon(0 14%, 100% 0, 100% 0.8%, 0 14.8%);
   }
 
   .title-music-container {
-    bottom: 16px;
-    right: 16px;
-    left: 16px;
-    display: flex;
-    justify-content: center;
+    bottom: 20px;
+    left: 22px;
+    right: auto;
   }
 }
-

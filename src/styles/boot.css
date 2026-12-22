@@ -95,14 +95,17 @@
 
 .boot-progress-fill {
   height: 100%;
+  width: 100%;
   background: var(--p3r-cyan);
   border-radius: 2px;
-  transition: width 220ms var(--ease-out-expo);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 220ms var(--ease-out-expo);
 }
 
 .boot-status-text {
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.18em;
   color: var(--p3r-ice);
@@ -147,12 +150,23 @@
   inset: -20% -50%;
   transform: skewX(-15deg);
   background: linear-gradient(
-    135deg,
-    var(--p3r-red) 0%,
-    var(--p3r-magenta) 35%,
-    var(--p3r-snow) 50%,
-    var(--p3r-snow) 60%,
-    var(--p3r-blue) 100%
+    100deg,
+    #0a1e44 0%,
+    var(--p3r-royal) 40%,
+    var(--p3r-blue) 70%,
+    #0a1e44 100%
   );
+}
+
+/* Thin blades either side of the main slash; skew lives in the clip so Framer can own transform. */
+.transition-slash-bar--lead,
+.transition-slash-bar--trail {
+  background: var(--p3r-cyan);
+  clip-path: polygon(96% 0, 100% 0, 97% 100%, 93% 100%);
+}
+
+.transition-slash-bar--trail {
+  background: var(--p3r-snow);
+  clip-path: polygon(0 0, 4% 0, 1% 100%, -3% 100%);
 }
 

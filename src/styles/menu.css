@@ -1,5 +1,6 @@
 /* ================================================================
-   PERSONA 3 RELOAD — CURVED ARC NAVIGATION & MAIN MENU
+   MAIN MENU: slanted Reload-blue plane, fanned display type on a
+   Bézier rail, white plate on the active entry
    ================================================================ */
 
 .p3r-main-menu-container {
@@ -8,27 +9,43 @@
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
 }
 
-/* Arc Navigation Stage — Left-Hand Vertical Curved Arc Navigation */
+/* Continues the title screen's plane, and covers the logo in the key art */
+.p3r-menu-plane {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  width: 48vw;
+  background: linear-gradient(100deg, #0a2a6e 0%, #1450c4 62%, #1f6be4 100%);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+  pointer-events: none;
+  transition: filter 400ms var(--ease-out-expo);
+  animation: p3rPlaneIn 620ms var(--ease-out-expo) backwards;
+}
+
+.p3r-menu-plane::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--p3r-cyan);
+  clip-path: polygon(98.6% 0, 100% 0, 78% 100%, 76.6% 100%);
+}
+
+@keyframes p3rPlaneIn {
+  from { transform: translateX(-100%); }
+}
+
 .p3r-arc-nav-stage {
   position: absolute;
-  left: clamp(32px, 5vw, 80px);
-  top: 50%;
+  left: clamp(-56px, -3vw, -28px);
+  top: 51%;
   transform: translateY(-50%);
-  width: clamp(340px, 24vw, 420px);
-  height: clamp(560px, 78vh, 700px);
-  max-height: calc(100vh - 120px);
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: clamp(300px, 27vw, 420px);
+  height: min(75vh, 720px);
   z-index: 20;
   pointer-events: none;
+  perspective: 1100px;
 }
 
 .p3r-arc-svg-guide {
@@ -36,346 +53,205 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none;
-  z-index: 1;
 }
 
 .p3r-arc-track {
   fill: none;
-  stroke: rgba(0, 212, 255, 0.28);
+  stroke: rgba(255, 255, 255, 0.35);
   stroke-width: 2px;
-  stroke-dasharray: 6 8;
 }
 
-.p3r-arc-track-glow {
-  fill: none;
-  stroke: rgba(0, 102, 255, 0.12);
-  stroke-width: 4px;
-}
-
-/* Travelling selection marker on curve */
 .p3r-arc-marker {
-  fill: var(--p3r-red);
-  transition: cx 300ms var(--ease-out-expo), cy 300ms var(--ease-out-expo);
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--p3r-snow);
+  border-radius: 50%;
+  background: var(--p3r-red);
+  transition: transform 300ms var(--ease-out-expo);
 }
 
-/* Items placement container */
 .p3r-arc-items-layer {
   position: absolute;
   inset: 0;
-  z-index: 5;
-  pointer-events: none;
+  transform: rotateY(calc(var(--px, 0) * 4deg)) rotateX(calc(var(--py, 0) * -3deg));
 }
 
-/* Individual Menu Item Button */
 .p3r-menu-item-btn {
   position: absolute;
-  transform-origin: center center;
-  cursor: pointer;
-  outline: none;
-  border: none;
-  background: none;
-  padding: 0;
+  left: 0;
+  top: 0;
+  min-height: 44px;
+  transform-origin: left center;
   pointer-events: auto;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: 
-    left 320ms var(--ease-out-expo),
-    top 320ms var(--ease-out-expo),
-    transform 320ms var(--ease-out-expo),
-    opacity 240ms ease;
-  will-change: left, top, transform, opacity;
+  animation: p3rLabelDeal 420ms var(--ease-out-expo) backwards;
+  animation-delay: calc(var(--p3r-plate-i) * 45ms + 160ms);
+}
+
+/* Only opacity and translate: the arc position lives in the inline transform */
+@keyframes p3rLabelDeal {
+  from { opacity: 0; translate: -80px 0; }
 }
 
 .p3r-menu-plate {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 18px;
-  background: rgba(8, 24, 48, 0.88);
-  border: 1px solid var(--p3r-panel-border);
-  border-radius: 2px;
-  transform: skewX(-14deg);
-  transition: 
-    background-color 250ms var(--ease-out-expo),
-    border-color 250ms var(--ease-out-expo),
-    box-shadow 250ms var(--ease-out-expo),
-    transform 250ms var(--ease-out-expo);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
-  position: relative;
-  overflow: hidden;
+  gap: 12px;
+  padding: 6px 20px 8px;
+  transform: skewX(-12deg);
+  transform-origin: left center;
   user-select: none;
-  min-height: 44px;
 }
 
-/* Red accent offset slab behind active plate */
-.p3r-menu-item-btn.active .p3r-menu-plate::before {
+/* The white slab wipes in behind the label instead of the label changing box */
+.p3r-menu-plate::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 5px;
-  height: 100%;
-  background: var(--p3r-red);
+  inset: 0;
+  background: var(--p3r-snow);
+  box-shadow: -7px 7px 0 var(--p3r-red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 320ms var(--ease-out-expo), opacity 80ms linear;
 }
 
-.p3r-menu-plate-content {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  transform: skewX(14deg);
-}
-
-.p3r-item-icon {
-  font-size: 13px;
-  color: var(--p3r-cyan);
-  font-weight: 800;
-  line-height: 1;
+.p3r-menu-item-btn.active .p3r-menu-plate::before {
+  transform: scaleX(1);
+  opacity: 1;
 }
 
 .p3r-item-label {
+  position: relative;
   font-family: var(--font-display);
-  font-size: 22px;
-  font-style: italic;
-  letter-spacing: 0.03em;
-  color: var(--p3r-white);
-  line-height: 1;
+  font-size: clamp(34px, min(4.5vw, 7.3vh), 72px);
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: #cdf3fb;
   white-space: nowrap;
-  transition: color 200ms;
+  transform-origin: left center;
+  transition: color 160ms linear, scale 320ms var(--ease-out-expo);
 }
 
-.p3r-item-index {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.1em;
-  color: var(--p3r-ice);
-  opacity: 0.65;
-  line-height: 1;
-}
-
-/* Active State: The iconic P3R White Slanted Plate */
 .p3r-menu-item-btn.active {
   z-index: 10;
 }
 
-.p3r-menu-item-btn.active .p3r-menu-plate {
-  background: var(--p3r-snow);
-  border-color: var(--p3r-snow);
-  box-shadow: 
-    -6px 6px 0px var(--p3r-red),
-    0 8px 28px rgba(0, 0, 0, 0.7);
-  transform: skewX(-14deg) scale(1.12);
-}
-
 .p3r-menu-item-btn.active .p3r-item-label {
   color: var(--p3r-ink);
-  font-weight: 900;
 }
 
-.p3r-menu-item-btn.active .p3r-item-icon {
-  color: var(--p3r-red);
+.p3r-item-new {
+  position: relative;
+  padding: 3px 7px 1px;
+  background: var(--p3r-red-deep);
+  color: var(--p3r-snow);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.04em;
 }
 
-.p3r-menu-item-btn.active .p3r-item-index {
-  color: var(--p3r-slate);
-  opacity: 0.85;
-  font-weight: 700;
+.p3r-menu-item-btn:focus-visible {
+  outline: none;
 }
 
-/* Hover state on inactive */
-.p3r-menu-item-btn:not(.active):hover .p3r-menu-plate {
-  background: rgba(16, 44, 84, 0.95);
-  border-color: var(--p3r-cyan);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
-  transform: skewX(-14deg) scale(1.04);
-}
-
-.p3r-menu-item-btn:not(.active):hover .p3r-item-label {
-  color: var(--p3r-cyan);
-}
-
-/* Focus outline for keyboard navigation */
 .p3r-menu-item-btn:focus-visible .p3r-menu-plate {
-  outline: 2px solid var(--p3r-cyan);
-  outline-offset: 4px;
+  outline: 3px solid var(--p3r-cyan);
+  outline-offset: 5px;
 }
 
-/* ================================================================
-   RESPONSIVE COMPOSITION & NORMALIZED BREAKPOINTS
-   ================================================================ */
-
-/* Compact Desktop (900px to 1279px): Calibrated spacing so all 7 plates fit comfortably */
-@media (min-width: 900px) and (max-width: 1279px) {
-  .p3r-arc-nav-stage {
-    left: clamp(20px, 3.5vw, 48px);
-    width: clamp(300px, 26vw, 380px);
-    height: clamp(520px, 76vh, 660px);
-    max-height: calc(100vh - 110px);
-  }
-
-  .p3r-menu-plate {
-    gap: 8px;
-    padding: 7px 14px;
-    min-height: 38px;
-  }
-
-  .p3r-menu-plate-content {
-    gap: 8px;
-  }
-
-  .p3r-item-label {
-    font-size: 19px;
-  }
-
-  .p3r-item-icon {
-    font-size: 11px;
-  }
-
-  .p3r-item-index {
-    font-size: 11px;
-  }
-
-  .p3r-menu-item-btn.active .p3r-menu-plate {
-    transform: skewX(-14deg) scale(1.08);
-  }
+/* What the highlighted section holds */
+.p3r-briefing {
+  position: absolute;
+  left: 41vw;
+  bottom: clamp(72px, 13vh, 132px);
+  z-index: 20;
+  width: clamp(200px, 19vw, 320px);
+  pointer-events: none;
+  animation: p3rBriefingIn 360ms var(--ease-out-expo);
 }
 
-/* Tablet & Mobile Partial-Arc Stage (< 900px) */
+@keyframes p3rBriefingIn {
+  from { opacity: 0; translate: 24px 0; }
+}
+
+.p3r-briefing-title {
+  font-family: var(--font-ui);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  color: var(--p3r-cyan);
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+
+.p3r-briefing-text {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--p3r-ice);
+  text-wrap: pretty;
+}
+
 @media (max-width: 899px) {
+  .p3r-menu-plane {
+    width: 92vw;
+    clip-path: polygon(0 0, 100% 0, 62% 100%, 0 100%);
+  }
+
+  .p3r-menu-plane::after {
+    clip-path: polygon(98.8% 0, 100% 0, 62% 100%, 60.8% 100%);
+  }
+
   .p3r-arc-nav-stage {
+    left: -34px;
+    top: 55%;
+    width: 230px;
+    height: min(66vh, 640px);
+  }
+
+  .p3r-item-label {
+    font-size: clamp(28px, min(8.6vw, 4.9vh), 48px);
+  }
+
+  .p3r-menu-plate {
+    padding: 5px 14px 6px;
+  }
+
+  .p3r-menu-plate::before {
+    box-shadow: -5px 5px 0 var(--p3r-red);
+  }
+
+  /* Tucked onto the label's corner so it stays on the plane */
+  .p3r-item-new {
     position: absolute;
-    left: clamp(12px, 3vw, 24px);
-    top: 50%;
-    transform: translateY(-50%);
-    width: clamp(260px, 68vw, 340px);
-    height: clamp(440px, 65vh, 560px);
-    max-height: calc(100vh - 100px);
-    margin: 0;
-    padding: 0;
+    top: -11px;
+    right: -20px;
+    font-size: 14px;
   }
 
-  .p3r-arc-svg-guide {
-    display: block;
-    opacity: 0.85;
-  }
-
-  .p3r-menu-plate {
-    padding: 8px 16px;
-    transform: skewX(-13deg);
-    min-height: 44px;
-  }
-
-  .p3r-menu-plate-content {
-    transform: skewX(13deg);
-    gap: 8px;
-  }
-
-  .p3r-item-label {
-    font-size: clamp(16px, 3.6vw, 20px);
-  }
-
-  .p3r-item-icon {
-    font-size: 12px;
-  }
-
-  .p3r-item-index {
-    font-size: 12px;
-  }
-
-  .p3r-menu-item-btn.active .p3r-menu-plate {
-    transform: skewX(-13deg) scale(1.12);
-    box-shadow: 
-      -5px 5px 0px var(--p3r-red),
-      0 8px 24px rgba(0, 0, 0, 0.65);
+  /* Touch opens a section in one tap, so there is no highlight to describe */
+  .p3r-briefing {
+    display: none;
   }
 }
 
-/* Small Phone Screens (< 480px) */
-@media (max-width: 480px) {
+/* Phones held sideways */
+@media (max-height: 480px) {
   .p3r-arc-nav-stage {
-    left: 8px;
-    width: min(280px, calc(100vw - 16px));
-    height: clamp(380px, 62vh, 480px);
-    max-height: calc(100vh - 90px);
+    top: 60%;
+    height: 76vh;
   }
 
-  .p3r-menu-plate {
-    padding: 6px 12px;
-    min-height: 38px;
-    gap: 6px;
-  }
-
-  .p3r-menu-plate-content {
-    gap: 6px;
-  }
-
-  .p3r-item-label {
-    font-size: clamp(13px, 3.8vw, 16px);
-  }
-
-  .p3r-item-icon {
-    font-size: 10px;
-  }
-
-  .p3r-item-index {
-    font-size: 10px;
-  }
-
-  .p3r-menu-item-btn.active .p3r-menu-plate {
-    transform: skewX(-12deg) scale(1.08);
-    box-shadow: 
-      -4px 4px 0px var(--p3r-red),
-      0 6px 18px rgba(0, 0, 0, 0.65);
-  }
-}
-
-/* Compact Narrow Phone Screens (< 400px, e.g. 360px & 375px) */
-@media (max-width: 400px) {
-  .p3r-arc-nav-stage {
-    left: 4px;
-    width: min(260px, calc(100vw - 8px));
-    height: clamp(360px, 60vh, 440px);
-    max-height: calc(100vh - 80px);
-  }
-
-  .p3r-menu-plate {
-    padding: 5px 8px;
-    min-height: 34px;
-    gap: 4px;
-  }
-
-  .p3r-menu-plate-content {
-    gap: 4px;
-  }
-
-  .p3r-item-label {
-    font-size: clamp(12px, 3.4vw, 14px);
-  }
-
-  .p3r-item-icon {
-    font-size: 9px;
-  }
-
-  .p3r-item-index {
-    font-size: 9px;
-  }
-
-  .p3r-menu-item-btn.active .p3r-menu-plate {
-    transform: skewX(-12deg) scale(1.05);
-    box-shadow: 
-      -3px 3px 0px var(--p3r-red),
-      0 4px 14px rgba(0, 0, 0, 0.65);
-  }
-}
-
-/* Reduced Motion Mode */
-@media (prefers-reduced-motion: reduce) {
-  .p3r-menu-item-btn,
-  .p3r-arc-marker,
-  .p3r-menu-plate {
-    transition: none !important;
-    animation: none !important;
+  .p3r-menu-item-btn {
+    min-height: 0;
   }
 }
 
@@ -419,13 +295,12 @@
   }
 }
 
-/* Character stage positioned intentionally on right/center right as subtle atmospheric watermark */
+/* The cast member for the active section: large, bleeding off the right edge */
 .p3r-backdrop-char-stage {
   position: absolute;
-  right: clamp(40px, 12vw, 240px);
+  right: -3vw;
   bottom: 0;
-  height: 75vh;
-  max-height: 760px;
+  height: 94vh;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -488,124 +363,64 @@
   display: none;
 }
 
-@media (max-width: 900px) {
+/* ---- 3D parallax + real cutouts (menu pointer vars --px / --py) ---- */
+.p3r-main-menu-container {
+  --px: 0;
+  --py: 0;
+}
+
+.p3r-character-backdrop .p3r-sea {
+  z-index: 3;
+}
+
+.p3r-backdrop-wallpaper-wrap {
+  transform: translate3d(calc(var(--px, 0) * -16px), calc(var(--py, 0) * -10px), 0) scale(1.03);
+}
+
+.p3r-backdrop-char-stage {
+  transform:
+    translate3d(calc(var(--px, 0) * 22px), calc(var(--py, 0) * 10px), 0)
+    rotateY(calc(var(--px, 0) * -6deg));
+  transform-origin: 50% 100%;
+}
+
+/* Cut-out portraits. The art is cropped at its own left and bottom edge, so
+   both are feathered; the right crop sits off-screen. */
+.p3r-backdrop-char-stage.is-cutout .p3r-backdrop-char-img {
+  mix-blend-mode: normal;
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(180deg, black 82%, transparent 100%), linear-gradient(90deg, transparent 0, black 12%);
+  mask-image: linear-gradient(180deg, black 82%, transparent 100%), linear-gradient(90deg, transparent 0, black 12%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  filter: drop-shadow(0 0 1.5px rgba(55, 217, 242, 0.9));
+  animation-name: p3rCutoutEnter;
+}
+
+@keyframes p3rCutoutEnter {
+  from { opacity: 0; translate: 60px 0; }
+}
+
+@media (max-width: 1279px) {
+  .p3r-backdrop-char-stage {
+    right: -12vw;
+  }
+}
+
+@media (max-width: 899px) {
   .p3r-backdrop-wallpaper {
     object-position: var(--p3r-bg-pos-mobile, var(--p3r-bg-pos-desktop, center));
   }
 
   .p3r-backdrop-char-stage {
-    right: 5%;
-    height: var(--p3r-char-height-mobile, 65vh);
+    right: -34vw;
+    height: 72vh;
     --p3r-char-opacity: var(--p3r-char-opacity-mobile, 0.45);
   }
-  .p3r-backdrop-char-img {
-    opacity: var(--p3r-char-opacity, 0.45);
-  }
 }
 
 /* ================================================================
-   PERSONA 3 RELOAD — MINIMAL EDITORIAL SECTION INDICATOR
-   Typography-only section indicator with crisp editorial hierarchy
-   No filled cards, borders, drop shadows, or CTA buttons
-   ================================================================ */
-
-.p3r-section-indicator {
-  position: absolute;
-  top: clamp(38px, 5.5vh, 60px);
-  left: clamp(420px, 26vw, 490px);
-  z-index: 20;
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  animation: p3rIndicatorFadeIn 280ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes p3rIndicatorFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.p3r-indicator-meta {
-  font-family: var(--font-ui);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--p3r-ice);
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  margin-bottom: 2px;
-}
-
-.p3r-indicator-index {
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--indicator-accent, var(--p3r-cyan));
-  font-variant-numeric: tabular-nums;
-}
-
-.p3r-indicator-slash {
-  opacity: 0.4;
-  font-size: 11px;
-}
-
-.p3r-indicator-total {
-  opacity: 0.6;
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-.p3r-indicator-divider {
-  color: var(--p3r-red);
-  opacity: 0.85;
-  font-weight: 600;
-  margin: 0 2px;
-}
-
-.p3r-indicator-tag {
-  color: var(--p3r-slate);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-}
-
-.p3r-indicator-title {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 2.6vw, 36px);
-  font-style: normal;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: #FFFFFF;
-  margin: 0;
-  line-height: 1.1;
-}
-
-.p3r-indicator-rule {
-  width: 44px;
-  height: 2px;
-  background: var(--indicator-accent, var(--p3r-cyan));
-  margin: 6px 0;
-  transition: background-color 200ms var(--ease-out-expo);
-}
-
-.p3r-indicator-sublabel {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--indicator-accent, var(--p3r-cyan));
-  opacity: 0.92;
-  line-height: 1.2;
-}
-
-/* ================================================================
-   PERSONA 3 RELOAD — ARCHIVE STATUS HUD & MOON EASTER EGG
-   Upper-right tactical telemetry & clickable crescent moon
+   TOP-RIGHT HUD: date, moon (Dark Hour switch), compendium
    ================================================================ */
 
 .p3r-menu-status-hud {
@@ -613,226 +428,29 @@
   top: clamp(16px, 3vh, 32px);
   right: clamp(24px, 4vw, 56px);
   z-index: 50;
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 8px;
-}
-
-.p3r-hud-container {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(6, 15, 28, 0.9);
-  border: 1px solid rgba(222, 232, 242, 0.14);
-  border-radius: 4px;
-  padding: 6px 12px;
-}
-
-.p3r-hud-cell {
-  display: flex;
-  align-items: center;
-}
-
-.p3r-hud-cell--status {
-  gap: 8px;
-}
-
-.p3r-hud-indicator-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #4CC38A;
-}
-
-.p3r-hud-status-label {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--p3r-ice);
-  white-space: nowrap;
-}
-
-.p3r-hud-divider {
-  width: 1px;
-  height: 16px;
-  background: rgba(222, 232, 242, 0.14);
-}
-
-.p3r-hud-cell--records {
-  gap: 4px;
-}
-
-.p3r-hud-records-count {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--p3r-cyan);
-}
-
-.p3r-hud-records-label {
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--p3r-slate);
-}
-
-.p3r-hud-cell--clock {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.p3r-hud-time {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
-  color: var(--p3r-snow);
-}
-
-.p3r-hud-date {
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-  color: var(--p3r-slate);
-}
-
-/* Clickable Crescent Moon Insignia */
-.p3r-hud-moon-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(0, 212, 255, 0.08);
-  border: 1px solid rgba(0, 212, 255, 0.28);
-  border-radius: 4px;
-  padding: 4px 8px;
-  color: var(--p3r-cyan);
-  cursor: pointer;
-  transition:
-    background-color 160ms var(--ease-out-expo),
-    border-color 160ms var(--ease-out-expo),
-    color 160ms var(--ease-out-expo),
-    transform 120ms var(--ease-out-expo);
-  outline: none;
-}
-
-.p3r-hud-moon-btn:hover {
-  background: rgba(0, 212, 255, 0.16);
-  color: #FFFFFF;
-  border-color: var(--p3r-cyan);
-}
-
-.p3r-hud-moon-btn:active {
-  transform: scale(0.98);
-}
-
-.p3r-hud-moon-btn:focus-visible {
-  outline: 2px solid var(--p3r-cyan);
-  outline-offset: 2px;
-}
-
-.p3r-hud-moon-btn.is-active {
-  background: rgba(76, 195, 138, 0.2);
-  border-color: #4CC38A;
-  color: #4CC38A;
-}
-
-.p3r-hud-moon-icon {
-  width: 14px;
-  height: 14px;
-}
-
-.p3r-hud-moon-label {
-  font-family: var(--font-ui);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-
-/* ================================================================
-   PERSONA 3 RELOAD — DARK HOUR THEME PROTOCOL
-   Eerie supernatural Tartarus green/gold moonlight stasis
-   ================================================================ */
-
-.p3r-main-menu-container.p3r-dark-hour-active .p3r-backdrop-vignette {
-  background: radial-gradient(ellipse at center, transparent 35%, rgba(4, 20, 14, 0.85) 100%);
-}
-
-.p3r-main-menu-container.p3r-dark-hour-active .p3r-arc-track {
-  stroke: rgba(76, 195, 138, 0.35);
-}
-
-.p3r-main-menu-container.p3r-dark-hour-active .p3r-arc-track-glow {
-  stroke: rgba(76, 195, 138, 0.16);
-}
-
-.p3r-main-menu-container.p3r-dark-hour-active .p3r-hud-indicator-dot {
-  background: #4CC38A;
-}
-
-/* Responsive adjustments for indicator & status HUD */
-@media (max-width: 1279px) {
-  .p3r-section-indicator {
-    left: clamp(370px, 26vw, 440px);
-  }
-
-  .p3r-indicator-title {
-    font-size: 26px;
-  }
-}
-
-@media (max-width: 899px) {
-  .p3r-section-indicator {
-    left: 16px;
-    top: clamp(68px, 10vh, 88px);
-    max-width: calc(100vw - 196px);
-    z-index: 20;
-  }
-
-  .p3r-indicator-title {
-    font-size: 24px;
-  }
-
-  .p3r-hud-cell--records,
-  .p3r-hud-divider:nth-child(4) {
-    display: none;
-  }
+  gap: 14px;
 }
 
 @media (max-width: 600px) {
   .p3r-menu-status-hud {
-    right: 12px;
+    right: 14px;
     top: 14px;
-  }
-
-  .p3r-hud-container {
-    padding: 3px 8px;
-    gap: 8px;
-    background: rgba(4, 12, 28, 0.9);
-  }
-
-  .p3r-hud-status-label,
-  .p3r-hud-date,
-  .p3r-hud-cell--records,
-  .p3r-hud-divider {
-    display: none;
+    gap: 10px;
   }
 }
 
-@media (max-width: 480px) {
-  .p3r-hud-cell--clock {
-    display: none;
-  }
+/* Dark Hour: the whole menu goes Tartarus green */
+.p3r-dark-hour-active .p3r-menu-plane {
+  filter: hue-rotate(-62deg) saturate(0.75) brightness(0.72);
+}
 
-  .p3r-hud-container {
-    padding: 3px 6px;
-    gap: 6px;
-  }
+.p3r-dark-hour-active .p3r-backdrop-vignette {
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(4, 20, 14, 0.85) 100%);
+}
+
+.p3r-dark-hour-active .p3r-backdrop-char-stage.is-cutout .p3r-backdrop-char-img {
+  filter: drop-shadow(0 0 1.5px rgba(168, 240, 90, 0.9)) sepia(0.5) hue-rotate(55deg) brightness(0.8);
 }

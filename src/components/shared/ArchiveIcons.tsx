@@ -6,6 +6,7 @@ export type ArchiveIconName =
   | 'award'
   | 'check'
   | 'chevron-down'
+  | 'chevron-left'
   | 'chevron-right'
   | 'chevron-up'
   | 'close'
@@ -80,6 +81,12 @@ export const ArchiveIcon: FC<ArchiveIconProps> = ({
       return (
         <svg {...props}>
           <path d="m6 9 6 6 6-6" />
+        </svg>
+      );
+    case 'chevron-left':
+      return (
+        <svg {...props}>
+          <path d="m15 18-6-6 6-6" />
         </svg>
       );
     case 'chevron-right':

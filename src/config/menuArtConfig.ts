@@ -95,7 +95,7 @@ export const MENU_SECTION_ART_CONFIG: Record<string, MenuSectionArtConfig> = {
   quest: {
     id: 'quest',
     label: 'QUEST',
-    characterId: 'junpei',
+    characterId: 'shinjiro',
     bgPath: PERSONA_BACKGROUNDS.promoGroup.path,
     bgPositionDesktop: '70% 34%',
     bgPositionMobile: '48% 32%',

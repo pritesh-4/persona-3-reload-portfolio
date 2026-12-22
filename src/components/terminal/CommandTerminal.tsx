@@ -102,19 +102,6 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
     });
 
     // 3. Quick Actions, Profiles & External Channels
-    items.push({
-      id: 'action-recruiter',
-      category: 'ACTION',
-      label: 'QUICK RECRUITER ACCESS // SUMMARY DOSSIER',
-      sublabel: 'Executive professional summary with education, skills, key projects and direct resume download.',
-      badge: 'SUMMARY',
-      iconName: 'star',
-      keywords: ['recruiter', 'recruiting', 'hire', 'quick', 'summary', 'profile', 'resume', 'cv', 'job', 'interview'],
-      onSelect: () => {
-        onNavigate('/recruiter');
-      },
-    });
-
     if (onOpenStatusPanel) {
       items.push({
         id: 'action-status',
@@ -353,7 +340,7 @@ export const CommandTerminal: FC<CommandTerminalProps> = ({
                 No command matched &ldquo;{query}&rdquo;
               </p>
               <span className="p3r-cmd-empty-sub">
-                Try &ldquo;salvus&rdquo;, &ldquo;recruiter&rdquo;, &ldquo;resume&rdquo;, &ldquo;stats&rdquo;, or &ldquo;skills&rdquo;
+                Try &ldquo;salvus&rdquo;, &ldquo;resume&rdquo;, &ldquo;stats&rdquo;, or &ldquo;skills&rdquo;
               </span>
             </div>
           ) : (

@@ -40,10 +40,9 @@ An interactive, game-inspired developer portfolio built with **React 19**, **Typ
   featuring horizontal skewed plates (`skewX(-14deg)`), crimson offset accents, and a travelling SVG arc marker, while the 8th destination (`SYSTEM`) sits cleanly in a persistent compact HUD gear button.
 - **Dynamic Character & Presentation Artwork**: Coordinates official character renders with per-section cropped artwork across all sections plus a Dark Hour theme toggle.
 - **Surrounding HUD System**:
-  - Top-right S.E.E.S. Archive status bar (`08 SECTIONS`, live clock, Dark Hour `☾ MOON` trigger) paired with a visible `QUICK PROFILE` shortcut (`/recruiter`).
+  - Top-right date, moon phase (press it for the Dark Hour theme) and compendium progress.
   - Top-left `MusicControl` toggle alongside the persistent `SYSTEM` (`008`) HUD gear button.
-  - Minimal editorial section indicator (`MenuSectionIndicator`) displaying active index, title, accent rule, and category sublabel.
-  - Game-style control keycap hints and theme status badge (`THEME: P3R`).
+  - Section briefing (`MenuBriefing`) with the category and one line on what the highlighted section holds
 
 ### 2. Eight Internal Portfolio Destinations
 
@@ -53,7 +52,7 @@ Every section is built with its own distinctive Persona 3 Reload interface conce
 2. **SKILL (`/tools`, ID 002 — legacy `/skills` redirects here)**: Technical Toolkit & Competencies. Features Aigis artwork, category filter tabs, and an interactive item inspection panel.
 3. **EQUIP (`/resume`, ID 003)**: Progression & Equipment. Features Akihiko Sanada artwork, dual-mode progression timeline vs. RPG equipment loadout view, project provenance, and zero-dependency resume PDF export.
 4. **EXPERIENCE (`/experience`, ID 004)**: Field Record & Achievements. Professional activities, leadership, research and achievement records.
-5. **QUEST (`/projects`, ID 005)**: Mission Archive & Project Dossiers. Features Junpei Iori artwork, seven selectable missions (SALVUS, AETHON, ROUTEMIND, ZOGAN, F.R.I.D.A.Y., HOLY TRIAL, ORBIT) with `M-00X` mission codes, category filters (ALL MISSIONS / AI & HEURISTICS / SYSTEMS & AGENTS), implementation-status badges, and a technical dossier panel with briefing, architecture, capabilities, limitations, capture gallery, and repo/demo actions.
+5. **QUEST (`/projects`, ID 005)**: Mission Archive & Project Dossiers. Features Shinjiro Aragaki artwork, seven selectable missions (SALVUS, AETHON, ROUTEMIND, ZOGAN, F.R.I.D.A.Y., HOLY TRIAL, ORBIT) with `M-00X` mission codes, category filters (ALL MISSIONS / AI & HEURISTICS / SYSTEMS & AGENTS), implementation-status badges, and a technical dossier panel with briefing, architecture, capabilities, limitations, capture gallery, and repo/demo actions.
 6. **STATS (`/stats`, ID 006)**: Developer Telemetry & GitHub Activity. Features Fuuka Yamagishi artwork, real-time GitHub API integration (`pritesh-4`), public repo metrics, language matrix distribution bars, and fallback caching.
 7. **SOCIAL LINK (`/contact`, ID 007)**: Communication Terminal. Features Yukari Takeba artwork, frequency link cards (GitHub, LinkedIn, Email, Chronicles of Fate), one-click copy email with visual toast, and external links.
 8. **SYSTEM (`/system`, ID 008)**: In-Game Configuration Menu. Features Koromaru artwork, real functional controls for BGM/SFX volumes, mute, reduced motion, artwork dimmer, and factory reset, all persisted in `localStorage`.
@@ -62,17 +61,16 @@ Every section is built with its own distinctive Persona 3 Reload interface conce
 
 ### 3. Visual Polish, UX Refinement & Production Optimization (Phase 3)
 
-- **Mobile Responsive Curved Arc Navigation**: Re-engineered quadratic Bézier positioning to preserve the curved arc menu on small devices with an adaptive 5-item sliding window (active up to 1024px viewports), plate scaling, touch swipe gestures, and a portrait offset that keeps the active plate clear of the HUD panel.
+- **Mobile Curved Arc Navigation**: the same Bézier arc with all 7 destinations visible at once on phones; one tap opens a section
 - **Per-Screen Image Engine (`screenArtConfig.ts`)**: Custom desktop/mobile wallpapers, character cutout anchors, clamp scaling, and gradient masks ensuring text never overlaps character cutouts.
 - **Audio Channel Decoupling & SFX Throttling**: Independent BGM vs. UI SFX controls so muting music never silences clicks. SFX throttle cache (70ms hover, 45ms select) prevents audio clipping.
 - **Route-Level Code Splitting**: All internal routes dynamic loaded via `React.lazy()` with `<Suspense fallback={<P3RLoader />}>`, dropping initial bundle transfer to 137 kB gzipped.
 - **In-Game Reduced Motion & Accessibility**: CSS overrides halt transforms and transitions instantly when enabled. Zero horizontal scroll overflow across all 9 target viewports.
 
-### 4. Intelligence, Command Terminal & Recruiter Experience (Phase 4 & 5)
+### 4. Intelligence, Command Terminal (Phase 4 & 5)
 
 - **Global Command Terminal (`Ctrl + K` / `Cmd + K`)**: Native game-styled command palette (`CommandTerminal.tsx`) offering keyboard-driven instant navigation across all 8 destinations, direct project dossier routing with query parameters (`/projects?mission=quest-0X`), quick action access (Resume, Email, GitHub, LinkedIn), and fuzzy keyword filtering with sound effects.
 - **Genuine GitHub Telemetry Engine**: Live telemetry for `@pritesh-4` computing language distributions from actual repository codebase byte counts (via GitHub `languages_url` APIs) rather than coarse repository counts. Includes verified tracking of total forks, stars, followers, following, and explicit distinction between live telemetry, local storage caching, and archival benchmark data.
-- **Executive Recruiter Quick Profile (`/recruiter`)**: Dedicated scannable profile highlighting academic background at NIT Rourkela, core competencies, 5 flagship project case studies, achievements, verified contact channels, and a print-optimized stylesheet for instant PDF export without replacing the interactive game atmosphere.
 - **Developer Personnel Status Panel**: Transparent status configuration (`developerStatusData.ts`) surfacing current research explorations (computational radio astronomy & anomaly detection), active project builds (SALVUS SIH 2026), technical focus areas, and verified availability windows. Accessible via HUD status trigger, menu pill, and command terminal.
 
 ---

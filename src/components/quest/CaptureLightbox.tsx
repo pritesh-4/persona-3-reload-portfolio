@@ -1,5 +1,7 @@
+import { pagePortal } from '../shared/pagePortal';
 import { useEffect, useCallback, type FC } from 'react';
 import { useAudioContext } from '../../hooks/useAudioContext';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { ArchiveIcon } from '../shared/ArchiveIcons';
 
 /**
@@ -23,6 +25,7 @@ export const CaptureLightbox: FC<CaptureLightboxProps> = ({
 }) => {
   const { playSfx } = useAudioContext();
   const isOpen = index !== null && captures.length > 0;
+  const trapRef = useFocusTrap<HTMLDivElement>(isOpen);
 
   const goPrev = useCallback(() => {
     if (index === null) return;
@@ -64,8 +67,9 @@ export const CaptureLightbox: FC<CaptureLightboxProps> = ({
 
   const capture = captures[index];
 
-  return (
+  return pagePortal(
     <div
+      ref={trapRef}
       className="p3r-lightbox"
       role="dialog"
       aria-modal="true"
@@ -107,7 +111,8 @@ export const CaptureLightbox: FC<CaptureLightboxProps> = ({
               aria-label="Previous capture"
               onClick={goPrev}
             >
-              <span>◀ PREV</span>
+              <ArchiveIcon name="chevron-left" size={12} />
+              <span>PREV</span>
             </button>
             <button
               type="button"
@@ -115,7 +120,8 @@ export const CaptureLightbox: FC<CaptureLightboxProps> = ({
               aria-label="Next capture"
               onClick={goNext}
             >
-              <span>NEXT ▶</span>
+              <span>NEXT</span>
+              <ArchiveIcon name="chevron-right" size={12} />
             </button>
           </div>
         )}

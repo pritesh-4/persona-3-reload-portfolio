@@ -6,6 +6,8 @@
  * procedural audio approved for website testing; licensing tracked in manifests).
  */
 
+import { assetUrl } from '../lib/assetUrl';
+
 export interface PersonaCharacter {
   id: string;
   name: string;
@@ -37,13 +39,18 @@ export interface PersonaAudioCue {
   rightsStatus: string;
 }
 
+/*
+ * Most character files on disk carry another character's name (junpei-iori.webp
+ * shows Akihiko, for example). Paths below follow what the art shows, not the
+ * filename. There is no Junpei art in the set.
+ */
 export const PERSONA_CHARACTERS: Record<string, PersonaCharacter> = {
   makoto: {
     id: 'makoto',
     name: 'Makoto Yuki',
     role: 'Protagonist / S.E.E.S. Leader',
     arcana: 'Fool / Death',
-    path: '/assets/persona3/characters/makoto-yuki.webp',
+    path: assetUrl('/assets/persona3/characters/makoto-yuki.webp'),
     width: 570,
     height: 760,
     objectPosition: 'center top',
@@ -55,21 +62,9 @@ export const PERSONA_CHARACTERS: Record<string, PersonaCharacter> = {
     name: 'Yukari Takeba',
     role: 'S.E.E.S. Member / Archer',
     arcana: 'Lovers',
-    path: '/assets/persona3/characters/yukari-takeba.webp',
+    path: assetUrl('/assets/persona3/characters/yukari-takeba.webp'),
     width: 570,
     height: 760,
-    objectPosition: 'center top',
-    rightsStatus: 'reference-only',
-    source: 'https://asia.sega.com/p3r/en/'
-  },
-  junpei: {
-    id: 'junpei',
-    name: 'Junpei Iori',
-    role: 'S.E.E.S. Member / Two-Handed Sword',
-    arcana: 'Magician',
-    path: '/assets/persona3/characters/junpei-iori.webp',
-    width: 630,
-    height: 840,
     objectPosition: 'center top',
     rightsStatus: 'reference-only',
     source: 'https://asia.sega.com/p3r/en/'
@@ -79,7 +74,7 @@ export const PERSONA_CHARACTERS: Record<string, PersonaCharacter> = {
     name: 'Akihiko Sanada',
     role: 'S.E.E.S. Senior / Boxer',
     arcana: 'Emperor',
-    path: '/assets/persona3/characters/akihiko-sanada.webp',
+    path: assetUrl('/assets/persona3/characters/junpei-iori.webp'),
     width: 630,
     height: 840,
     objectPosition: 'center top',
@@ -91,7 +86,7 @@ export const PERSONA_CHARACTERS: Record<string, PersonaCharacter> = {
     name: 'Mitsuru Kirijo',
     role: 'S.E.E.S. Founder / Fencer',
     arcana: 'Empress',
-    path: '/assets/persona3/characters/mitsuru-kirijo.webp',
+    path: assetUrl('/assets/persona3/characters/akihiko-sanada.webp'),
     width: 630,
     height: 840,
     objectPosition: 'center top',
@@ -103,7 +98,7 @@ export const PERSONA_CHARACTERS: Record<string, PersonaCharacter> = {
     name: 'Fuuka Yamagishi',
     role: 'S.E.E.S. Navigator / Support',
     arcana: 'Priestess',
-    path: '/assets/persona3/characters/fuuka-yamagishi.webp',
+    path: assetUrl('/assets/persona3/characters/mitsuru-kirijo.webp'),
     width: 630,
     height: 840,
     objectPosition: 'center top',
@@ -115,7 +110,7 @@ export const PERSONA_CHARACTERS: Record<string, PersonaCharacter> = {
     name: 'Koromaru',
     role: 'S.E.E.S. Canine Member / Dagger',
     arcana: 'Strength',
-    path: '/assets/persona3/characters/koromaru.webp',
+    path: assetUrl('/assets/persona3/characters/fuuka-yamagishi.webp'),
     width: 630,
     height: 840,
     objectPosition: 'center top',
@@ -127,7 +122,7 @@ export const PERSONA_CHARACTERS: Record<string, PersonaCharacter> = {
     name: 'Aigis',
     role: 'Anti-Shadow Weapon',
     arcana: 'Chariot / Aeon',
-    path: '/assets/persona3/characters/aigis.webp',
+    path: assetUrl('/assets/persona3/characters/koromaru.webp'),
     width: 630,
     height: 840,
     objectPosition: 'center top',
@@ -139,7 +134,7 @@ export const PERSONA_CHARACTERS: Record<string, PersonaCharacter> = {
     name: 'Shinjiro Aragaki',
     role: 'Former S.E.E.S. Member / Heavy Axe',
     arcana: 'Hierophant',
-    path: '/assets/persona3/characters/shinjiro-aragaki.webp',
+    path: assetUrl('/assets/persona3/characters/ken-amada.webp'),
     width: 630,
     height: 840,
     objectPosition: 'center top',
@@ -152,7 +147,7 @@ export const PERSONA_BACKGROUNDS: Record<string, PersonaBackground> = {
   keyArt: {
     id: 'keyArt',
     name: 'Persona 3 Reload Promotional Key Art',
-    path: '/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png',
+    path: assetUrl('/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png'),
     width: 1920,
     height: 1080,
     role: 'Home Hero Anchor Composition',
@@ -161,7 +156,7 @@ export const PERSONA_BACKGROUNDS: Record<string, PersonaBackground> = {
   mainVisual: {
     id: 'mainVisual',
     name: 'Persona 3 Reload Main Visual Wallpaper',
-    path: '/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png',
+    path: assetUrl('/assets/persona3/backgrounds/main-visuals/p3r-main-visual.png'),
     width: 1920,
     height: 1080,
     role: 'Desktop Wallpaper Composition',
@@ -170,7 +165,7 @@ export const PERSONA_BACKGROUNDS: Record<string, PersonaBackground> = {
   promoGroup: {
     id: 'promoGroup',
     name: 'Persona 3 Reload Cast Group Promo Art',
-    path: '/assets/persona3/backgrounds/promotional-art/persona3-reload-promo-group.jpg',
+    path: assetUrl('/assets/persona3/backgrounds/promotional-art/persona3-reload-promo-group.jpg'),
     width: 1280,
     height: 720,
     role: 'Cast Overview Backdrop',
@@ -179,7 +174,7 @@ export const PERSONA_BACKGROUNDS: Record<string, PersonaBackground> = {
   titleComposition: {
     id: 'titleComposition',
     name: 'Persona 3 Reload Title Screen Moonlit Window',
-    path: '/assets/persona3/backgrounds/title/title-screen-composition.jpg',
+    path: assetUrl('/assets/persona3/backgrounds/title/title-screen-composition.jpg'),
     width: 1280,
     height: 720,
     role: 'Architectural Window & Full Moon Composition',
@@ -207,8 +202,8 @@ export const PERSONA_AUDIO = {
       name: 'Colour Your Night',
       artist: 'Atlus Sound Team (feat. Azumi Takahashi & Lotus Juice)',
       album: 'Persona 3 Reload Original Soundtrack',
-      path: '/assets/persona3/audio/bgm/colour-your-night.mp3',
-      fallbackPath: '/assets/persona3/audio/bgm/bgm-ambient-test.wav',
+      path: assetUrl('/assets/persona3/audio/bgm/colour-your-night.mp3'),
+      fallbackPath: assetUrl('/assets/persona3/audio/bgm/bgm-ambient-test.wav'),
       durationSeconds: 228,
       loop: true,
       rightsStatus: 'optional-local-asset',
@@ -219,8 +214,8 @@ export const PERSONA_AUDIO = {
       name: 'Midnight Ambient Loop (Original Synth)',
       artist: 'Original Procedural Synthesis',
       album: 'Portfolio Ambient Audio Suite',
-      path: '/assets/persona3/audio/bgm/bgm-ambient-test.wav',
-      fallbackPath: '/assets/persona3/audio/bgm/bgm-ambient-test.wav',
+      path: assetUrl('/assets/persona3/audio/bgm/bgm-ambient-test.wav'),
+      fallbackPath: assetUrl('/assets/persona3/audio/bgm/bgm-ambient-test.wav'),
       durationSeconds: 24,
       loop: true,
       rightsStatus: 'approved-for-website-use',
@@ -230,31 +225,31 @@ export const PERSONA_AUDIO = {
   sfx: {
     select: {
       name: 'UI Select',
-      path: '/assets/persona3/audio/ui/ui-select.wav',
+      path: assetUrl('/assets/persona3/audio/ui/ui-select.wav'),
       durationSeconds: 0.11,
       rightsStatus: 'approved-for-website-use'
     },
     hover: {
       name: 'UI Hover',
-      path: '/assets/persona3/audio/ui/ui-hover.wav',
+      path: assetUrl('/assets/persona3/audio/ui/ui-hover.wav'),
       durationSeconds: 0.11,
       rightsStatus: 'approved-for-website-use'
     },
     confirm: {
       name: 'UI Confirm',
-      path: '/assets/persona3/audio/ui/ui-confirm.wav',
+      path: assetUrl('/assets/persona3/audio/ui/ui-confirm.wav'),
       durationSeconds: 0.30,
       rightsStatus: 'approved-for-website-use'
     },
     back: {
       name: 'UI Back',
-      path: '/assets/persona3/audio/ui/ui-back.wav',
+      path: assetUrl('/assets/persona3/audio/ui/ui-back.wav'),
       durationSeconds: 0.19,
       rightsStatus: 'approved-for-website-use'
     },
     transition: {
       name: 'UI Transition Sweep',
-      path: '/assets/persona3/audio/ui/ui-transition.wav',
+      path: assetUrl('/assets/persona3/audio/ui/ui-transition.wav'),
       durationSeconds: 0.48,
       rightsStatus: 'approved-for-website-use'
     }

@@ -1,0 +1,38 @@
+/* ================================================================
+   SEA OF SOULS — lazy WebGL layer (moon, water, soul motes)
+   ================================================================ */
+
+.p3r-sea {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  animation: p3rSeaIn 1.6s var(--ease-out-expo) 0.2s forwards;
+}
+
+.p3r-sea,
+.p3r-sea * {
+  pointer-events: none;
+}
+
+.p3r-sea canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Light-only pass (premultiplied alpha) over the key art, so the art stays the subject */
+.p3r-sea--overlay {
+  --p3r-sea-opacity: 0.9;
+}
+
+/* Full field behind internal pages, kept quiet under reading surfaces */
+.p3r-sea--backdrop {
+  --p3r-sea-opacity: 0.55;
+}
+
+@keyframes p3rSeaIn {
+  to {
+    opacity: var(--p3r-sea-opacity, 1);
+  }
+}

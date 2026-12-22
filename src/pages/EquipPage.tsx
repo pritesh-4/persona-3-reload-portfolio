@@ -1,7 +1,10 @@
 import { useState, useCallback, useEffect, type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
+import { PlateTabs, type PlateTab } from '../components/shared/PlateTabs';
+import { SlashPanel } from '../components/shared/SlashPanel';
+import { StagePortrait } from '../components/shared/StagePortrait';
+import { pagePortal } from '../components/shared/pagePortal';
 import { ArchiveIcon } from '../components/shared/ArchiveIcons';
-import { PERSONA_CHARACTERS } from '../config/personaAssets';
 import { PROGRESSION_TIMELINE, type ProgressionMilestone } from '../data/experienceData';
 import { PROJECTS_DATA, type ProjectMission, getImplementationBadge } from '../data/projectsData';
 import { useAudioContext } from '../hooks/useAudioContext';
@@ -12,6 +15,17 @@ interface EquipPageProps {
   onNavigate: (route: string) => void;
   onBackToMenu: () => void;
 }
+
+/** Everything on the timeline except the degree, which has its own plate. */
+const PROJECT_RECORDS: ProgressionMilestone[] = PROGRESSION_TIMELINE.filter(
+  (m) => m.category !== 'EDUCATION'
+);
+
+const RECORD_TABS: PlateTab<string>[] = PROJECT_RECORDS.map((m) => ({
+  id: m.id,
+  label: PROJECTS_DATA.find((p) => p.id === m.projectId)?.title ?? m.organization,
+  sub: `${m.period} · ${m.role}`,
+}));
 
 export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => {
   const { playSfx } = useAudioContext();
@@ -26,10 +40,9 @@ export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => {
     ? PROJECTS_DATA.find((p) => p.id === activeProjectId)
     : undefined;
 
-  // Filter project experiences for the timeline, placing education as the prominent top anchor
-  const projectMilestones: ProgressionMilestone[] = PROGRESSION_TIMELINE.filter(
-    (m) => m.category !== 'EDUCATION'
-  );
+  const [recordId, setRecordId] = useState(PROJECT_RECORDS[0].id);
+  const recordIndex = PROJECT_RECORDS.findIndex((m) => m.id === recordId);
+  const record = PROJECT_RECORDS[recordIndex];
 
   // Project Dossier Handlers
   const handleOpenProjectDossier = useCallback(
@@ -79,161 +92,117 @@ export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => {
       currentRoute="/resume"
       onNavigate={onNavigate}
       onBackToMenu={onBackToMenu}
-      customHint="EDUCATION & PROJECT ENGINEERING PROGRESSION TIMELINE"
     >
       <div className="p3r-equip-screen">
-        {/* ================================================================
-            1. EDUCATION & RESUME HERO: Clean Scannable Academic Foundation
-            ================================================================ */}
-        <header className="p3r-education-anchor-plate">
-          <div className="p3r-edu-content-col">
-            <div className="p3r-edu-tag-row">
-              <span className="p3r-sec-num">01</span>
-              <span className="p3r-edu-tag">ACADEMIC FOUNDATION // FORMAL DEGREE</span>
-              <span className="p3r-edu-status-badge">CURRENTLY ENROLLED</span>
+        <header className="p3r-eq-hero">
+          <div className="p3r-eq-degree">
+            <h2 className="p3r-eq-title">MINING ENGINEERING</h2>
+            <div className="p3r-chips">
+              <span className="p3r-chip p3r-chip--red"><span>CURRENTLY ENROLLED</span></span>
+              <span className="p3r-chip p3r-chip--snow"><span>SECOND-YEAR UNDERGRADUATE</span></span>
             </div>
-
-            <div className="p3r-edu-title-row">
-              <h1 className="p3r-edu-degree">MINING ENGINEERING</h1>
-              <span className="p3r-edu-tier-pill">SECOND-YEAR UNDERGRADUATE</span>
-            </div>
-
-            <div className="p3r-edu-institution">
-              <span>National Institute of Technology, Rourkela (NIT Rourkela)</span>
-              <span className="p3r-edu-loc">• Rourkela, Odisha, India</span>
-            </div>
-
-            <p className="p3r-edu-summary">
+            <p className="p3r-eq-institution">
+              National Institute of Technology, Rourkela (NIT Rourkela)
+              <span>Rourkela, Odisha, India</span>
+            </p>
+            <p className="p3r-prose">
               Pursuing undergraduate studies at NIT Rourkela, bridging fundamental physical engineering
               rigour with independent systems architecture, machine learning research, and full-stack software development.
             </p>
-
-            {/* Resume action cleanly integrated with education metadata */}
-            <div className="p3r-edu-resume-row">
+            <div className="p3r-acts p3r-eq-resume">
               <a
                 href="https://drive.google.com/file/d/1GmxHQImCLP-AZtlD72_Ex-XqxM6zu1T3/view?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p3r-resume-dispatch-btn"
+                className="p3r-act"
                 onClick={() => playSfx('confirm')}
                 onMouseEnter={() => playSfx('hover')}
                 aria-label="RESUME (opens Google Drive document in new tab)"
               >
-                <span>RESUME</span>
-                <ArchiveIcon name="arrow-up-right" size={14} className="p3r-resume-arrow" />
+                <span>
+                  RESUME
+                  <ArchiveIcon name="arrow-up-right" size={16} />
+                </span>
               </a>
-              <span className="p3r-resume-note">Official resume document</span>
+              <span className="p3r-eq-note">Official resume document</span>
             </div>
           </div>
 
-          {/* Dedicated Right Character Visual Element */}
-          <div className="p3r-edu-portrait-card" aria-label="Progression Personnel Record">
-            <div className="p3r-edu-portrait-art-wrap">
-              <img
-                src={PERSONA_CHARACTERS.shinjiro.path}
-                alt="Shinjiro Aragaki — Progression Archetype"
-                className="p3r-edu-portrait-img"
-                decoding="async"
-              />
-            </div>
-            <div className="p3r-edu-portrait-footer">
-              <span className="p3r-edu-portrait-tag">EQUIP // LOADOUT</span>
-              <span className="p3r-edu-portrait-arcana">HIEROPHANT [005]</span>
-            </div>
-          </div>
+          <StagePortrait
+            characterId="shinjiro"
+            alt="Shinjiro Aragaki — Progression Archetype"
+            label="Progression Personnel Record"
+            caption={['EQUIP LOADOUT', 'HIEROPHANT 005']}
+          />
         </header>
 
-        {/* ================================================================
-            2. PROJECT EXPERIENCE VERTICAL TIMELINE
-            ================================================================ */}
-        <section className="p3r-journey-section" aria-labelledby="journey-heading">
-          <div className="p3r-journey-header">
-            <div className="p3r-journey-title-wrap">
-              <span className="p3r-journey-sec-num">02</span>
-              <h2 id="journey-heading">PROJECT EXPERIENCE &amp; ENGINEERING JOURNEY</h2>
-            </div>
-            <span className="p3r-journey-count">{projectMilestones.length} CHRONICLES RECORDED</span>
+        <section className="p3r-eq-journey" aria-labelledby="journey-heading">
+          <div className="p3r-eq-journey-head">
+            <h2 id="journey-heading" className="p3r-display">
+              PROJECT EXPERIENCE &amp; ENGINEERING JOURNEY
+            </h2>
+            <span className="p3r-chip"><span>{PROJECT_RECORDS.length} CHRONICLES RECORDED</span></span>
           </div>
 
-          <div className="p3r-vertical-timeline">
-            {/* Guide line spine */}
-            <div className="p3r-timeline-spine" aria-hidden="true" />
+          <div className="p3r-split">
+            <PlateTabs
+              idBase="equip"
+              label="Project records"
+              items={RECORD_TABS}
+              value={recordId}
+              onChange={setRecordId}
+              layout="stack"
+            />
 
-            {projectMilestones.map((item, idx) => {
-              const displayNumeral = String(idx + 1).padStart(2, '0');
-              return (
-                <article
-                  key={item.id}
-                  className="p3r-timeline-entry"
-                  onMouseEnter={() => playSfx('hover')}
-                >
-                  {/* Large Timeline Numeral & Marker */}
-                  <div className="p3r-entry-marker-col">
-                    <span className="p3r-entry-numeral">{displayNumeral}</span>
-                    <div className="p3r-entry-node" />
+            <SlashPanel idBase="equip" active={recordId}>
+              <article className="p3r-panel">
+                <span className="p3r-ghost" aria-hidden="true">
+                  {String(recordIndex + 1).padStart(2, '0')}
+                </span>
+                <div className="p3r-stack p3r-cascade">
+                  <h3 className="p3r-display">{record.organization}</h3>
+                  <div className="p3r-chips">
+                    <span className="p3r-chip p3r-chip--snow"><span>{record.role}</span></span>
+                    <span className="p3r-chip"><span>{record.period}</span></span>
+                    <span className="p3r-chip"><span>{record.location}</span></span>
                   </div>
-
-                  {/* Text-led Content Plate */}
-                  <div className="p3r-entry-content-plate">
-                    <div className="p3r-entry-meta-row">
-                      <span className="p3r-entry-period">{item.period}</span>
-                      <span className="p3r-entry-role">{item.role}</span>
-                      <span className="p3r-entry-loc">{item.location}</span>
-                    </div>
-
-                    <h3 className="p3r-entry-title">{item.organization}</h3>
-                    <p className="p3r-entry-summary">{item.summary}</p>
-
-                    {/* Key Engineering Contributions */}
-                    <div className="p3r-entry-contributions">
-                      <span className="p3r-contrib-heading">KEY CONTRIBUTIONS &amp; ARCHITECTURAL IMPACT:</span>
-                      <ul className="p3r-contrib-list">
-                        {item.achievements.map((ach, aIdx) => (
-                          <li key={aIdx} className="p3r-contrib-item">
-                            <span className="p3r-contrib-bullet" aria-hidden="true">
-                              <ArchiveIcon name="chevron-right" size={14} />
-                            </span>
-                            <span>{ach}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Technologies Used */}
-                    <div className="p3r-entry-tech-row">
-                      {item.skills.map((skill, sIdx) => (
-                        <span key={sIdx} className="p3r-tech-tag">
-                          {skill}
-                        </span>
+                  <p className="p3r-prose">{record.summary}</p>
+                  <div className="p3r-block">
+                    <h4 className="p3r-subhead">KEY CONTRIBUTIONS &amp; ARCHITECTURAL IMPACT</h4>
+                    <ul className="p3r-ticks">
+                      {record.achievements.map((ach) => (
+                        <li key={ach}>{ach}</li>
                       ))}
-                    </div>
-
-                    {/* Explore Project Action Button */}
-                    {item.projectId && (
-                      <div className="p3r-entry-actions">
-                        <button
-                          type="button"
-                          className="p3r-explore-project-btn"
-                          onClick={() => handleOpenProjectDossier(item.projectId!)}
-                          onMouseEnter={() => playSfx('hover')}
-                          aria-label={`Explore technical dossier for ${item.organization}`}
-                        >
-                          <span>Explore project</span>
-                          <ArchiveIcon name="arrow-up-right" size={14} className="p3r-explore-arrow" />
-                        </button>
-                      </div>
-                    )}
+                    </ul>
                   </div>
-                </article>
-              );
-            })}
+                  <ul className="p3r-chips" aria-label="Technologies used">
+                    {record.skills.map((skill) => (
+                      <li key={skill} className="p3r-chip"><span>{skill}</span></li>
+                    ))}
+                  </ul>
+                  {record.projectId && (
+                    <div className="p3r-acts">
+                      <button
+                        type="button"
+                        className="p3r-act"
+                        onClick={() => handleOpenProjectDossier(record.projectId!)}
+                        onMouseEnter={() => playSfx('hover')}
+                        aria-label={`Explore project: technical dossier for ${record.organization}`}
+                      >
+                        <span>
+                          EXPLORE PROJECT
+                          <ArchiveIcon name="arrow-up-right" size={16} />
+                        </span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </article>
+            </SlashPanel>
           </div>
         </section>
 
-        {/* ================================================================
-            3. PROJECT DETAIL DOSSIER MODAL
-            ================================================================ */}
-        {activeProject && (
+        {activeProject && pagePortal(
           <div
             className="p3r-dossier-modal-backdrop"
             role="dialog"
@@ -254,8 +223,8 @@ export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => {
               <div className="p3r-dossier-modal-head">
                 <div className="p3r-dossier-head-meta">
                   <span className="p3r-dossier-code">{activeProject.code}</span>
-                  <span className="p3r-dossier-badge">
-                    {getImplementationBadge(activeProject.implementationStatus).label}
+                  <span className="p3r-chip p3r-chip--snow">
+                    <span>{getImplementationBadge(activeProject.implementationStatus).label}</span>
                   </span>
                 </div>
                 <button
@@ -270,42 +239,42 @@ export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => {
 
               {/* Modal Body */}
               <div className="p3r-dossier-modal-body">
-                <h2 id="project-dossier-title" className="p3r-dossier-modal-title">
+                <h2 id="project-dossier-title" className="p3r-display">
                   {activeProject.title}
                 </h2>
                 <div className="p3r-dossier-modal-subtitle">{activeProject.subtitle}</div>
 
-                <p className="p3r-dossier-modal-description">{activeProject.summary}</p>
+                <p className="p3r-prose">{activeProject.summary}</p>
 
                 {/* Architecture & Solution */}
                 <div className="p3r-dossier-modal-section">
-                  <h3>SYSTEM ARCHITECTURE &amp; SOLUTION</h3>
-                  <p>{activeProject.solution}</p>
+                  <h3 className="p3r-subhead">SYSTEM ARCHITECTURE &amp; SOLUTION</h3>
+                  <p className="p3r-prose">{activeProject.solution}</p>
                 </div>
 
                 {/* Tech Stack */}
                 <div className="p3r-dossier-modal-section">
-                  <h3>TECHNOLOGY STACK</h3>
-                  <div className="p3r-modal-tech-grid">
+                  <h3 className="p3r-subhead">TECHNOLOGY STACK</h3>
+                  <div className="p3r-chips">
                     {activeProject.techStack.map((tech, tIdx) => (
-                      <span key={tIdx} className="p3r-modal-tech-item">
-                        {tech}
-                      </span>
+                      <span key={tIdx} className="p3r-chip"><span>{tech}</span></span>
                     ))}
                   </div>
                 </div>
 
                 {/* External links */}
-                <div className="p3r-dossier-modal-actions">
+                <div className="p3r-acts">
                   {activeProject.repoUrl && (
                     <a
                       href={activeProject.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p3r-dossier-action-btn"
+                      className="p3r-act"
                     >
-                      <span>View codebase</span>
-                      <ArchiveIcon name="arrow-up-right" size={14} />
+                      <span>
+                        VIEW CODEBASE
+                        <ArchiveIcon name="arrow-up-right" size={16} />
+                      </span>
                     </a>
                   )}
                   {activeProject.demoUrl && (
@@ -313,10 +282,12 @@ export const EquipPage: FC<EquipPageProps> = ({ onNavigate, onBackToMenu }) => {
                       href={activeProject.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p3r-dossier-action-btn live"
+                      className="p3r-act p3r-act--red"
                     >
-                      <span>Live demo</span>
-                      <ArchiveIcon name="arrow-up-right" size={14} />
+                      <span>
+                        LIVE DEMO
+                        <ArchiveIcon name="arrow-up-right" size={16} />
+                      </span>
                     </a>
                   )}
                 </div>

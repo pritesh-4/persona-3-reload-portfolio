@@ -1,6 +1,8 @@
-import { type FC } from 'react';
+import { type FC, type ReactNode } from 'react';
 import { type PersonaCharacter, PERSONA_CHARACTERS } from '../../config/personaAssets';
 import { SCREEN_ART_CONFIG, type ScreenArtConfig } from '../../config/screenArtConfig';
+import { useCutout } from '../../hooks/useCutout';
+import { assetUrl } from '../../lib/assetUrl';
 
 interface CharacterBackdropProps {
   characterId?: string;
@@ -12,6 +14,8 @@ interface CharacterBackdropProps {
   bgFilter?: string;
   bgScale?: number;
   gradientOverlay?: string;
+  /** Optional atmosphere layer (e.g. the WebGL sea) placed under the character. */
+  atmosphere?: ReactNode;
 }
 
 export const CharacterBackdrop: FC<CharacterBackdropProps> = ({
@@ -24,6 +28,7 @@ export const CharacterBackdrop: FC<CharacterBackdropProps> = ({
   bgFilter,
   bgScale,
   gradientOverlay,
+  atmosphere,
 }) => {
   const config: ScreenArtConfig | undefined = screenId ? SCREEN_ART_CONFIG[screenId] : undefined;
 
@@ -31,10 +36,12 @@ export const CharacterBackdrop: FC<CharacterBackdropProps> = ({
   const effectiveBgPath =
     backgroundPath ||
     config?.desktopBg ||
-    '/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png';
+    assetUrl('/assets/persona3/backgrounds/official-wallpapers/p3r-main-key-art.png');
 
   const char: PersonaCharacter =
     PERSONA_CHARACTERS[effectiveCharId] || PERSONA_CHARACTERS.makoto;
+
+  const cutoutSrc = useCutout(char.path);
 
   const charOpacityDesktop = config?.characterOpacityDesktop ?? 0.52;
   const charOpacityMobile = config?.characterOpacityMobile ?? 0.45;
@@ -80,9 +87,11 @@ export const CharacterBackdrop: FC<CharacterBackdropProps> = ({
       {/* 3. Dark Tint Overlay (Deep P3R atmospheric tone) */}
       <div className="p3r-backdrop-tint-overlay" />
 
+      {atmosphere}
+
       {/* 4. Character Artwork Stage (Watermark multiplied onto composite background) */}
       <div
-        className="p3r-backdrop-char-stage"
+        className={`p3r-backdrop-char-stage ${cutoutSrc ? 'is-cutout' : ''}`}
         style={{
           right: config?.characterRightDesktop,
           bottom: config?.characterBottomDesktop ?? '0',
@@ -92,8 +101,8 @@ export const CharacterBackdrop: FC<CharacterBackdropProps> = ({
         } as React.CSSProperties}
       >
         <img
-          key={char.id}
-          src={char.path}
+          key={`${char.id}-${cutoutSrc ? 'cut' : 'raw'}`}
+          src={cutoutSrc ?? char.path}
           alt=""
           className="p3r-backdrop-char-img"
           decoding="async"

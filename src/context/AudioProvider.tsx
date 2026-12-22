@@ -45,6 +45,44 @@ export const AudioProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const bgmRef = useRef<HTMLAudioElement | null>(null);
   const wasPlayingRef = useRef(false);
   const lastSfxTimeRef = useRef<Record<string, number>>({});
+  const analyserRef = useRef<{ ctx: InstanceType<typeof window.AudioContext>; node: AnalyserNode; bins: Uint8Array<ArrayBuffer> } | null>(null);
+
+  // Routes the BGM element through an AnalyserNode so the HUD can draw a live
+  // equaliser. Only ever called from a user gesture (Enter / music toggle), so
+  // the AudioContext starts running and playback is never muted by autoplay rules.
+  const ensureAnalyser = useCallback(() => {
+    const el = bgmRef.current;
+    if (!el) return;
+    try {
+      if (!analyserRef.current) {
+        const ctx = new window.AudioContext();
+        const node = ctx.createAnalyser();
+        node.fftSize = 64;
+        node.smoothingTimeConstant = 0.78;
+        ctx.createMediaElementSource(el).connect(node);
+        node.connect(ctx.destination);
+        analyserRef.current = { ctx, node, bins: new Uint8Array(node.frequencyBinCount) };
+      }
+      if (analyserRef.current.ctx.state === 'suspended') void analyserRef.current.ctx.resume();
+    } catch {
+      // Web Audio unavailable: music still plays, the equaliser just stays static.
+    }
+  }, []);
+
+  /** Fills `out` with 0..1 band levels; returns false when no live audio is available. */
+  const readBgmLevels = useCallback((out: Float32Array): boolean => {
+    const a = analyserRef.current;
+    const el = bgmRef.current;
+    if (!a || !el || el.paused || a.ctx.state !== 'running') return false;
+    a.node.getByteFrequencyData(a.bins);
+    const per = Math.floor(a.bins.length / out.length) || 1;
+    for (let i = 0; i < out.length; i++) {
+      let sum = 0;
+      for (let j = 0; j < per; j++) sum += a.bins[i * per + j] ?? 0;
+      out[i] = sum / per / 255;
+    }
+    return true;
+  }, []);
 
   useEffect(() => {
     const audio = new Audio();
@@ -138,6 +176,7 @@ export const AudioProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const playBgm = useCallback(async (): Promise<boolean> => {
     if (!bgmRef.current || !settings.bgmEnabled) return false;
     wasPlayingRef.current = true;
+    ensureAnalyser();
     try {
       await bgmRef.current.play();
       setBgmPlaying(true);
@@ -146,7 +185,7 @@ export const AudioProvider: FC<{ children: ReactNode }> = ({ children }) => {
       console.warn('[AudioProvider] Playback suspended by browser autoplay policy pending interaction', err);
       return false;
     }
-  }, [settings.bgmEnabled]);
+  }, [settings.bgmEnabled, ensureAnalyser]);
 
   const pauseBgm = useCallback(() => {
     if (!bgmRef.current) return;
@@ -167,6 +206,7 @@ export const AudioProvider: FC<{ children: ReactNode }> = ({ children }) => {
         }
       } else {
         if (bgmRef.current) {
+          ensureAnalyser();
           bgmRef.current.volume = prev.bgmVolume;
           bgmRef.current.play().then(() => setBgmPlaying(true)).catch((err) => {
             console.warn('[AudioProvider] Playback suspended by browser autoplay policy pending interaction', err);
@@ -175,7 +215,7 @@ export const AudioProvider: FC<{ children: ReactNode }> = ({ children }) => {
       }
       return { ...prev, bgmEnabled: nextEnabled };
     });
-  }, []);
+  }, [ensureAnalyser]);
 
   const setBgmVolume = useCallback(
     (vol: number) => {
@@ -267,6 +307,7 @@ export const AudioProvider: FC<{ children: ReactNode }> = ({ children }) => {
         setArtworkIntensity,
         resetAllSettings,
         playSfx,
+        readBgmLevels,
       }}
     >
       {children}

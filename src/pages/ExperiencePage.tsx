@@ -1,7 +1,10 @@
-import { useState, useCallback, useEffect, type FC } from 'react';
+import { useState, type FC, type ReactNode } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
 import { ArchiveIcon } from '../components/shared/ArchiveIcons';
-import { PERSONA_CHARACTERS } from '../config/personaAssets';
+import { CountUp } from '../components/shared/CountUp';
+import { PlateTabs, type PlateTab } from '../components/shared/PlateTabs';
+import { SlashPanel } from '../components/shared/SlashPanel';
+import { StagePortrait } from '../components/shared/StagePortrait';
 import {
   HOARDSPACE_EXPERIENCE,
   GSSOC_EXPERIENCE,
@@ -10,6 +13,7 @@ import {
   ASTROPHYSICS_RESEARCH,
   IASC_EXPERIENCE,
   CHESS_EXPERIENCE,
+  type ExperienceLink,
 } from '../data/experienceAchievementsData';
 import { useAudioContext } from '../hooks/useAudioContext';
 import '../styles/pages/experience.css';
@@ -19,79 +23,142 @@ interface ExperiencePageProps {
   onBackToMenu: () => void;
 }
 
-const SECTION_NAV = [
-  { id: 'sec-industry', label: 'Industry', code: '01' },
-  { id: 'sec-opensource', label: 'Open Source', code: '02' },
-  { id: 'sec-leadership', label: 'Leadership', code: '03' },
-  { id: 'sec-sponsorship', label: 'Partnerships', code: '04' },
-  { id: 'sec-research', label: 'Research', code: '05' },
-  { id: 'sec-beyond', label: 'Chess & Focus', code: '06' },
+type SectionId = 'industry' | 'opensource' | 'leadership' | 'sponsorship' | 'research' | 'beyond';
+
+const SECTIONS: readonly PlateTab<SectionId>[] = [
+  { id: 'industry', label: 'INDUSTRY', sub: 'Production AI experience' },
+  { id: 'opensource', label: 'OPEN SOURCE', sub: 'Collaborative development' },
+  { id: 'leadership', label: 'LEADERSHIP', sub: 'Student leadership & events' },
+  { id: 'sponsorship', label: 'PARTNERSHIPS', sub: 'Resource mobilization' },
+  { id: 'research', label: 'RESEARCH', sub: 'Scientific inquiry & astronomy' },
+  { id: 'beyond', label: 'CHESS & FOCUS', sub: 'Cognitive disciplines' },
+];
+
+type IndustryTab = 'pipeline' | 'domains' | 'duties' | 'privacy';
+
+const INDUSTRY_TABS: readonly PlateTab<IndustryTab>[] = [
+  { id: 'pipeline', label: 'PIPELINE' },
+  { id: 'domains', label: 'CONTRIBUTIONS' },
+  { id: 'duties', label: 'RESPONSIBILITIES' },
+  { id: 'privacy', label: 'PRIVACY' },
+];
+
+const PIPELINE = HOARDSPACE_EXPERIENCE.pipelineStages ?? [];
+
+const STAGE_TABS: PlateTab<string>[] = PIPELINE.map((stage) => ({
+  id: stage.step,
+  label: `${stage.step} ${stage.title}`,
+  sub: stage.subtitle,
+}));
+
+const DOMAINS = [
+  ['Camera Ingestion & Video Streams', 'Stream acquisition and frame preprocessing pipelines from high-visibility advertising locations.'],
+  ['Pedestrian Detection & Counting', 'Computer vision algorithms for real-time pedestrian bounding and cross-line traversal tracking.'],
+  ['Temporal & Demographic Analytics', 'Associating footfall with time-window metadata and aggregate demographic distribution models.'],
+  ['Structured Buyer Intelligence', 'Synthesizing observational telemetry into structured exposure dossiers for hoarding media buyers.'],
 ] as const;
 
-export const ExperiencePage: FC<ExperiencePageProps> = ({
-  onNavigate,
-  onBackToMenu,
-}) => {
+type ResearchTab = 'astrophysics' | 'iasc';
+
+const RESEARCH_TABS: readonly PlateTab<ResearchTab>[] = [
+  { id: 'astrophysics', label: 'ASTROPHYSICS' },
+  { id: 'iasc', label: 'ASTEROID SEARCH' },
+];
+
+const Ticks: FC<{ items?: readonly string[] }> = ({ items = [] }) => (
+  <ul className="p3r-ticks">
+    {items.map((item) => (
+      <li key={item}>{item}</li>
+    ))}
+  </ul>
+);
+
+const Chips: FC<{ items?: readonly string[] }> = ({ items = [] }) => (
+  <ul className="p3r-chips" aria-label="Skills and practices">
+    {items.map((item) => (
+      <li key={item} className="p3r-chip"><span>{item}</span></li>
+    ))}
+  </ul>
+);
+
+const Portals: FC<{ links: readonly ExperienceLink[]; children?: ReactNode }> = ({ links, children }) => {
   const { playSfx } = useAudioContext();
-  const [activeSection, setActiveSection] = useState<string>('sec-industry');
-  const [selectedStageIdx, setSelectedStageIdx] = useState<number>(0);
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
-
-  const toggleExpand = useCallback(
-    (key: string) => {
-      playSfx('select');
-      setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
-    },
-    [playSfx]
+  return (
+    <div className="p3r-acts">
+      {links.map((link, i) => (
+        <a
+          key={link.url}
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`p3r-act ${i > 0 ? 'p3r-act--quiet' : ''}`}
+          onClick={() => playSfx('confirm')}
+          onMouseEnter={() => playSfx('hover')}
+        >
+          <span>
+            {link.label}
+            <ArchiveIcon name="arrow-up-right" size={16} />
+          </span>
+        </a>
+      ))}
+      {children}
+    </div>
   );
+};
 
-  const handleSectionJump = useCallback(
-    (secId: string) => {
-      playSfx('select');
-      setActiveSection(secId);
-      const el = document.getElementById(secId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    },
-    [playSfx]
-  );
+interface RecordProps {
+  title: string;
+  org: string;
+  orgSub?: string;
+  badge?: string;
+  summary: string;
+  /** Short beats shown as one slanted line. */
+  keywords: readonly string[];
+  recordTitle: string;
+  duties: readonly string[];
+  skills?: readonly string[];
+  /** Between the organisation and the summary, e.g. the HackNITR metric. */
+  lead?: ReactNode;
+  /** Links and cross-links. */
+  children?: ReactNode;
+}
 
-  const handleStageSelect = useCallback(
-    (idx: number) => {
-      playSfx('select');
-      setSelectedStageIdx(idx);
-    },
-    [playSfx]
-  );
+/** One role: who, what, how, proof. Shared by every section but industry and chess. */
+const RoleRecord: FC<RecordProps> = ({
+  title, org, orgSub, badge, summary, keywords, recordTitle, duties, skills, lead, children,
+}) => (
+  <div className="p3r-stack p3r-cascade">
+    <div className="p3r-exp-head">
+      <h2 className="p3r-display">{title}</h2>
+      {badge && <span className="p3r-chip p3r-chip--red"><span>{badge}</span></span>}
+      <p className="p3r-exp-org">
+        {org}
+        {orgSub && <span>{orgSub}</span>}
+      </p>
+    </div>
+    {lead}
+    <p className="p3r-prose">{summary}</p>
+    <ul className="p3r-exp-keys">
+      {keywords.map((k) => (
+        <li key={k}>{k}</li>
+      ))}
+    </ul>
+    <div className="p3r-block">
+      <h3 className="p3r-subhead">{recordTitle}</h3>
+      <Ticks items={duties} />
+    </div>
+    <Chips items={skills} />
+    {children}
+  </div>
+);
 
-  // Update active section on scroll using IntersectionObserver
-  useEffect(() => {
-    const sectionIds = SECTION_NAV.map((s) => s.id);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: '-20% 0px -60% 0px',
-        threshold: 0.1,
-      }
-    );
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const pipelineStages = HOARDSPACE_EXPERIENCE.pipelineStages ?? [];
-  const currentStage = pipelineStages[selectedStageIdx];
+export const ExperiencePage: FC<ExperiencePageProps> = ({ onNavigate, onBackToMenu }) => {
+  const { playSfx } = useAudioContext();
+  const [section, setSection] = useState<SectionId>('industry');
+  const [industryTab, setIndustryTab] = useState<IndustryTab>('pipeline');
+  const [stageStep, setStageStep] = useState(PIPELINE[0].step);
+  const [researchTab, setResearchTab] = useState<ResearchTab>('astrophysics');
+  const stage = PIPELINE.find((s) => s.step === stageStep) ?? PIPELINE[0];
 
   return (
     <InternalPageLayout
@@ -102,870 +169,255 @@ export const ExperiencePage: FC<ExperiencePageProps> = ({
       currentRoute="/experience"
       onNavigate={onNavigate}
       onBackToMenu={onBackToMenu}
-      customHint="FIELD OPERATIONS ARCHIVE // HOARDSPACE AI PIPELINE • OPEN SOURCE • RESEARCH"
     >
-      <div
-        className="p3r-experience-screen"
-        role="region"
-        aria-label="Field Record and Professional Experience Archive"
-      >
-        {/* ================================================================
-            1. COMPACT EDITORIAL OPENING HERO
-            ================================================================ */}
-        <header className="p3r-exp-hero-compact">
-          <div className="p3r-exp-hero-main-col">
-            <div className="p3r-exp-hero-top">
-              <span className="p3r-exp-hero-tag">FIELD RECORD / 004</span>
-              <div className="p3r-exp-hero-rule" />
-            </div>
-
-            <div className="p3r-exp-hero-title-row">
-              <h1 className="p3r-exp-hero-title">EXPERIENCE</h1>
-              <span className="p3r-exp-hero-sub">
-                WORK • COMMUNITY • RESEARCH • ACHIEVEMENTS
-              </span>
-            </div>
-
-            <p className="p3r-exp-hero-summary">
+      <div className="p3r-experience-screen">
+        <header className="p3r-exp-hero">
+          <div className="p3r-exp-hero-main">
+            <p className="p3r-exp-hero-line">WORK, COMMUNITY, RESEARCH, ACHIEVEMENTS</p>
+            <p className="p3r-prose">
               A record of the roles, communities and pursuits shaping my journey beyond the code.
             </p>
-
-            {/* Section Jump Index (Non-destructive smooth anchor navigation) */}
-            <nav className="p3r-exp-section-index" aria-label="Experience Archive Navigation">
-              {SECTION_NAV.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`p3r-exp-nav-anchor ${activeSection === item.id ? 'active' : ''}`}
-                  onClick={() => handleSectionJump(item.id)}
-                  onMouseEnter={() => playSfx('hover')}
-                >
-                  <span className="p3r-exp-nav-num">{item.code}</span>
-                  <span className="p3r-exp-nav-label">{item.label}</span>
-                </button>
-              ))}
-            </nav>
           </div>
-
-          {/* Dedicated Right Character Card */}
-          <div className="p3r-exp-portrait-card" aria-label="Field Operations Personnel Card">
-            <div className="p3r-exp-portrait-art-wrap">
-              <img
-                src={PERSONA_CHARACTERS.mitsuru.path}
-                alt="Mitsuru Kirijo — Field Operations"
-                className="p3r-exp-portrait-img"
-                decoding="async"
-              />
-            </div>
-            <div className="p3r-exp-portrait-footer">
-              <span className="p3r-exp-portrait-tag">FIELD OPS // ARCHIVE</span>
-              <span className="p3r-exp-portrait-arcana">EMPRESS [003]</span>
-            </div>
-          </div>
+          <StagePortrait
+            characterId="mitsuru"
+            alt="Mitsuru Kirijo — Field Operations"
+            label="Field Operations Personnel Card"
+            caption={['FIELD OPS ARCHIVE', 'EMPRESS 003']}
+          />
         </header>
 
-        {/* ================================================================
-            2. FEATURED PROFESSIONAL EXPERIENCE — HOARDSPACE
-            Priority 1: Core AI Engineering & Analytics Pipeline
-            ================================================================ */}
-        <section
-          id="sec-industry"
-          className="p3r-exp-section-block featured-industry"
-          aria-labelledby="heading-hoardspace"
-        >
-          <div className="p3r-section-marker">
-            <span className="p3r-sec-code">01 // PRODUCTION AI EXPERIENCE</span>
-            <span className="p3r-sec-badge primary">FEATURED ENGAGEMENT</span>
-          </div>
+        <div className="p3r-split">
+          <PlateTabs
+            idBase="exp"
+            label="Experience record"
+            items={SECTIONS}
+            value={section}
+            onChange={setSection}
+            layout="stack"
+          />
 
-          <article className="p3r-hoardspace-card">
-            {/* Header Plate */}
-            <div className="p3r-hoardspace-header-grid">
-              <div className="p3r-hoardspace-main-col">
-                <span className="p3r-role-kicker">LEVEL 1 — ROLE &amp; SCOPE</span>
-                <h2 id="heading-hoardspace" className="p3r-entry-role">
-                  {HOARDSPACE_EXPERIENCE.role}
-                </h2>
-                <div className="p3r-entry-org-row">
-                  <span className="p3r-entry-org">{HOARDSPACE_EXPERIENCE.organization}</span>
-                  <span className="p3r-entry-divider">•</span>
-                  <span className="p3r-entry-industry">{HOARDSPACE_EXPERIENCE.subOrganization}</span>
-                </div>
-                <div className="p3r-entry-spec-row">
-                  <span className="p3r-entry-spec-badge">SPECIALISATION</span>
-                  <span className="p3r-entry-spec-text">{HOARDSPACE_EXPERIENCE.headline}</span>
-                  <span className="p3r-entry-loc">· {HOARDSPACE_EXPERIENCE.location}</span>
-                </div>
-                <p className="p3r-entry-summary">{HOARDSPACE_EXPERIENCE.summary}</p>
-              </div>
-
-              {/* Direct Organisation Links */}
-              <div className="p3r-hoardspace-actions-col">
-                <span className="p3r-actions-label">OFFICIAL PORTALS</span>
-                <div className="p3r-actions-btn-stack">
-                  {HOARDSPACE_EXPERIENCE.links.map((link) => (
-                    <a
-                      key={link.url}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p3r-exp-portal-btn"
-                      onClick={() => playSfx('confirm')}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <span>{link.label}</span>
-                      <ArchiveIcon name="arrow-up-right" size={14} />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Visual Centerpiece: 5-Stage Connected Analytics Pipeline Flow */}
-            <div className="p3r-pipeline-centerpiece">
-              <div className="p3r-pipeline-bar-header">
-                <div className="p3r-pipeline-title-group">
-                  <span className="p3r-pipeline-num">FLOW ARCHITECTURE</span>
-                  <h3 className="p3r-pipeline-main-heading">
-                    AUDIENCE ANALYTICS PIPELINE // CCTV OBSERVATIONS TO BUYER DOSSIER
-                  </h3>
-                </div>
-                <span className="p3r-pipeline-interaction-hint">
-                  INTERACTIVE // SELECT ANY STAGE TO INSPECT ARCHITECTURAL LOGIC
-                </span>
-              </div>
-
-              {/* Connected Flow Track */}
-              <div className="p3r-pipeline-ribbon" role="tablist" aria-label="5-Stage Processing Pipeline">
-                {pipelineStages.map((stage, idx) => {
-                  const isSelected = idx === selectedStageIdx;
-                  return (
-                    <button
-                      key={stage.step}
-                      type="button"
-                      role="tab"
-                      aria-selected={isSelected}
-                      tabIndex={0}
-                      className={`p3r-pipeline-ribbon-node ${isSelected ? 'active' : ''}`}
-                      onClick={() => handleStageSelect(idx)}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <div className="p3r-node-top">
-                        <span className="p3r-node-step">{stage.step}</span>
-                        {idx < pipelineStages.length - 1 && (
-                          <span className="p3r-node-arrow" aria-hidden="true">→</span>
-                        )}
-                      </div>
-                      <span className="p3r-node-title">{stage.title}</span>
-                      <span className="p3r-node-subtitle">{stage.subtitle}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Focused Stage Detail Inspector */}
-              {currentStage && (
-                <div className="p3r-pipeline-focus-plate" role="tabpanel" aria-live="polite">
-                  <div className="p3r-focus-header">
-                    <span className="p3r-focus-tag">STAGE {currentStage.step} DETAIL</span>
-                    <h4 className="p3r-focus-title">
-                      {currentStage.title} — {currentStage.subtitle}
-                    </h4>
-                  </div>
-                  <p className="p3r-focus-desc">{currentStage.description}</p>
-                  <div className="p3r-focus-footer">
-                    <span className="p3r-focus-tech-label">CORE ENGINEERING FOCUS:</span>
-                    <span className="p3r-focus-tech-value">{currentStage.techFocus}</span>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Technical Contributions Summary Index with Expandable Disclosure */}
-            <div className="p3r-contributions-container">
-              <div className="p3r-contrib-overview-header">
-                <h4 className="p3r-contrib-heading">CORE TECHNICAL CONTRIBUTION DOMAINS</h4>
-                <span className="p3r-contrib-sub">ENGINEERING FOCUS AREAS &amp; PIPELINES</span>
-              </div>
-
-              <div className="p3r-contrib-summary-cards">
-                <div className="p3r-contrib-quad-card">
-                  <span className="p3r-quad-num">01</span>
-                  <div className="p3r-quad-body">
-                    <h5 className="p3r-quad-title">Camera Ingestion &amp; Video Streams</h5>
-                    <p className="p3r-quad-desc">
-                      Stream acquisition and frame preprocessing pipelines from high-visibility advertising locations.
-                    </p>
-                  </div>
-                </div>
-                <div className="p3r-contrib-quad-card">
-                  <span className="p3r-quad-num">02</span>
-                  <div className="p3r-quad-body">
-                    <h5 className="p3r-quad-title">Pedestrian Detection &amp; Counting</h5>
-                    <p className="p3r-quad-desc">
-                      Computer vision algorithms for real-time pedestrian bounding and cross-line traversal tracking.
-                    </p>
-                  </div>
-                </div>
-                <div className="p3r-contrib-quad-card">
-                  <span className="p3r-quad-num">03</span>
-                  <div className="p3r-quad-body">
-                    <h5 className="p3r-quad-title">Temporal &amp; Demographic Analytics</h5>
-                    <p className="p3r-quad-desc">
-                      Associating footfall with time-window metadata and aggregate demographic distribution models.
-                    </p>
-                  </div>
-                </div>
-                <div className="p3r-contrib-quad-card">
-                  <span className="p3r-quad-num">04</span>
-                  <div className="p3r-quad-body">
-                    <h5 className="p3r-quad-title">Structured Buyer Intelligence</h5>
-                    <p className="p3r-quad-desc">
-                      Synthesizing observational telemetry into structured exposure dossiers for hoarding media buyers.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Disclosure Toggle 1: Full Technical Responsibilities */}
-              <div className="p3r-disclosure-unit">
-                <button
-                  type="button"
-                  className="p3r-disclosure-btn"
-                  onClick={() => toggleExpand('hoardspace-tech')}
-                  aria-expanded={Boolean(expanded['hoardspace-tech'])}
-                  aria-controls="hoardspace-tech-content"
-                >
-                  <span className="p3r-btn-arrow">
-                    <ArchiveIcon name={expanded['hoardspace-tech'] ? 'chevron-up' : 'chevron-down'} size={14} />
-                  </span>
-                  <span>
-                    {expanded['hoardspace-tech']
-                      ? 'Collapse detailed technical responsibilities'
-                      : 'View detailed technical responsibilities & skills'}
-                  </span>
-                </button>
-
-                {expanded['hoardspace-tech'] && (
-                  <div id="hoardspace-tech-content" className="p3r-disclosure-drawer">
-                    <ul className="p3r-drawer-checklist">
-                      {HOARDSPACE_EXPERIENCE.responsibilities.map((resp, i) => (
-                        <li key={i}>
-                          <span className="p3r-list-bullet" aria-hidden="true">
-                            <ArchiveIcon name="chevron-right" size={14} />
-                          </span>
-                          <span>{resp}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="p3r-drawer-tags-wrap" aria-label="Skills & Practices">
-                      {HOARDSPACE_EXPERIENCE.skillsAndPractices?.map((tag) => (
-                        <span key={tag} className="p3r-exp-pill-tag">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Disclosure Toggle 2: Privacy Safeguards */}
-              <div className="p3r-disclosure-unit">
-                <button
-                  type="button"
-                  className="p3r-disclosure-btn secondary"
-                  onClick={() => toggleExpand('hoardspace-privacy')}
-                  aria-expanded={Boolean(expanded['hoardspace-privacy'])}
-                  aria-controls="hoardspace-privacy-content"
-                >
-                  <span className="p3r-btn-arrow">
-                    <ArchiveIcon name={expanded['hoardspace-privacy'] ? 'chevron-up' : 'chevron-down'} size={14} />
-                  </span>
-                  <span>
-                    {expanded['hoardspace-privacy']
-                      ? 'Collapse architecture & privacy safeguards'
-                      : 'Architecture & privacy safeguards'}
-                  </span>
-                </button>
-
-                {expanded['hoardspace-privacy'] && (
-                  <div id="hoardspace-privacy-content" className="p3r-disclosure-drawer privacy">
-                    <ul className="p3r-drawer-checklist">
-                      {HOARDSPACE_EXPERIENCE.privacySafeguards?.map((safe, i) => (
-                        <li key={i}>
-                          <span className="p3r-list-bullet shield" aria-hidden="true">
-                            <ArchiveIcon name="chevron-right" size={14} />
-                          </span>
-                          <span>{safe}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </div>
-          </article>
-        </section>
-
-        {/* ================================================================
-            3. OPEN SOURCE & LEADERSHIP — EDITORIAL ACTIVITY RAILS
-            Priority 2: GSSoC & HackNITR
-            ================================================================ */}
-        <section
-          id="sec-opensource"
-          className="p3r-exp-section-block"
-          aria-labelledby="heading-opensource"
-        >
-          <div className="p3r-section-marker">
-            <span className="p3r-sec-code">02 // OPEN SOURCE ECOSYSTEM</span>
-            <span className="p3r-sec-badge">COLLABORATIVE DEVELOPMENT</span>
-          </div>
-
-          <article className="p3r-record-rail-card">
-            <div className="p3r-rail-main-row">
-              <div className="p3r-rail-left">
-                <span className="p3r-role-kicker">ROLE // OPEN SOURCE</span>
-                <h2 id="heading-opensource" className="p3r-entry-role">
-                  {GSSOC_EXPERIENCE.role}
-                </h2>
-                <div className="p3r-entry-org-row">
-                  <span className="p3r-entry-org">{GSSOC_EXPERIENCE.organization}</span>
-                  <span className="p3r-entry-divider">•</span>
-                  <span className="p3r-entry-industry">{GSSOC_EXPERIENCE.subOrganization}</span>
-                </div>
-                <p className="p3r-entry-summary">{GSSOC_EXPERIENCE.summary}</p>
-
-                {/* Visible contribution keywords */}
-                <div className="p3r-keyword-strip">
-                  <span className="p3r-keyword-pill">Codebase Exploration</span>
-                  <span className="p3r-keyword-pill">Issue Investigation</span>
-                  <span className="p3r-keyword-pill">Bug Fixes &amp; Feature Work</span>
-                  <span className="p3r-keyword-pill">Pull-Request Collaboration</span>
-                </div>
-              </div>
-
-              <div className="p3r-rail-right">
-                <div className="p3r-actions-btn-stack">
-                  {GSSOC_EXPERIENCE.links.map((link) => (
-                    <a
-                      key={link.url}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p3r-exp-portal-btn"
-                      onClick={() => playSfx('confirm')}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <span>{link.label}</span>
-                      <ArchiveIcon name="arrow-up-right" size={14} />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Expandable Disclosure: Full Contribution Record */}
-            <div className="p3r-disclosure-unit">
-              <button
-                type="button"
-                className="p3r-disclosure-btn"
-                onClick={() => toggleExpand('gssoc-record')}
-                aria-expanded={Boolean(expanded['gssoc-record'])}
-                aria-controls="gssoc-record-content"
-              >
-                <span className="p3r-btn-arrow">
-                  <ArchiveIcon name={expanded['gssoc-record'] ? 'chevron-up' : 'chevron-down'} size={14} />
-                </span>
-                <span>
-                  {expanded['gssoc-record']
-                    ? 'Collapse contribution record'
-                    : 'Expand contribution record'}
-                </span>
-              </button>
-
-              {expanded['gssoc-record'] && (
-                <div id="gssoc-record-content" className="p3r-disclosure-drawer">
-                  <h4 className="p3r-drawer-subtitle">Collaborative Contributions &amp; Practices</h4>
-                  <ul className="p3r-drawer-checklist">
-                    {GSSOC_EXPERIENCE.responsibilities.map((item, idx) => (
-                      <li key={idx}>
-                        <span className="p3r-list-bullet" aria-hidden="true">
-                          <ArchiveIcon name="chevron-right" size={14} />
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="p3r-drawer-tags-wrap">
-                    {GSSOC_EXPERIENCE.skillsAndPractices?.map((tag) => (
-                      <span key={tag} className="p3r-exp-pill-tag">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </article>
-        </section>
-
-        {/* 4. LEADERSHIP — HACKNITR */}
-        <section
-          id="sec-leadership"
-          className="p3r-exp-section-block"
-          aria-labelledby="heading-leadership"
-        >
-          <div className="p3r-section-marker">
-            <span className="p3r-sec-code">03 // STUDENT LEADERSHIP &amp; EVENTS</span>
-            <span className="p3r-sec-badge highlight">FLAGSHIP HACKATHON</span>
-          </div>
-
-          <article className="p3r-record-rail-card leadership-card">
-            <div className="p3r-rail-main-row">
-              <div className="p3r-rail-left">
-                <span className="p3r-role-kicker">ROLE // EVENT LEADERSHIP</span>
-                <h2 id="heading-leadership" className="p3r-entry-role">
-                  {HACKNITR_EXPERIENCE.role}
-                </h2>
-                <div className="p3r-entry-org-row">
-                  <span className="p3r-entry-org">{HACKNITR_EXPERIENCE.organization}</span>
-                  <span className="p3r-entry-divider">•</span>
-                  <span className="p3r-entry-industry">{HACKNITR_EXPERIENCE.subOrganization}</span>
-                </div>
-
-                {/* Verified Flagship Metric Badge */}
-                <div className="p3r-verified-metric-bar">
-                  <span className="p3r-metric-number">6,200+</span>
-                  <span className="p3r-metric-desc">
-                    OFFICIALLY REPORTED REGISTRATIONS (SPECIFICALLY HACKNITR 7.0)
-                  </span>
-                </div>
-
-                <p className="p3r-entry-summary">{HACKNITR_EXPERIENCE.summary}</p>
-
-                {/* Scannable Responsibility Labels */}
-                <div className="p3r-keyword-strip">
-                  <span className="p3r-keyword-pill">Event Coordination</span>
-                  <span className="p3r-keyword-pill">Sponsor Outreach</span>
-                  <span className="p3r-keyword-pill">Partnership Communication</span>
-                  <span className="p3r-keyword-pill">Cross-Team Execution</span>
-                </div>
-              </div>
-
-              <div className="p3r-rail-right">
-                <div className="p3r-actions-btn-stack">
-                  {HACKNITR_EXPERIENCE.links.map((link) => (
-                    <a
-                      key={link.url}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p3r-exp-portal-btn pink"
-                      onClick={() => playSfx('confirm')}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <span>{link.label}</span>
-                      <ArchiveIcon name="arrow-up-right" size={14} />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Expandable Disclosure: Organising Record */}
-            <div className="p3r-disclosure-unit">
-              <button
-                type="button"
-                className="p3r-disclosure-btn"
-                onClick={() => toggleExpand('hacknitr-record')}
-                aria-expanded={Boolean(expanded['hacknitr-record'])}
-                aria-controls="hacknitr-record-content"
-              >
-                <span className="p3r-btn-arrow">
-                  <ArchiveIcon name={expanded['hacknitr-record'] ? 'chevron-up' : 'chevron-down'} size={14} />
-                </span>
-                <span>
-                  {expanded['hacknitr-record']
-                    ? 'Collapse organising record'
-                    : 'Expand organising record'}
-                </span>
-              </button>
-
-              {expanded['hacknitr-record'] && (
-                <div id="hacknitr-record-content" className="p3r-disclosure-drawer">
-                  <h4 className="p3r-drawer-subtitle">Organising Responsibilities &amp; Logistics</h4>
-                  <ul className="p3r-drawer-checklist">
-                    {HACKNITR_EXPERIENCE.responsibilities.map((item, idx) => (
-                      <li key={idx}>
-                        <span className="p3r-list-bullet" aria-hidden="true">
-                          <ArchiveIcon name="chevron-right" size={14} />
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="p3r-drawer-tags-wrap">
-                    {HACKNITR_EXPERIENCE.skillsAndPractices?.map((tag) => (
-                      <span key={tag} className="p3r-exp-pill-tag">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </article>
-        </section>
-
-        {/* ================================================================
-            4. SPONSORSHIP & PARTNERSHIPS — COMPACT ACTIVITY STRIP
-            Priority 3: Outreach & Resource Mobilization
-            ================================================================ */}
-        <section
-          id="sec-sponsorship"
-          className="p3r-exp-section-block"
-          aria-labelledby="heading-sponsorship"
-        >
-          <div className="p3r-section-marker">
-            <span className="p3r-sec-code">04 // CORPORATE ALLIANCES</span>
-            <span className="p3r-sec-badge">RESOURCE MOBILIZATION</span>
-          </div>
-
-          <article className="p3r-sponsorship-strip-card">
-            <div className="p3r-strip-top">
-              <div className="p3r-strip-info">
-                <span className="p3r-role-kicker">ACTIVITY // OUTREACH</span>
-                <h2 id="heading-sponsorship" className="p3r-entry-role compact">
-                  SPONSORSHIP &amp; PARTNERSHIPS
-                </h2>
-                <div className="p3r-entry-org-row">
-                  <span className="p3r-entry-org">{SPONSORSHIP_EXPERIENCE.organization}</span>
-                  <span className="p3r-entry-divider">•</span>
-                  <span className="p3r-entry-industry">{SPONSORSHIP_EXPERIENCE.subOrganization}</span>
-                </div>
-                <p className="p3r-entry-summary">{SPONSORSHIP_EXPERIENCE.summary}</p>
-              </div>
-
-              {/* Scannable Responsibility Labels */}
-              <div className="p3r-strip-labels">
-                <span className="p3r-keyword-pill">Market &amp; Tech Partner Research</span>
-                <span className="p3r-keyword-pill">Proposal &amp; Pitch Drafting</span>
-                <span className="p3r-keyword-pill">Corporate Outreach &amp; Calls</span>
-                <span className="p3r-keyword-pill">In-Kind Deliverable Coordination</span>
-              </div>
-            </div>
-
-            {/* Expandable Disclosure */}
-            <div className="p3r-disclosure-unit">
-              <button
-                type="button"
-                className="p3r-disclosure-btn"
-                onClick={() => toggleExpand('sponsorship-record')}
-                aria-expanded={Boolean(expanded['sponsorship-record'])}
-                aria-controls="sponsorship-record-content"
-              >
-                <span className="p3r-btn-arrow">
-                  <ArchiveIcon name={expanded['sponsorship-record'] ? 'chevron-up' : 'chevron-down'} size={14} />
-                </span>
-                <span>
-                  {expanded['sponsorship-record']
-                    ? 'Collapse partnership notes'
-                    : 'View partnership contributions'}
-                </span>
-              </button>
-
-              {expanded['sponsorship-record'] && (
-                <div id="sponsorship-record-content" className="p3r-disclosure-drawer">
-                  <h4 className="p3r-drawer-subtitle">Outreach Execution &amp; Partner Fulfillment</h4>
-                  <ul className="p3r-drawer-checklist">
-                    {SPONSORSHIP_EXPERIENCE.responsibilities.map((resp, i) => (
-                      <li key={i}>
-                        <span className="p3r-list-bullet" aria-hidden="true">
-                          <ArchiveIcon name="chevron-right" size={14} />
-                        </span>
-                        <span>{resp}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="p3r-drawer-tags-wrap">
-                    {SPONSORSHIP_EXPERIENCE.skillsAndPractices?.map((tag) => (
-                      <span key={tag} className="p3r-exp-pill-tag">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </article>
-        </section>
-
-        {/* ================================================================
-            5. SCIENTIFIC RESEARCH & CITIZEN SCIENCE — FIELD NOTES
-            Priority 4: Astrophysics & IASC Observational Campaign
-            Distinctive Cosmic-Blue Astrometric Atmosphere
-            ================================================================ */}
-        <section
-          id="sec-research"
-          className="p3r-exp-section-block cosmic-atmosphere"
-          aria-labelledby="heading-research"
-        >
-          <div className="p3r-section-marker cosmic">
-            <span className="p3r-sec-code">05 // SCIENTIFIC INQUIRY &amp; ASTRONOMY</span>
-            <span className="p3r-sec-badge cosmic">ASTROPHYSICAL FIELD NOTES</span>
-          </div>
-
-          <div className="p3r-science-editorial-grid">
-            {/* A. Astrophysics Independent Research */}
-            <article className="p3r-science-note-card">
-              <div className="p3r-science-card-head">
-                <span className="p3r-role-kicker cosmic">RESEARCH INQUIRY</span>
-                <h2 id="heading-research" className="p3r-entry-role science">
-                  ASTROPHYSICS
-                </h2>
-                <div className="p3r-entry-org-row">
-                  <span className="p3r-entry-org">INDEPENDENT STUDENT RESEARCHER</span>
-                  <span className="p3r-entry-divider">•</span>
-                  <span className="p3r-entry-industry">COMPUTATIONAL RADIO ASTRONOMY</span>
-                </div>
-                <p className="p3r-entry-summary">{ASTROPHYSICS_RESEARCH.summary}</p>
-              </div>
-
-              {/* Research Themes */}
-              <div className="p3r-science-themes">
-                <div className="p3r-theme-badge">
-                  <span className="p3r-theme-dot" />
-                  <span>Astronomical Radio Signals</span>
-                </div>
-                <div className="p3r-theme-badge">
-                  <span className="p3r-theme-dot" />
-                  <span>Time-Frequency Analysis</span>
-                </div>
-                <div className="p3r-theme-badge">
-                  <span className="p3r-theme-dot" />
-                  <span>Scientific Data Exploration</span>
-                </div>
-                <div className="p3r-theme-badge">
-                  <span className="p3r-theme-dot" />
-                  <span>Anomaly Detection</span>
-                </div>
-              </div>
-
-              {/* Canonical Project AETHON Cross-Link to EQUIP */}
-              <div className="p3r-aethon-portal-plate">
-                <div className="p3r-aethon-text-group">
-                  <span className="p3r-aethon-label">RELATED SCIENTIFIC SOFTWARE LOADOUT</span>
-                  <span className="p3r-aethon-title">PROJECT AETHON (ASTRONOMICAL TRANSIENT DETECTOR)</span>
-                </div>
-                <button
-                  type="button"
-                  className="p3r-exp-portal-btn cosmic"
-                  onClick={() => {
-                    playSfx('confirm');
-                    onNavigate('/resume');
-                  }}
-                  onMouseEnter={() => playSfx('hover')}
-                >
-                  <span>Explore Project AETHON</span>
-                  <ArchiveIcon name="arrow-up-right" size={14} />
-                </button>
-              </div>
-
-              {/* Expandable Field Notes */}
-              <div className="p3r-disclosure-unit">
-                <button
-                  type="button"
-                  className="p3r-disclosure-btn cosmic"
-                  onClick={() => toggleExpand('astrophysics-notes')}
-                  aria-expanded={Boolean(expanded['astrophysics-notes'])}
-                  aria-controls="astrophysics-notes-content"
-                >
-                  <span className="p3r-btn-arrow">
-                    <ArchiveIcon name={expanded['astrophysics-notes'] ? 'chevron-up' : 'chevron-down'} size={14} />
-                  </span>
-                  <span>
-                    {expanded['astrophysics-notes']
-                      ? 'Collapse astrophysics field notes'
-                      : 'View astrophysics field notes'}
-                  </span>
-                </button>
-
-                {expanded['astrophysics-notes'] && (
-                  <div id="astrophysics-notes-content" className="p3r-disclosure-drawer cosmic">
-                    <h4 className="p3r-drawer-subtitle">Research Methodologies &amp; Signal Pipelines</h4>
-                    <ul className="p3r-drawer-checklist">
-                      {ASTROPHYSICS_RESEARCH.responsibilities.map((item, idx) => (
-                        <li key={idx}>
-                          <span className="p3r-list-bullet cosmic" aria-hidden="true">
-                            <ArchiveIcon name="chevron-right" size={14} />
-                          </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="p3r-drawer-tags-wrap">
-                      {ASTROPHYSICS_RESEARCH.skillsAndPractices?.map((tag) => (
-                        <span key={tag} className="p3r-exp-pill-tag cosmic">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </article>
-
-            {/* B. IASC Asteroid Search Campaign */}
-            <article className="p3r-science-note-card iasc">
-              <div className="p3r-science-card-head">
-                <span className="p3r-role-kicker cosmic">CITIZEN SCIENCE</span>
-                <h2 className="p3r-entry-role science">
-                  ASTEROID SEARCH PARTICIPANT
-                </h2>
-                <div className="p3r-entry-org-row">
-                  <span className="p3r-entry-org">
-                    INTERNATIONAL ASTRONOMICAL SEARCH COLLABORATION
-                  </span>
-                  <span className="p3r-entry-divider">•</span>
-                  <span className="p3r-entry-industry">
-                    CITIZEN SCIENCE INITIATIVE FEATURED BY NASA SCIENCE
-                  </span>
-                </div>
-                <p className="p3r-entry-summary">{IASC_EXPERIENCE.summary}</p>
-              </div>
-
-              {/* Compact Process Steps */}
-              <div className="p3r-science-themes">
-                <div className="p3r-theme-badge">
-                  <span className="p3r-theme-dot" />
-                  <span>Telescope Image Sets</span>
-                </div>
-                <div className="p3r-theme-badge">
-                  <span className="p3r-theme-dot" />
-                  <span>Moving-Object Inspection</span>
-                </div>
-                <div className="p3r-theme-badge">
-                  <span className="p3r-theme-dot" />
-                  <span>Asteroid Candidate Analysis</span>
-                </div>
-                <div className="p3r-theme-badge">
-                  <span className="p3r-theme-dot" />
-                  <span>Campaign Participation</span>
-                </div>
-              </div>
-
-              {/* Direct Official Programme Links */}
-              <div className="p3r-iasc-portals-row">
-                {IASC_EXPERIENCE.links.map((link) => (
-                  <a
-                    key={link.url}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p3r-exp-portal-btn cosmic"
-                    onClick={() => playSfx('confirm')}
-                    onMouseEnter={() => playSfx('hover')}
-                  >
-                    <span>{link.label}</span>
-                    <ArchiveIcon name="arrow-up-right" size={14} />
-                  </a>
-                ))}
-              </div>
-
-              {/* Expandable Disclosure */}
-              <div className="p3r-disclosure-unit">
-                <button
-                  type="button"
-                  className="p3r-disclosure-btn cosmic"
-                  onClick={() => toggleExpand('iasc-notes')}
-                  aria-expanded={Boolean(expanded['iasc-notes'])}
-                  aria-controls="iasc-notes-content"
-                >
-                  <span className="p3r-btn-arrow">
-                    <ArchiveIcon name={expanded['iasc-notes'] ? 'chevron-up' : 'chevron-down'} size={14} />
-                  </span>
-                  <span>
-                    {expanded['iasc-notes']
-                      ? 'Collapse observational campaign notes'
-                      : 'View observational campaign notes'}
-                  </span>
-                </button>
-
-                {expanded['iasc-notes'] && (
-                  <div id="iasc-notes-content" className="p3r-disclosure-drawer cosmic">
-                    <h4 className="p3r-drawer-subtitle">Astrometrica Workflow &amp; MPC Reporting</h4>
-                    <ul className="p3r-drawer-checklist">
-                      {IASC_EXPERIENCE.responsibilities.map((item, idx) => (
-                        <li key={idx}>
-                          <span className="p3r-list-bullet cosmic" aria-hidden="true">
-                            <ArchiveIcon name="chevron-right" size={14} />
-                          </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="p3r-drawer-tags-wrap">
-                      {IASC_EXPERIENCE.skillsAndPractices?.map((tag) => (
-                        <span key={tag} className="p3r-exp-pill-tag cosmic">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </article>
-          </div>
-        </section>
-
-        {/* ================================================================
-            6. BEYOND ENGINEERING — CHESS
-            Priority 5: Compact Personal Pursuit Element
-            ================================================================ */}
-        <section
-          id="sec-beyond"
-          className="p3r-exp-section-block chess-closing"
-          aria-labelledby="heading-beyond"
-        >
-          <div className="p3r-section-marker">
-            <span className="p3r-sec-code">06 // COGNITIVE DISCIPLINES</span>
-            <span className="p3r-sec-badge">PERSONAL PURSUIT</span>
-          </div>
-
-          <article className="p3r-chess-compact-strip">
-            {/* Rating Metric Column */}
-            <div className="p3r-chess-rating-box">
-              <span className="p3r-chess-crown" aria-hidden="true">
-                <ArchiveIcon name="award" size={20} />
+          <SlashPanel idBase="exp" active={section}>
+            <article className="p3r-panel">
+              <span className="p3r-ghost" aria-hidden="true">
+                {String(SECTIONS.findIndex((s) => s.id === section) + 1).padStart(2, '0')}
               </span>
-              <span className="p3r-chess-val">~1350</span>
-              <span className="p3r-chess-label">Chess.com rating</span>
-            </div>
 
-            {/* Description & Strategic Insight */}
-            <div className="p3r-chess-text-box">
-              <span className="p3r-role-kicker">STRATEGIC CALCULATION</span>
-              <h2 id="heading-beyond" className="p3r-entry-role chess">
-                BEYOND ENGINEERING
-              </h2>
-              <p className="p3r-chess-subline">
-                A personal pursuit of strategic thinking, calculation and long-term decision making.
-              </p>
-              <blockquote className="p3r-chess-quote-line">
-                &ldquo;{CHESS_EXPERIENCE.supportingQuote}&rdquo;
-              </blockquote>
-              <p className="p3r-entry-summary">{CHESS_EXPERIENCE.summary}</p>
+              {section === 'industry' && (
+                <div className="p3r-stack p3r-cascade">
+                  <div className="p3r-exp-head">
+                    <h2 className="p3r-display">{HOARDSPACE_EXPERIENCE.role}</h2>
+                    <span className="p3r-chip p3r-chip--red"><span>FEATURED ENGAGEMENT</span></span>
+                    <p className="p3r-exp-org">
+                      {HOARDSPACE_EXPERIENCE.organization}
+                      <span>{HOARDSPACE_EXPERIENCE.subOrganization}, {HOARDSPACE_EXPERIENCE.location}</span>
+                    </p>
+                  </div>
+                  <p className="p3r-subhead">SPECIALISATION: {HOARDSPACE_EXPERIENCE.headline}</p>
+                  <p className="p3r-prose">{HOARDSPACE_EXPERIENCE.summary}</p>
+                  <Portals links={HOARDSPACE_EXPERIENCE.links} />
 
-              <div className="p3r-chess-tags">
-                {CHESS_EXPERIENCE.skillsAndPractices?.map((tag) => (
-                  <span key={tag} className="p3r-exp-pill-tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </article>
-        </section>
+                  <PlateTabs
+                    idBase="hoard"
+                    label="HoardSpace details"
+                    items={INDUSTRY_TABS}
+                    value={industryTab}
+                    onChange={setIndustryTab}
+                  />
+
+                  <SlashPanel idBase="hoard" active={industryTab} className="p3r-exp-detail">
+                    {industryTab === 'pipeline' && (
+                      <div className="p3r-stack">
+                        <h3 className="p3r-subhead">
+                          AUDIENCE ANALYTICS PIPELINE: CCTV OBSERVATIONS TO BUYER DOSSIER
+                        </h3>
+                        <PlateTabs
+                          idBase="stage"
+                          label="5-Stage Processing Pipeline"
+                          items={STAGE_TABS}
+                          value={stage.step}
+                          onChange={setStageStep}
+                          layout="chain"
+                        />
+                        <SlashPanel idBase="stage" active={stage.step}>
+                          <div className="p3r-exp-stage">
+                            <span className="p3r-exp-stage-num" aria-hidden="true">{stage.step}</span>
+                            <div className="p3r-block">
+                              <h4 className="p3r-exp-stage-title">{stage.title}: {stage.subtitle}</h4>
+                              <p className="p3r-prose">{stage.description}</p>
+                              <p className="p3r-exp-focus">
+                                CORE ENGINEERING FOCUS
+                                <span>{stage.techFocus}</span>
+                              </p>
+                            </div>
+                          </div>
+                        </SlashPanel>
+                      </div>
+                    )}
+
+                    {industryTab === 'domains' && (
+                      <div className="p3r-stack">
+                        <h3 className="p3r-subhead">CORE TECHNICAL CONTRIBUTION DOMAINS</h3>
+                        <ul className="p3r-exp-domains p3r-cascade">
+                          {DOMAINS.map(([title, text]) => (
+                            <li key={title} onMouseEnter={() => playSfx('hover')}>
+                              <h4>{title}</h4>
+                              <p>{text}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {industryTab === 'duties' && (
+                      <div className="p3r-stack">
+                        <h3 className="p3r-subhead">DETAILED TECHNICAL RESPONSIBILITIES &amp; SKILLS</h3>
+                        <Ticks items={HOARDSPACE_EXPERIENCE.responsibilities} />
+                        <Chips items={HOARDSPACE_EXPERIENCE.skillsAndPractices} />
+                      </div>
+                    )}
+
+                    {industryTab === 'privacy' && (
+                      <div className="p3r-stack">
+                        <h3 className="p3r-subhead">ARCHITECTURE &amp; PRIVACY SAFEGUARDS</h3>
+                        <Ticks items={HOARDSPACE_EXPERIENCE.privacySafeguards} />
+                      </div>
+                    )}
+                  </SlashPanel>
+                </div>
+              )}
+
+              {section === 'opensource' && (
+                <RoleRecord
+                  title={GSSOC_EXPERIENCE.role}
+                  org={GSSOC_EXPERIENCE.organization}
+                  orgSub={GSSOC_EXPERIENCE.subOrganization}
+                  summary={GSSOC_EXPERIENCE.summary}
+                  keywords={['Codebase Exploration', 'Issue Investigation', 'Bug Fixes & Feature Work', 'Pull-Request Collaboration']}
+                  recordTitle="COLLABORATIVE CONTRIBUTIONS & PRACTICES"
+                  duties={GSSOC_EXPERIENCE.responsibilities}
+                  skills={GSSOC_EXPERIENCE.skillsAndPractices}
+                >
+                  <Portals links={GSSOC_EXPERIENCE.links} />
+                </RoleRecord>
+              )}
+
+              {section === 'leadership' && (
+                <RoleRecord
+                  title={HACKNITR_EXPERIENCE.role}
+                  badge="FLAGSHIP HACKATHON"
+                  org={HACKNITR_EXPERIENCE.organization}
+                  orgSub={HACKNITR_EXPERIENCE.subOrganization}
+                  lead={
+                    <p className="p3r-exp-metric">
+                      <span className="p3r-exp-metric-num"><CountUp value={6200} />+</span>
+                      <span>Officially reported registrations (specifically HackNITR 7.0)</span>
+                    </p>
+                  }
+                  summary={HACKNITR_EXPERIENCE.summary}
+                  keywords={['Event Coordination', 'Sponsor Outreach', 'Partnership Communication', 'Cross-Team Execution']}
+                  recordTitle="ORGANISING RESPONSIBILITIES & LOGISTICS"
+                  duties={HACKNITR_EXPERIENCE.responsibilities}
+                  skills={HACKNITR_EXPERIENCE.skillsAndPractices}
+                >
+                  <Portals links={HACKNITR_EXPERIENCE.links} />
+                </RoleRecord>
+              )}
+
+              {section === 'sponsorship' && (
+                <RoleRecord
+                  title="SPONSORSHIP & PARTNERSHIPS"
+                  org={SPONSORSHIP_EXPERIENCE.organization}
+                  orgSub={SPONSORSHIP_EXPERIENCE.subOrganization}
+                  summary={SPONSORSHIP_EXPERIENCE.summary}
+                  keywords={['Market & Tech Partner Research', 'Proposal & Pitch Drafting', 'Corporate Outreach & Calls', 'In-Kind Deliverable Coordination']}
+                  recordTitle="OUTREACH EXECUTION & PARTNER FULFILLMENT"
+                  duties={SPONSORSHIP_EXPERIENCE.responsibilities}
+                  skills={SPONSORSHIP_EXPERIENCE.skillsAndPractices}
+                />
+              )}
+
+              {section === 'research' && (
+                <div className="p3r-stack">
+                  <PlateTabs
+                    idBase="research"
+                    label="Research records"
+                    items={RESEARCH_TABS}
+                    value={researchTab}
+                    onChange={setResearchTab}
+                  />
+                  <SlashPanel idBase="research" active={researchTab}>
+                    {researchTab === 'astrophysics' ? (
+                      <RoleRecord
+                        title="ASTROPHYSICS"
+                        org="Independent Student Researcher"
+                        orgSub="Computational Radio Astronomy"
+                        summary={ASTROPHYSICS_RESEARCH.summary}
+                        keywords={['Astronomical Radio Signals', 'Time-Frequency Analysis', 'Scientific Data Exploration', 'Anomaly Detection']}
+                        recordTitle="RESEARCH METHODOLOGIES & SIGNAL PIPELINES"
+                        duties={ASTROPHYSICS_RESEARCH.responsibilities}
+                        skills={ASTROPHYSICS_RESEARCH.skillsAndPractices}
+                      >
+                        <div className="p3r-exp-aethon">
+                          <p>
+                            PROJECT AETHON (ASTRONOMICAL TRANSIENT DETECTOR)
+                            <span>Related scientific software loadout</span>
+                          </p>
+                          <button
+                            type="button"
+                            className="p3r-act"
+                            onClick={() => {
+                              playSfx('confirm');
+                              onNavigate('/resume');
+                            }}
+                            onMouseEnter={() => playSfx('hover')}
+                          >
+                            <span>
+                              EXPLORE PROJECT AETHON
+                              <ArchiveIcon name="arrow-up-right" size={16} />
+                            </span>
+                          </button>
+                        </div>
+                      </RoleRecord>
+                    ) : (
+                      <RoleRecord
+                        title="ASTEROID SEARCH PARTICIPANT"
+                        org="International Astronomical Search Collaboration"
+                        orgSub="Citizen Science Initiative Featured by NASA Science"
+                        summary={IASC_EXPERIENCE.summary}
+                        keywords={['Telescope Image Sets', 'Moving-Object Inspection', 'Asteroid Candidate Analysis', 'Campaign Participation']}
+                        recordTitle="ASTROMETRICA WORKFLOW & MPC REPORTING"
+                        duties={IASC_EXPERIENCE.responsibilities}
+                        skills={IASC_EXPERIENCE.skillsAndPractices}
+                      >
+                        <Portals links={IASC_EXPERIENCE.links} />
+                      </RoleRecord>
+                    )}
+                  </SlashPanel>
+                </div>
+              )}
+
+              {section === 'beyond' && (
+                <div className="p3r-exp-chess">
+                  <div className="p3r-exp-board" data-tilt>
+                    <span className="p3r-exp-rating">~<CountUp value={1350} /></span>
+                    <span className="p3r-exp-rating-label">Chess.com rating</span>
+                  </div>
+                  <div className="p3r-stack p3r-cascade">
+                    <h2 className="p3r-display">BEYOND ENGINEERING</h2>
+                    <p className="p3r-subhead">
+                      A personal pursuit of strategic thinking, calculation and long-term decision making.
+                    </p>
+                    <blockquote className="p3r-exp-quote">
+                      &ldquo;{CHESS_EXPERIENCE.supportingQuote}&rdquo;
+                    </blockquote>
+                    <p className="p3r-prose">{CHESS_EXPERIENCE.summary}</p>
+                    <Chips items={CHESS_EXPERIENCE.skillsAndPractices} />
+                  </div>
+                </div>
+              )}
+            </article>
+          </SlashPanel>
+        </div>
       </div>
     </InternalPageLayout>
   );

@@ -4,6 +4,7 @@ import {
   type ArchitectureNode,
 } from '../../data/projectsData';
 import { useAudioContext } from '../../hooks/useAudioContext';
+import { ArchiveIcon } from '../shared/ArchiveIcons';
 
 /**
  * Interactive system-diagram inspector for QUEST dossiers.
@@ -12,7 +13,7 @@ import { useAudioContext } from '../../hooks/useAudioContext';
  * distinguishing IMPLEMENTED components from PLANNED target-spec blocks.
  */
 
-const NODE_W = 170;
+const NODE_W = 206;
 const NODE_H = 64;
 
 interface ArchitectureExplorerProps {
@@ -56,6 +57,11 @@ export const ArchitectureExplorer: FC<ArchitectureExplorerProps> = ({ diagram, s
   const incoming = diagram.edges.filter(e => e.to === selectedId);
   const outgoing = diagram.edges.filter(e => e.from === selectedId);
 
+  // Frame the nodes only; the 1000x520 canvas leaves an empty band around them
+  const ys = diagram.nodes.map((n) => n.y);
+  const top = Math.min(...ys) - NODE_H;
+  const bottom = Math.max(...ys) + NODE_H;
+
   const handleActivate = (id: string, silent = false) => {
     if (!silent) playSfx('select');
     setSelectedId(current => (current === id ? current : id));
@@ -81,18 +87,18 @@ export const ArchitectureExplorer: FC<ArchitectureExplorerProps> = ({ diagram, s
   return (
     <div className="p3r-arch-explorer">
       <div className="p3r-arch-heading-row">
-        <h4 className="p3r-dossier-heading">SYSTEM ARCHITECTURE // {diagram.title}</h4>
+        <h3 className="p3r-subhead">SYSTEM ARCHITECTURE: {diagram.title}</h3>
         <div className="p3r-arch-legend" aria-hidden="true">
           <span className="p3r-arch-legend-item legend-implemented">IMPLEMENTED</span>
           <span className="p3r-arch-legend-item legend-planned">PLANNED / TARGET SPEC</span>
         </div>
       </div>
 
-      {/* Horizontal scroll wrapper keeps the 1000x520 diagram readable on phones */}
+      {/* Horizontal scroll wrapper keeps the diagram readable on phones */}
       <div className="p3r-arch-scroll" role="group" aria-label={`${systemName} system diagram — inspectable components`}>
         <svg
           className="p3r-arch-svg"
-          viewBox="0 0 1000 520"
+          viewBox={`0 ${top} 1000 ${bottom - top}`}
           role="presentation"
           focusable="false"
         >
@@ -173,7 +179,7 @@ export const ArchitectureExplorer: FC<ArchitectureExplorerProps> = ({ diagram, s
                   y={-NODE_H / 2}
                   width={NODE_W}
                   height={NODE_H}
-                  rx={2}
+                  transform="skewX(-12)"
                 />
                 <text className="p3r-arch-node-label" y={-4} textAnchor="middle">
                   {node.label}
@@ -183,7 +189,7 @@ export const ArchitectureExplorer: FC<ArchitectureExplorerProps> = ({ diagram, s
                   y={16}
                   textAnchor="middle"
                 >
-                  {node.status === 'PLANNED' ? '◈ PLANNED' : '◆ IMPLEMENTED'}
+                  {node.status === 'PLANNED' ? 'PLANNED' : 'IMPLEMENTED'}
                 </text>
               </g>
             );
@@ -192,7 +198,7 @@ export const ArchitectureExplorer: FC<ArchitectureExplorerProps> = ({ diagram, s
       </div>
 
       {/* Component Inspection Panel */}
-      <div className="p3r-arch-detail" aria-live="polite">
+      <div key={selectedId ?? 'none'} className="p3r-arch-detail p3r-cascade" aria-live="polite">
         {!selected ? (
           <p className="p3r-arch-detail-empty">
             SELECT A COMPONENT IN THE DIAGRAM TO INSPECT ITS ENGINEERING SPECIFICATION.
@@ -236,9 +242,9 @@ export const ArchitectureExplorer: FC<ArchitectureExplorerProps> = ({ diagram, s
 
             <div className="p3r-arch-detail-row">
               <span className="p3r-arch-detail-subhead">TECHNOLOGIES</span>
-              <div className="p3r-mission-tags-row">
-                {selected.tech.map((t, idx) => (
-                  <span key={idx} className="p3r-mission-tag">{t}</span>
+              <div className="p3r-chips">
+                {selected.tech.map((t) => (
+                  <span key={t} className="p3r-chip"><span>{t}</span></span>
                 ))}
               </div>
             </div>
@@ -256,7 +262,8 @@ export const ArchitectureExplorer: FC<ArchitectureExplorerProps> = ({ diagram, s
                         className="p3r-arch-connection-chip connection-in"
                         onClick={() => handleActivate(edge.from)}
                       >
-                        ◀ {from.label}
+                        <ArchiveIcon name="chevron-left" size={12} />
+                        {from.label}
                       </button>
                     ) : null;
                   })}
@@ -269,7 +276,8 @@ export const ArchitectureExplorer: FC<ArchitectureExplorerProps> = ({ diagram, s
                         className="p3r-arch-connection-chip connection-out"
                         onClick={() => handleActivate(edge.to)}
                       >
-                        {to.label} ▶
+                        {to.label}
+                        <ArchiveIcon name="chevron-right" size={12} />
                       </button>
                     ) : null;
                   })}

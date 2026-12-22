@@ -1,6 +1,9 @@
-import { useState, useEffect, useCallback, type FC } from 'react';
+import { useState, useEffect, type CSSProperties, type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
 import { ArchiveIcon } from '../components/shared/ArchiveIcons';
+import { CountUp } from '../components/shared/CountUp';
+import { PlateTabs, type PlateTab } from '../components/shared/PlateTabs';
+import { SlashPanel } from '../components/shared/SlashPanel';
 import {
   CHARACTER_ATTRIBUTES,
   type CharacterAttribute,
@@ -165,6 +168,23 @@ interface StatsPageProps {
   onBackToMenu: () => void;
 }
 
+const VIEW_TABS: readonly PlateTab<StatsTab>[] = [
+  { id: 'TELEMETRY', label: 'TELEMETRY & GITHUB STATUS' },
+  { id: 'CALENDAR', label: 'DEVELOPMENT CALENDAR' },
+];
+
+const FOCUS_TABS: PlateTab<string>[] = CHARACTER_ATTRIBUTES.map((attr) => ({
+  id: attr.id,
+  label: attr.name,
+}));
+
+const YEAR_TABS: PlateTab<string>[] = [
+  { id: 'ALL', label: 'ALL TIME' },
+  ...CALENDAR_YEARS.map((yr) => ({ id: String(yr), label: String(yr) })),
+];
+
+const kilobytes = (bytes?: number) => (bytes ? ` (${Math.round(bytes / 1024)} KB)` : '');
+
 export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
   const { playSfx } = useAudioContext();
   const [activeTab, setActiveTab] = useState<StatsTab>('TELEMETRY');
@@ -173,7 +193,7 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
   const [selectedFocus, setSelectedFocus] = useState<CharacterAttribute>(CHARACTER_ATTRIBUTES[0]);
 
   // Calendar State
-  const [selectedYear, setSelectedYear] = useState<number | 'ALL'>('ALL');
+  const [selectedYear, setSelectedYear] = useState('ALL');
   const [selectedMilestone, setSelectedMilestone] = useState<CalendarMilestone | null>(CALENDAR_MILESTONES[0]);
 
   // GitHub Live Telemetry State
@@ -318,18 +338,10 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
     };
   }, []);
 
-  const handleTabChange = useCallback(
-    (tab: StatsTab) => {
-      playSfx('select');
-      setActiveTab(tab);
-    },
-    [playSfx]
-  );
-
   const filteredMilestones =
     selectedYear === 'ALL'
       ? CALENDAR_MILESTONES
-      : CALENDAR_MILESTONES.filter((m) => m.year === selectedYear);
+      : CALENDAR_MILESTONES.filter((m) => String(m.year) === selectedYear);
 
   return (
     <InternalPageLayout
@@ -339,31 +351,16 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
       currentRoute="/stats"
       onNavigate={onNavigate}
       onBackToMenu={onBackToMenu}
-      customHint="INSPECT LIVE REPOSITORY METRICS & DEVELOPMENT CHRONICLES"
     >
       <div className="p3r-stats-screen">
-        {/* Navigation Mode Switcher */}
         <div className="p3r-stats-toolbar">
-          <div className="p3r-stats-tabs" role="tablist">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'TELEMETRY'}
-              className={`p3r-stats-tab-btn ${activeTab === 'TELEMETRY' ? 'active' : ''}`}
-              onClick={() => handleTabChange('TELEMETRY')}
-            >
-              <span>Telemetry &amp; GitHub Status</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'CALENDAR'}
-              className={`p3r-stats-tab-btn ${activeTab === 'CALENDAR' ? 'active' : ''}`}
-              onClick={() => handleTabChange('CALENDAR')}
-            >
-              <span>Development Calendar</span>
-            </button>
-          </div>
+          <PlateTabs
+            idBase="stats"
+            label="Stats view"
+            items={VIEW_TABS}
+            value={activeTab}
+            onChange={setActiveTab}
+          />
 
           {/* Data Authenticity / Integrity Status Pill */}
           <div className="p3r-telemetry-badge-box">
@@ -387,253 +384,213 @@ export const StatsPage: FC<StatsPageProps> = ({ onNavigate, onBackToMenu }) => {
           </div>
         </div>
 
-        {/* ================================================================
-            VIEW 1: TELEMETRY & GITHUB STATUS
-            ================================================================ */}
-        {activeTab === 'TELEMETRY' && (
-          <div className="p3r-telemetry-view">
-            {/* Top Stat Numerals Bar */}
-            <div className="p3r-metric-numerals-strip">
-              <div className="p3r-numeral-plate">
-                <span className="p3r-numeral-tag">Public Repositories</span>
-                <span className="p3r-numeral-val">{stats.publicRepos}</span>
-                <span className="p3r-numeral-sub">GitHub account total</span>
-              </div>
-              <div className="p3r-numeral-plate">
-                <span className="p3r-numeral-tag">Community Network</span>
-                <span className="p3r-numeral-val">
-                  {stats.followers}
-                  <span className="p3r-numeral-inline-sub"> / {stats.following}</span>
-                </span>
-                <span className="p3r-numeral-sub">Followers · Following</span>
-              </div>
-              <div className="p3r-numeral-plate">
-                <span className="p3r-numeral-tag">Stars Collected</span>
-                <span className="p3r-numeral-val">{stats.starsCount}</span>
-                <span className="p3r-numeral-sub">Across public repos</span>
-              </div>
-              <div className="p3r-numeral-plate">
-                <span className="p3r-numeral-tag">Total Forks</span>
-                <span className="p3r-numeral-val">{stats.forksCount}</span>
-                <span className="p3r-numeral-sub">Community forks</span>
-              </div>
-            </div>
+        <SlashPanel idBase="stats" active={activeTab}>
+          {activeTab === 'TELEMETRY' && (
+            <div className="p3r-telemetry">
+              <dl className="p3r-nums p3r-cascade">
+                <div className="p3r-num">
+                  <dt>Public Repositories</dt>
+                  <dd><CountUp value={stats.publicRepos} /></dd>
+                  <dd className="p3r-num-sub">GitHub account total</dd>
+                </div>
+                <div className="p3r-num">
+                  <dt>Community Network</dt>
+                  <dd>
+                    <CountUp value={stats.followers} />
+                    <small> / {stats.following}</small>
+                  </dd>
+                  <dd className="p3r-num-sub">Followers · Following</dd>
+                </div>
+                <div className="p3r-num">
+                  <dt>Stars Collected</dt>
+                  <dd><CountUp value={stats.starsCount} /></dd>
+                  <dd className="p3r-num-sub">Across public repos</dd>
+                </div>
+                <div className="p3r-num">
+                  <dt>Total Forks</dt>
+                  <dd><CountUp value={stats.forksCount} /></dd>
+                  <dd className="p3r-num-sub">Community forks</dd>
+                </div>
+              </dl>
 
-            {/* Language Distribution Bar */}
-            <div className="p3r-lang-distribution-plate">
-              <div className="p3r-lang-head">
-                <span className="p3r-lang-label">Language Distribution</span>
-                <span className="p3r-lang-meta">Calculated from repository codebase byte counts</span>
-              </div>
+              <section className="p3r-lang" aria-labelledby="lang-heading">
+                <div className="p3r-stats-head">
+                  <h2 className="p3r-display" id="lang-heading">LANGUAGE DISTRIBUTION</h2>
+                  <span>Calculated from repository codebase byte counts</span>
+                </div>
+                <div className="p3r-lang-track" aria-hidden="true">
+                  {stats.languages.map((lang, idx) => (
+                    <span
+                      key={lang.name}
+                      className={`p3r-lang-seg seg-${idx}`}
+                      style={{ '--pct': `${lang.percentage}%`, '--i': idx } as CSSProperties}
+                      title={`${lang.name}: ${lang.percentage}%${kilobytes(lang.byteCount)}`}
+                    />
+                  ))}
+                </div>
+                <ul className="p3r-lang-legend">
+                  {stats.languages.map((lang, idx) => (
+                    <li key={lang.name}>
+                      <span className={`p3r-lang-key seg-${idx}`} aria-hidden="true" />
+                      <span className="p3r-lang-pct">{lang.percentage}%</span>
+                      <span>{lang.name}{kilobytes(lang.byteCount)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
 
-              <div className="p3r-lang-bar-track">
-                {stats.languages.map((lang, idx) => (
-                  <div
-                    key={lang.name}
-                    className={`p3r-lang-bar-segment seg-${idx % 4}`}
-                    style={{ width: `${lang.percentage}%` }}
-                    title={`${lang.name}: ${lang.percentage}%${lang.byteCount ? ` (${Math.round(lang.byteCount / 1024)} KB)` : ''}`}
+              <section className="p3r-stats-block" aria-labelledby="focus-heading">
+                <div className="p3r-stats-head">
+                  <h2 className="p3r-display" id="focus-heading">TECHNICAL DOMAIN FOCUS</h2>
+                  <span>Evidence-backed competencies</span>
+                </div>
+                <div className="p3r-split">
+                  <PlateTabs
+                    idBase="focus"
+                    label="Technical domains"
+                    items={FOCUS_TABS}
+                    value={selectedFocus.id}
+                    onChange={(id) => setSelectedFocus(CHARACTER_ATTRIBUTES.find((a) => a.id === id)!)}
+                    layout="stack"
                   />
-                ))}
-              </div>
+                  <SlashPanel idBase="focus" active={selectedFocus.id}>
+                    <article className="p3r-panel">
+                      <div className="p3r-stack p3r-cascade">
+                        <h3 className="p3r-display">{selectedFocus.name}</h3>
+                        <div className="p3r-chips">
+                          <span className="p3r-chip p3r-chip--snow"><span>{selectedFocus.category.replace('_', ' ')}</span></span>
+                          <span className="p3r-chip"><span>{selectedFocus.experienceLabel}</span></span>
+                        </div>
+                        <p className="p3r-prose">{selectedFocus.evidenceSummary}</p>
+                        <div className="p3r-block">
+                          <h4 className="p3r-subhead">CORE SKILLS IN PRACTICE</h4>
+                          <ul className="p3r-chips">
+                            {selectedFocus.supportingSkills.map((sk) => (
+                              <li key={sk} className="p3r-chip"><span>{sk}</span></li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="p3r-block">
+                          <h4 className="p3r-subhead">CORRESPONDING REAL-WORLD EVIDENCE</h4>
+                          <ul className="p3r-ticks">
+                            {selectedFocus.relevantProjects.map((proj) => (
+                              <li key={proj.name}>
+                                <b>{proj.name} ({proj.role})</b>
+                                <br />
+                                {proj.evidence}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </article>
+                  </SlashPanel>
+                </div>
+              </section>
 
-              <div className="p3r-lang-legend-row">
-                {stats.languages.map((lang, idx) => (
-                  <div key={lang.name} className="p3r-lang-legend-item">
-                    <span className={`p3r-lang-legend-dot seg-${idx % 4}`} />
-                    <span className="p3r-lang-name">{lang.name}</span>
-                    <span className="p3r-lang-pct">
-                      {lang.percentage}%
-                      {lang.byteCount ? ` (${Math.round(lang.byteCount / 1024)} KB)` : ''}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Asymmetrical Lower Spread: Recent Repositories + Technical Focus Areas */}
-            <div className="p3r-telemetry-lower-grid">
-              {/* Repositories Activity Index */}
-              <section className="p3r-repos-column">
-                <div className="p3r-section-header-row">
-                  <h3 className="p3r-sec-title">Recent Repositories</h3>
+              <section className="p3r-stats-block" aria-labelledby="repos-heading">
+                <div className="p3r-stats-head">
+                  <h2 className="p3r-display" id="repos-heading">RECENT REPOSITORIES</h2>
                   <a
                     href="https://github.com/pritesh-4"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p3r-gh-profile-link"
+                    className="p3r-act p3r-act--quiet"
                   >
-                    <span>View all on GitHub</span>
-                    <ArchiveIcon name="arrow-up-right" size={14} />
+                    <span>
+                      VIEW ALL ON GITHUB
+                      <ArchiveIcon name="arrow-up-right" size={16} />
+                    </span>
                   </a>
                 </div>
-
-                <div className="p3r-repos-list">
+                <div className="p3r-repos">
                   {stats.repos.slice(0, 6).map((repo) => (
                     <a
                       key={repo.id}
                       href={repo.html_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p3r-repo-item-card"
+                      className="p3r-repo"
                       onMouseEnter={() => playSfx('hover')}
                     >
-                      <div className="p3r-repo-card-head">
-                        <span className="p3r-repo-name">{repo.name}</span>
-                        {repo.language && (
-                          <span className="p3r-repo-lang-tag">{repo.language}</span>
-                        )}
-                      </div>
-                      <p className="p3r-repo-desc">
+                      <span className="p3r-repo-name">{repo.name}</span>
+                      <span className="p3r-repo-desc">
                         {repo.description || 'Public software engineering repository.'}
-                      </p>
-                      <div className="p3r-repo-meta">
-                        <span className="p3r-repo-meta-item">
+                      </span>
+                      <span className="p3r-repo-meta">
+                        {repo.language && <b>{repo.language}</b>}
+                        <span>
                           <ArchiveIcon name="star" size={14} />
-                          <span>{repo.stargazers_count}</span>
+                          <span className="sr-only">Stars: </span>
+                          {repo.stargazers_count}
                         </span>
-                        <span className="p3r-repo-meta-item">
+                        <span>
                           <ArchiveIcon name="fork" size={14} />
-                          <span>{repo.forks_count}</span>
+                          <span className="sr-only">Forks: </span>
+                          {repo.forks_count}
                         </span>
                         <span>Updated {repo.updated_at.slice(0, 10)}</span>
-                      </div>
+                      </span>
                     </a>
                   ))}
                 </div>
               </section>
+            </div>
+          )}
 
-              {/* Technical Domain Focus Areas (Evidence-based, no fake S-rank) */}
-              <aside className="p3r-focus-column">
-                <div className="p3r-section-header-row">
-                  <h3 className="p3r-sec-title">Technical Domain Focus</h3>
-                  <span className="p3r-sec-sub">Evidence-backed competencies</span>
-                </div>
+          {activeTab === 'CALENDAR' && (
+            <div className="p3r-cal">
+              <PlateTabs
+                idBase="year"
+                label="Year filter"
+                items={YEAR_TABS}
+                value={selectedYear}
+                onChange={setSelectedYear}
+              />
 
-                <div className="p3r-focus-tabs-row">
-                  {CHARACTER_ATTRIBUTES.map((attr) => (
+              <div className="p3r-cal-grid" id="year-panel" role="tabpanel" aria-labelledby={`year-tab-${selectedYear}`}>
+                <div key={selectedYear} className="p3r-cal-list p3r-cascade">
+                  {filteredMilestones.map((m) => (
                     <button
-                      key={attr.id}
+                      key={m.id}
                       type="button"
-                      className={`p3r-focus-tab ${selectedFocus.id === attr.id ? 'active' : ''}`}
+                      aria-pressed={selectedMilestone?.id === m.id}
+                      className={`p3r-cal-card ${selectedMilestone?.id === m.id ? 'is-active' : ''}`}
                       onClick={() => {
                         playSfx('select');
-                        setSelectedFocus(attr);
+                        setSelectedMilestone(m);
                       }}
                       onMouseEnter={() => playSfx('hover')}
                     >
-                      <span>{attr.name}</span>
+                      <span className="p3r-cal-date">{m.date}</span>
+                      <span className="p3r-cal-title">{m.title}</span>
+                      <span className="p3r-cal-cat">{m.categoryLabel || m.category}</span>
                     </button>
                   ))}
                 </div>
 
-                <div className="p3r-focus-detail-plate">
-                  <div className="p3r-focus-head">
-                    <span className="p3r-focus-cat">{selectedFocus.category}</span>
-                    <h4 className="p3r-focus-title">{selectedFocus.name}</h4>
-                    <span className="p3r-focus-exp">{selectedFocus.experienceLabel}</span>
-                  </div>
-
-                  <p className="p3r-focus-summary">{selectedFocus.evidenceSummary}</p>
-
-                  <div className="p3r-focus-section">
-                    <span className="p3r-focus-label">CORE SKILLS IN PRACTICE:</span>
-                    <div className="p3r-focus-skills-wrap">
-                      {selectedFocus.supportingSkills.map((sk, idx) => (
-                        <span key={idx} className="p3r-focus-skill-tag">
-                          {sk}
-                        </span>
-                      ))}
+                {selectedMilestone && (
+                  <aside key={selectedMilestone.id} className="p3r-panel p3r-cal-sheet" aria-live="polite">
+                    <div className="p3r-stack p3r-cascade">
+                      <span className="p3r-cal-sheet-date">{selectedMilestone.displayDate}</span>
+                      <h2 className="p3r-display">{selectedMilestone.title}</h2>
+                      <div className="p3r-chips">
+                        <span className="p3r-chip p3r-chip--snow"><span>{selectedMilestone.categoryLabel}</span></span>
+                        {selectedMilestone.relatedProject && (
+                          <span className="p3r-chip"><span>PROJECT: {selectedMilestone.relatedProject}</span></span>
+                        )}
+                      </div>
+                      <p className="p3r-prose">{selectedMilestone.summary}</p>
+                      {selectedMilestone.technicalDetails && (
+                        <p className="p3r-prose p3r-cal-details">{selectedMilestone.technicalDetails}</p>
+                      )}
                     </div>
-                  </div>
-
-                  <div className="p3r-focus-section">
-                    <span className="p3r-focus-label">CORRESPONDING REAL-WORLD EVIDENCE:</span>
-                    <div className="p3r-focus-evidence-list">
-                      {selectedFocus.relevantProjects.map((proj, pIdx) => (
-                        <div key={pIdx} className="p3r-focus-evidence-item">
-                          <span className="p3r-evidence-proj-name">{proj.name} ({proj.role})</span>
-                          <span className="p3r-evidence-text">{proj.evidence}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </aside>
-            </div>
-          </div>
-        )}
-
-        {/* ================================================================
-            VIEW 2: DEVELOPMENT CALENDAR
-            ================================================================ */}
-        {activeTab === 'CALENDAR' && (
-          <div className="p3r-calendar-view">
-            <div className="p3r-cal-filter-bar">
-              <span className="p3r-cal-filter-label">YEAR FILTER:</span>
-              <button
-                type="button"
-                className={`p3r-cal-year-btn ${selectedYear === 'ALL' ? 'active' : ''}`}
-                onClick={() => setSelectedYear('ALL')}
-              >
-                <span>ALL TIME</span>
-              </button>
-              {CALENDAR_YEARS.map((yr) => (
-                <button
-                  key={yr}
-                  type="button"
-                  className={`p3r-cal-year-btn ${selectedYear === yr ? 'active' : ''}`}
-                  onClick={() => setSelectedYear(yr)}
-                >
-                  <span>{yr}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="p3r-cal-grid">
-              <div className="p3r-cal-milestones-list">
-                {filteredMilestones.map((m) => (
-                  <div
-                    key={m.id}
-                    className={`p3r-cal-milestone-card ${selectedMilestone?.id === m.id ? 'selected' : ''}`}
-                    onClick={() => {
-                      playSfx('select');
-                      setSelectedMilestone(m);
-                    }}
-                    onMouseEnter={() => playSfx('hover')}
-                  >
-                    <div className="p3r-cal-card-head">
-                      <span className="p3r-cal-date">{m.displayDate || m.date}</span>
-                      <span className="p3r-cal-cat">{m.categoryLabel || m.category}</span>
-                    </div>
-                    <h4 className="p3r-cal-card-title">{m.title}</h4>
-                    <p className="p3r-cal-card-desc">{m.summary.slice(0, 90)}...</p>
-                  </div>
-                ))}
+                  </aside>
+                )}
               </div>
-
-              {selectedMilestone && (
-                <aside className="p3r-cal-inspector">
-                  <div className="p3r-cal-inspector-head">
-                    <span className="p3r-cal-inspector-date">{selectedMilestone.displayDate} // {selectedMilestone.categoryLabel}</span>
-                    <h3 className="p3r-cal-inspector-title">{selectedMilestone.title}</h3>
-                  </div>
-                  <p className="p3r-cal-inspector-text">{selectedMilestone.summary}</p>
-                  {selectedMilestone.technicalDetails && (
-                    <p className="p3r-cal-inspector-details">{selectedMilestone.technicalDetails}</p>
-                  )}
-                  {selectedMilestone.relatedProject && (
-                    <div className="p3r-cal-tags-row">
-                      <span className="p3r-cal-tag">
-                        PROJECT: {selectedMilestone.relatedProject}
-                      </span>
-                    </div>
-                  )}
-                </aside>
-              )}
             </div>
-          </div>
-        )}
+          )}
+        </SlashPanel>
       </div>
     </InternalPageLayout>
   );

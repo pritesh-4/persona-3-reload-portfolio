@@ -29,7 +29,6 @@ export const NotFoundPage: FC<NotFoundPageProps> = ({ onNavigate, onBackToMenu }
       currentRoute="/404"
       onNavigate={onNavigate}
       onBackToMenu={onBackToMenu}
-      customHint="INVALID ROUTE DETECTED. RETURN TO HUB VIA ESC"
     >
       <div
         style={{
@@ -46,28 +45,13 @@ export const NotFoundPage: FC<NotFoundPageProps> = ({ onNavigate, onBackToMenu }
           style={{
             background: '#0F1722',
             border: '1px solid rgba(222, 232, 242, 0.14)',
-            borderLeft: '4px solid var(--p3r-red)',
             borderRadius: '4px',
             padding: '32px 40px',
             maxWidth: '640px',
           }}
         >
           <div>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                fontFamily: 'var(--font-ui)',
-                fontSize: '0.95rem',
-                letterSpacing: '0.08em',
-                color: 'var(--p3r-red)',
-              }}
-            >
-              <ArchiveIcon name="alert" size={16} />
-              <span>Route anomaly</span>
-            </span>
-            <h1
+            <h2
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: '3.5rem',
@@ -77,7 +61,7 @@ export const NotFoundPage: FC<NotFoundPageProps> = ({ onNavigate, onBackToMenu }
               }}
             >
               SECTOR NOT FOUND
-            </h1>
+            </h2>
             <p
               style={{
                 fontSize: '0.95rem',
@@ -86,7 +70,7 @@ export const NotFoundPage: FC<NotFoundPageProps> = ({ onNavigate, onBackToMenu }
                 marginBottom: '24px',
               }}
             >
-              The requested navigation coordinate does not exist or has been warped by Tartarus shadows.
+              There is no page at this address. The menu has every section.
             </p>
             <button
               type="button"
@@ -97,7 +81,7 @@ export const NotFoundPage: FC<NotFoundPageProps> = ({ onNavigate, onBackToMenu }
                 onBackToMenu();
               }}
             >
-              <span>&lt; RETREAT TO MAIN MENU</span>
+              <span className="p3r-back-inner"><ArchiveIcon name="chevron-left" size={18} />BACK TO MENU</span>
             </button>
 
             {/* Additional Navigation Options */}
@@ -154,30 +138,6 @@ export const NotFoundPage: FC<NotFoundPageProps> = ({ onNavigate, onBackToMenu }
                       <span>{dest.label}</span>
                       </button>
                     ))}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playSfx('confirm');
-                        onNavigate('/recruiter');
-                      }}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        background: 'rgba(228, 71, 99, 0.12)',
-                        border: '1px solid var(--p3r-red)',
-                        borderRadius: '4px',
-                        padding: '8px 12px',
-                        color: 'var(--p3r-ice)',
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                        transition: 'background-color 0.2s'
-                      }}
-                      onMouseEnter={() => playSfx('hover')}
-                    >
-                      <ArchiveIcon name="star" size={14} />
-                      <span>Quick Profile</span>
-                    </button>
                   </div>
 
                   <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid rgba(255, 255, 255, 0.1)', fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.6)' }}>

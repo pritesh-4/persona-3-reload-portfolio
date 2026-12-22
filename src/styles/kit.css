@@ -1,0 +1,632 @@
+/* ================================================================
+   INNER PAGE KIT
+   The P3R pieces every section is staged with: plate selector,
+   slash panel, blue panel, chips, dealt cascade, slanted portrait.
+   ================================================================ */
+
+/* ---- Plate selector (PlateTabs.tsx) ---- */
+.p3r-ptabs {
+  position: relative;
+  display: flex;
+  gap: 6px;
+}
+
+.p3r-ptab {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 24px;
+  background: none;
+  border: none;
+  color: var(--ed-text);
+  text-align: left;
+  cursor: pointer;
+  transition: color 120ms linear;
+}
+
+/* Resting plate: a dim slanted slab that brightens under the pointer */
+.p3r-ptab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: rgba(21, 88, 214, 0.26);
+  transform: skewX(-14deg);
+  transition: background-color 160ms linear;
+}
+
+.p3r-ptab:hover::before {
+  background: rgba(21, 88, 214, 0.75);
+}
+
+.p3r-ptab-plate {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--p3r-snow);
+  box-shadow: -6px 5px 0 var(--ed-red);
+}
+
+.p3r-ptab-label {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: transform 220ms var(--ease-out-expo);
+}
+
+.p3r-ptab-sub {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ed-text-2);
+}
+
+.p3r-ptab.is-active {
+  color: var(--p3r-ink);
+}
+
+.p3r-ptab.is-active .p3r-ptab-sub {
+  color: #2b4470;
+}
+
+.p3r-ptab:hover:not(.is-active) .p3r-ptab-label {
+  transform: translateX(5px);
+}
+
+.p3r-ptab:hover:not(.is-active) .p3r-ptab-sub {
+  color: var(--ed-text);
+}
+
+.p3r-ptab:focus-visible {
+  outline: 2px solid var(--p3r-cyan);
+  outline-offset: 5px;
+}
+
+.p3r-ptabs--stack {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.p3r-ptabs--stack .p3r-ptab {
+  min-height: 58px;
+}
+
+/* Each plate steps in a little further, like the main menu arc */
+.p3r-ptabs--stack .p3r-ptab:nth-child(even) {
+  margin-left: 10px;
+  margin-right: -10px;
+}
+
+/* The column of plates stays beside a long panel */
+.p3r-split > .p3r-ptabs--stack {
+  position: sticky;
+  top: 12px;
+}
+
+.p3r-ptabs--chain {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.p3r-ptabs--chain .p3r-ptab {
+  justify-content: flex-start;
+  padding: 10px 14px 12px 20px;
+}
+
+.p3r-ptabs--chain .p3r-ptab-label {
+  font-size: 1rem;
+  white-space: normal;
+}
+
+/* ---- Slash panel (SlashPanel.tsx) ---- */
+.p3r-slash-frame {
+  position: relative;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.p3r-slash-blade {
+  position: absolute;
+  inset: -5% 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    106deg,
+    transparent 0 44%,
+    var(--p3r-cyan) 44% 47%,
+    var(--p3r-snow) 47% 48.5%,
+    transparent 48.5%
+  );
+  transform: translateX(110%);
+  opacity: 0;
+  animation: p3rBlade 520ms cubic-bezier(0.3, 0.9, 0.4, 1) 80ms;
+}
+
+@keyframes p3rBlade {
+  from {
+    transform: translateX(-60%);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(75%);
+    opacity: 0;
+  }
+}
+
+/* ---- Blue panel: the main reading surface ---- */
+.p3r-panel {
+  --ed-text-2: #b7c9e4;
+  --ed-text-body: #dbe7f7;
+  position: relative;
+  isolation: isolate;
+  padding: 34px 38px 38px;
+  background:
+    linear-gradient(106deg, transparent 0 66%, rgba(55, 217, 242, 0.1) 66% 73%, transparent 73% 77%, rgba(241, 245, 250, 0.05) 77% 79%, transparent 79%),
+    linear-gradient(135deg, #12409c 0%, #0b2a63 52%, #081d46 100%);
+  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 36px 100%, 0 calc(100% - 36px));
+}
+
+/* Oversized outlined figure in the corner of a panel */
+.p3r-ghost {
+  position: absolute;
+  top: 10px;
+  right: 40px;
+  z-index: -1;
+  font-family: var(--font-display);
+  font-size: clamp(110px, 14vw, 210px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(55, 217, 242, 0.26);
+  transform: skewX(-14deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.p3r-display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--p3r-snow);
+  text-wrap: balance;
+}
+
+.p3r-subhead {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  color: var(--p3r-cyan);
+}
+
+.p3r-prose {
+  margin: 0;
+  max-width: 68ch;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--ed-text-body);
+  text-wrap: pretty;
+}
+
+/* ---- Chips and tags ---- */
+.p3r-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0;
+  padding: 0 4px;
+  list-style: none;
+}
+
+.p3r-chip {
+  display: inline-block;
+  padding: 5px 13px;
+  background: rgba(55, 217, 242, 0.13);
+  color: #c9f5fc;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  transform: skewX(-14deg);
+  transition: background-color 140ms linear, color 140ms linear;
+}
+
+.p3r-chip > span {
+  display: inline-block;
+  transform: skewX(14deg);
+}
+
+.p3r-chip:hover {
+  background: var(--p3r-cyan);
+  color: var(--p3r-ink);
+}
+
+.p3r-chip--red {
+  background: var(--p3r-red-deep);
+  color: var(--p3r-snow);
+}
+
+.p3r-chip--snow {
+  background: var(--p3r-snow);
+  color: var(--p3r-ink);
+}
+
+/* ---- Bullet list with slanted ticks ---- */
+.p3r-ticks {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.p3r-ticks > li {
+  position: relative;
+  padding-left: 28px;
+  max-width: 74ch;
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--ed-text-body);
+}
+
+.p3r-ticks > li::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0.5em;
+  width: 13px;
+  height: 8px;
+  background: var(--p3r-cyan);
+  transform: skewX(-24deg);
+}
+
+.p3r-ticks--red > li::before {
+  background: var(--ed-red);
+}
+
+/* ---- Slanted action button / link ---- */
+.p3r-act {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  background: var(--p3r-snow);
+  border: none;
+  color: var(--p3r-ink);
+  font-family: var(--font-ui);
+  font-size: 1.12rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transform: skewX(-14deg);
+  box-shadow: -5px 5px 0 var(--ed-red);
+  transition: background-color 140ms linear, box-shadow 220ms var(--ease-out-expo);
+}
+
+.p3r-act > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transform: skewX(14deg);
+}
+
+.p3r-act svg {
+  transition: transform 220ms var(--ease-out-expo);
+}
+
+.p3r-act:hover {
+  background: var(--p3r-cyan);
+  box-shadow: -9px 7px 0 var(--ed-red);
+}
+
+.p3r-act:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.p3r-act:active {
+  box-shadow: -2px 2px 0 var(--ed-red);
+}
+
+.p3r-act:focus-visible {
+  outline: 2px solid var(--p3r-cyan);
+  outline-offset: 5px;
+}
+
+.p3r-act--quiet {
+  background: rgba(55, 217, 242, 0.16);
+  color: var(--p3r-snow);
+  box-shadow: none;
+}
+
+.p3r-act--quiet:hover {
+  color: var(--p3r-ink);
+}
+
+.p3r-act--red {
+  background: var(--p3r-red-deep);
+  color: var(--p3r-snow);
+  box-shadow: -5px 5px 0 var(--p3r-cyan);
+}
+
+.p3r-act--red:hover {
+  background: var(--p3r-snow);
+  color: var(--p3r-ink);
+}
+
+.p3r-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  padding: 0 6px 6px;
+}
+
+/* ---- Fact plates: label over value ---- */
+.p3r-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px 14px;
+  margin: 0;
+  padding: 0 10px;
+}
+
+.p3r-fact {
+  padding: 11px 22px 12px;
+  background: rgba(21, 88, 214, 0.42);
+  transform: skewX(-14deg);
+  transition: background-color 180ms linear;
+}
+
+.p3r-fact > * {
+  transform: skewX(14deg);
+}
+
+.p3r-fact dt {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #c4d6f0;
+}
+
+.p3r-fact dd {
+  margin: 2px 0 0;
+  font-family: var(--font-ui);
+  font-size: 1.3rem;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: var(--p3r-snow);
+}
+
+.p3r-fact:hover {
+  background: var(--p3r-blue);
+}
+
+/* ---- Cascade: children are dealt in, one after another ---- */
+.p3r-cascade > * {
+  animation: p3rCascade 480ms var(--ease-out-expo) backwards;
+  animation-delay: calc(120ms + var(--i, 0) * 55ms);
+}
+
+.p3r-cascade > :nth-child(2) { --i: 1; }
+.p3r-cascade > :nth-child(3) { --i: 2; }
+.p3r-cascade > :nth-child(4) { --i: 3; }
+.p3r-cascade > :nth-child(5) { --i: 4; }
+.p3r-cascade > :nth-child(6) { --i: 5; }
+.p3r-cascade > :nth-child(n + 7) { --i: 6; }
+
+/* `translate` composes with each child's own skew */
+@keyframes p3rCascade {
+  from {
+    opacity: 0;
+    translate: 44px 0;
+  }
+}
+
+/* ---- Slanted portrait window (PERSONA, EQUIP, EXPERIENCE, SOCIAL LINK) ---- */
+.p3r-portrait {
+  position: relative;
+  min-height: 300px;
+  height: 100%;
+}
+
+/* Two colour slabs slide in behind the window */
+.p3r-portrait::before,
+.p3r-portrait > .p3r-portrait-slab {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(17% 0, 100% 0, 83% 100%, 0 100%);
+  background: var(--ed-red);
+  translate: -14px 12px;
+  animation: p3rSlabIn 700ms var(--ease-out-expo) 500ms backwards;
+}
+
+.p3r-portrait > .p3r-portrait-slab {
+  background: var(--p3r-cyan);
+  translate: 12px -10px;
+  animation-delay: 600ms;
+}
+
+@keyframes p3rSlabIn {
+  from {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+
+.p3r-portrait-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: polygon(17% 0, 100% 0, 83% 100%, 0 100%);
+  background:
+    linear-gradient(106deg, transparent 0 46%, rgba(55, 217, 242, 0.32) 46% 52%, transparent 52% 58%, rgba(241, 245, 250, 0.16) 58% 60%, transparent 60%),
+    radial-gradient(ellipse at 70% 40%, #1e6bea 0%, #1558d6 34%, #0a2a5e 74%, #061a3d 100%);
+}
+
+.p3r-portrait.is-tilting::after {
+  clip-path: polygon(17% 0, 100% 0, 83% 100%, 0 100%);
+}
+
+.p3r-portrait-img {
+  position: absolute;
+  right: 2%;
+  bottom: -4%;
+  height: 112%;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+}
+
+.p3r-portrait-caption {
+  position: absolute;
+  right: -4px;
+  bottom: 22px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 18px 7px;
+  background: var(--p3r-snow);
+  color: var(--p3r-ink);
+  font-family: var(--font-ui);
+  font-size: 1.08rem;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  transform: skewX(-14deg);
+}
+
+.p3r-portrait-caption > * {
+  transform: skewX(14deg);
+}
+
+.p3r-portrait-caption > :last-child:not(:first-child) {
+  color: #b30c3f;
+}
+
+/* ---- Narrow screens ---- */
+@media (max-width: 960px) {
+  .p3r-panel {
+    padding: 26px 20px 32px;
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+  }
+
+  .p3r-ghost {
+    right: 26px;
+    font-size: 96px;
+  }
+
+  .p3r-ptabs {
+    display: flex;
+    flex-direction: row;
+    margin: 0 -20px;
+    padding: 6px 28px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .p3r-ptabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .p3r-ptab {
+    padding: 8px 20px;
+  }
+
+  .p3r-ptabs--stack .p3r-ptab:nth-child(even) {
+    margin: 0;
+  }
+
+  .p3r-split > .p3r-ptabs--stack {
+    position: relative;
+    top: 0;
+  }
+
+  .p3r-ptabs--stack .p3r-ptab-sub {
+    white-space: nowrap;
+  }
+
+  .p3r-ptabs--chain .p3r-ptab {
+    width: 178px;
+  }
+
+  .p3r-portrait {
+    width: calc(100% - 28px);
+    max-width: 460px;
+    height: 300px;
+    margin: 12px auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .p3r-facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 10px;
+  }
+
+  .p3r-fact {
+    padding: 10px 14px;
+  }
+
+  .p3r-fact dd {
+    font-size: 1.12rem;
+  }
+}
+
+/* Delays survive the global duration override, so switch these off outright. */
+.reduced-motion-active .p3r-cascade > *,
+.reduced-motion-active .p3r-portrait::before,
+.reduced-motion-active .p3r-portrait > .p3r-portrait-slab {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p3r-cascade > *,
+  .p3r-portrait::before,
+  .p3r-portrait > .p3r-portrait-slab {
+    animation: none;
+  }
+}
+
+/* ---- Layout helpers ---- */
+.p3r-split {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.p3r-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.p3r-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .p3r-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}

@@ -38,6 +38,8 @@ export interface AudioContextType {
   setArtworkIntensity: (intensity: number) => void;
   resetAllSettings: () => void;
   playSfx: (cue: 'select' | 'hover' | 'confirm' | 'back' | 'transition') => void;
+  /** Fills `out` with live 0..1 BGM band levels; false when nothing is playing. */
+  readBgmLevels: (out: Float32Array) => boolean;
 }
 
 export const AudioContext = createContext<AudioContextType | null>(null);

@@ -15,6 +15,10 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
+            // three.js + R3F stay in their own lazy chunk (loaded only by the WebGL sea)
+            if (id.includes('/three/') || id.includes('@react-three') || id.includes('\\three\\')) {
+              return 'vendor-three';
+            }
             if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {
               return 'vendor-react';
             }

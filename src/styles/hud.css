@@ -3,85 +3,6 @@
    ================================================================ */
 
 
-
-/* Bottom Control Hints */
-.p3r-control-hints {
-  position: absolute;
-  bottom: clamp(14px, 2.5vh, 24px);
-  left: clamp(24px, 4vw, 56px);
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-@media (max-width: 900px) {
-  .p3r-control-hints {
-    gap: 12px;
-  }
-
-  .p3r-hint-item.p3r-hint-secondary {
-    display: none;
-  }
-}
-
-.p3r-hint-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.p3r-keycap {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  padding: 4px 8px;
-  background: var(--p3r-snow);
-  color: var(--p3r-ink);
-  border-radius: 4px;
-  transform: skewX(-8deg);
-}
-
-.p3r-keycap-inner {
-  transform: skewX(8deg);
-  display: inline-block;
-}
-
-.p3r-hint-text {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: var(--p3r-white);
-  opacity: 0.78;
-}
-
-/* Theme Indicator */
-.p3r-theme-indicator {
-  position: absolute;
-  bottom: clamp(14px, 2.5vh, 24px);
-  right: clamp(24px, 4vw, 56px);
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-ui);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.p3r-theme-badge {
-  padding: 2px 8px;
-  background: rgba(0, 212, 255, 0.12);
-  color: var(--p3r-cyan);
-  border: 1px solid rgba(0, 212, 255, 0.25);
-  border-radius: 4px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-
 /* Music Control Panel (Bottom / Center-Right) */
 /* ================================================================
    PERSONA 3 RELOAD — COMPACT BACKGROUND MUSIC (BGM) TOGGLE
@@ -125,7 +46,6 @@
   padding: 8px 14px;
   background: var(--p3r-panel);
   border: 1px solid var(--p3r-panel-border);
-  border-left: 3px solid var(--p3r-cyan);
   color: var(--p3r-snow);
   font-family: var(--font-ui);
   font-size: 13px;
@@ -197,68 +117,6 @@
   }
 }
 
-/* Main Menu HUD Quick Profile Shortcut (/recruiter) */
-.p3r-hud-quick-profile-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  background: var(--p3r-panel);
-  border: 1px solid var(--p3r-panel-border);
-  border-left: 3px solid var(--p3r-red);
-  color: var(--p3r-ice);
-  font-family: var(--font-ui);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  transform: skewX(-12deg);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out-expo),
-    border-color var(--duration-fast) var(--ease-out-expo),
-    color var(--duration-fast) var(--ease-out-expo),
-    transform var(--duration-fast) var(--ease-out-expo);
-  user-select: none;
-}
-
-.p3r-hud-quick-profile-inner {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transform: skewX(12deg);
-}
-
-.p3r-hud-quick-keycap {
-  padding: 2px 6px;
-  background: var(--p3r-snow);
-  color: var(--p3r-ink);
-  border-radius: 4px;
-  font-family: var(--font-ui);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  line-height: 1;
-}
-
-.p3r-hud-quick-label {
-  white-space: nowrap;
-}
-
-.p3r-hud-quick-arrow {
-  display: inline-flex;
-  align-items: center;
-  color: var(--p3r-cyan);
-  line-height: 1;
-}
-
-.p3r-hud-quick-profile-btn:hover {
-  background: var(--p3r-navy);
-  border-color: var(--p3r-cyan);
-  color: var(--p3r-snow);
-}
-
-.p3r-hud-quick-profile-btn:active {
-  transform: skewX(-12deg) scale(0.98);
-}
-
 .p3r-music-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -266,7 +124,6 @@
   padding: 8px 16px;
   background: rgba(6, 19, 33, 0.94);
   border: 1px solid rgba(222, 232, 242, 0.16);
-  border-left: 3px solid var(--p3r-cyan);
   color: var(--p3r-snow);
   font-family: var(--font-ui);
   font-size: 13px;
@@ -315,12 +172,12 @@
 .p3r-music-toggle-btn.is-disabled {
   border-color: rgba(255, 255, 255, 0.16);
   border-left-color: rgba(255, 255, 255, 0.35);
-  color: rgba(240, 246, 255, 0.45);
+  color: rgba(240, 246, 255, 0.62);
   background: rgba(3, 8, 20, 0.88);
 }
 
 .p3r-music-toggle-btn.is-disabled .p3r-music-toggle-icon {
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .p3r-music-toggle-btn.is-disabled .p3r-music-toggle-dot {
@@ -345,12 +202,6 @@
   height: 6px;
   border-radius: 50%;
   display: inline-block;
-}
-
-@media (max-width: 600px), (max-height: 480px) {
-  .p3r-control-hints {
-    display: none;
-  }
 }
 
 .p3r-status-modal-backdrop {
@@ -406,7 +257,7 @@
 
 .p3r-status-sys-tag {
   font-family: var(--font-ui);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   color: var(--p3r-cyan);
   display: block;
@@ -449,9 +300,8 @@
   flex-wrap: wrap;
   padding: 6px 12px;
   background: rgba(3, 11, 25, 0.7);
-  border-left: 3px solid var(--p3r-cyan);
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
 }
 
@@ -489,7 +339,7 @@
 
 .p3r-status-sec-badge {
   font-family: var(--font-ui);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   color: var(--p3r-cyan);
   display: flex;
@@ -532,7 +382,7 @@
   color: var(--p3r-white);
   padding: 4px 10px;
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   cursor: pointer;
   transform: skewX(-8deg);
@@ -584,7 +434,7 @@
 
 .p3r-status-tag {
   font-family: var(--font-body);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   background: rgba(9, 38, 75, 0.75);
   border: 1px solid rgba(55, 217, 242, 0.25);
   color: var(--p3r-ice);
@@ -594,7 +444,6 @@
 .p3r-status-avail-box {
   background: rgba(16, 185, 129, 0.08);
   border: 1px solid rgba(16, 185, 129, 0.35);
-  border-left: 4px solid #10b981;
   padding: 12px 14px;
 }
 
@@ -609,7 +458,7 @@
   background: #059669;
   color: #fff;
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   padding: 2px 8px;
 }
@@ -641,7 +490,7 @@
 
 .p3r-status-foot-info {
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   color: var(--p3r-muted);
 }
@@ -670,3 +519,318 @@
 }
 
 
+
+/* ============================================================
+   Calendar HUD: real date, moon phase, Dark Hour, compendium
+   ============================================================ */
+.p3r-calendar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--p3r-white);
+  font-family: var(--font-ui);
+  pointer-events: none;
+}
+
+.p3r-calendar-date {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.p3r-calendar-md {
+  font-family: var(--font-display);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-shadow: 3px 3px 0 var(--p3r-royal);
+}
+
+.p3r-calendar-slash {
+  color: var(--p3r-cyan);
+  margin: 0 2px;
+}
+
+.p3r-calendar-weekday {
+  padding: 1px 8px;
+  background: var(--p3r-white);
+  color: var(--p3r-ink);
+  transform: skewX(-14deg);
+  letter-spacing: 0.08em;
+}
+
+.p3r-calendar-moon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.p3r-moon-dark {
+  fill: rgba(3, 11, 25, 0.85);
+  stroke: rgba(55, 217, 242, 0.45);
+  stroke-width: 1;
+}
+
+.p3r-moon-lit {
+  fill: #f4f1dc;
+  filter: drop-shadow(0 0 3px rgba(244, 241, 220, 0.6));
+}
+
+.p3r-calendar-phase {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--p3r-ice);
+}
+
+.p3r-calendar.is-dark-hour .p3r-moon-lit {
+  fill: #c9f27a;
+  filter: drop-shadow(0 0 5px rgba(140, 230, 90, 0.8));
+}
+
+.p3r-calendar.is-dark-hour .p3r-calendar-phase {
+  color: #a8f05a;
+}
+
+.p3r-compendium {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.p3r-compendium-label {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--p3r-ice);
+}
+
+.p3r-compendium-bar {
+  position: relative;
+  width: 72px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  transform: skewX(-24deg);
+  overflow: hidden;
+}
+
+.p3r-compendium-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--p3r-cyan), var(--p3r-white));
+  transform-origin: left center;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.p3r-compendium-count {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Full block: top-right of the main menu */
+.p3r-calendar--full {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-items: end;
+  gap: 6px 16px;
+}
+
+.p3r-calendar-moon--btn {
+  min-height: 44px;
+  pointer-events: auto;
+  color: inherit;
+  transition: transform 200ms var(--ease-out-expo);
+}
+
+.p3r-calendar-moon--btn:hover {
+  transform: scale(1.06);
+}
+
+.p3r-calendar--full .p3r-compendium {
+  grid-column: 1 / -1;
+}
+
+.p3r-calendar--full .p3r-compendium-bar {
+  width: 120px;
+  height: 8px;
+}
+
+.p3r-calendar--full .p3r-calendar-md {
+  font-size: 44px;
+}
+
+.p3r-calendar--full .p3r-calendar-weekday {
+  font-size: 18px;
+}
+
+/* Compact strip in the internal page footer */
+.p3r-calendar--compact {
+  gap: 12px;
+}
+
+.p3r-calendar--compact .p3r-calendar-md {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  text-shadow: none;
+}
+
+.p3r-calendar--compact .p3r-calendar-weekday {
+  font-size: 12px;
+  padding: 0 6px;
+}
+
+.p3r-calendar--compact .p3r-compendium-label {
+  font-size: 12px;
+}
+
+@media (max-width: 899px) {
+  .p3r-calendar--compact .p3r-compendium-label,
+  .p3r-calendar--compact .p3r-calendar-date {
+    display: none;
+  }
+}
+
+/* ============================================================
+   Compendium toast
+   ============================================================ */
+.p3r-toast-region {
+  position: fixed;
+  right: clamp(16px, 3vw, 40px);
+  bottom: 64px;
+  z-index: 9000;
+  pointer-events: none;
+}
+
+.p3r-toast {
+  position: relative;
+  min-width: 300px;
+  max-width: min(420px, 86vw);
+  background: var(--p3r-white);
+  color: var(--p3r-ink);
+  box-shadow: 6px 6px 0 var(--p3r-cyan), 12px 12px 0 rgba(240, 25, 91, 0.85);
+  overflow: hidden;
+}
+
+.p3r-toast-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 22px 14px;
+  transform: skewX(14deg);
+}
+
+.p3r-toast-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--p3r-ink);
+  color: var(--p3r-cyan);
+  flex-shrink: 0;
+}
+
+.p3r-toast-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.p3r-toast-kicker {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--p3r-red);
+}
+
+.p3r-toast-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.p3r-toast-count {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--p3r-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.p3r-toast-timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--p3r-red);
+  transform-origin: left center;
+}
+
+/* ============================================================
+   Music toggle: live equaliser
+   ============================================================ */
+.p3r-music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.p3r-music-eq > span {
+  width: 3px;
+  height: 100%;
+  background: currentColor;
+  transform-origin: bottom center;
+  transform: scaleY(0.2);
+  transition: transform 90ms linear;
+}
+
+.p3r-music-toggle-btn.is-playing .p3r-music-eq > span {
+  background: var(--p3r-cyan);
+}
+
+@media (max-width: 600px) {
+  .p3r-calendar--full .p3r-calendar-md {
+    font-size: 30px;
+  }
+
+  .p3r-calendar--full .p3r-calendar-phase,
+  .p3r-calendar--full .p3r-compendium-label {
+    display: none;
+  }
+
+  /* The icon and live bars already say "music"; aria-label carries the state */
+  .p3r-music-toggle--compact .p3r-music-toggle-label {
+    display: none;
+  }
+
+  .p3r-toast-region {
+    right: 22px;
+    bottom: 72px;
+  }
+
+  .p3r-toast {
+    min-width: 0;
+  }
+
+  .p3r-toast-inner {
+    gap: 10px;
+    padding: 8px 18px 10px;
+  }
+
+  .p3r-toast-icon {
+    display: none;
+  }
+}
+
+/* A section this visitor has not opened yet */
+.p3r-new-dot {
+  position: absolute;
+  top: 4px;
+  right: 3px;
+  width: 7px;
+  height: 7px;
+  background: var(--p3r-red);
+}
+
+.p3r-system-gear-btn {
+  position: relative;
+}

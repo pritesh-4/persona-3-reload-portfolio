@@ -3,7 +3,6 @@ export interface MenuItemConfig {
   label: string;
   sublabel: string;
   description: string;
-  icon: string;
   route: string;
   characterId: string;
   bgKey: string;
@@ -18,8 +17,7 @@ export const MENU_ITEMS: MenuItemConfig[] = [
     id: 'persona',
     label: 'PERSONA',
     sublabel: 'IDENTITY & PROFILE',
-    description: 'View developer identity, background story, and personal philosophy. Discover the person behind the code.',
-    icon: '♠',
+    description: 'Who I am, what I study, and how I approach the work.',
     route: '/about',
     characterId: 'makoto',
     bgKey: 'keyArt',
@@ -27,9 +25,8 @@ export const MENU_ITEMS: MenuItemConfig[] = [
   {
     id: 'item',
     label: 'SKILL',
-    sublabel: 'TECHNICAL TOOLKIT & COMPETENCIES',
-    description: 'Explore the programming languages, frameworks, AI technologies and tools used across my projects.',
-    icon: '◈',
+    sublabel: 'TECHNICAL TOOLKIT',
+    description: 'The languages, frameworks and AI tools I use, and which projects used them.',
     route: '/tools',
     characterId: 'aigis',
     bgKey: 'keyArt',
@@ -37,9 +34,8 @@ export const MENU_ITEMS: MenuItemConfig[] = [
   {
     id: 'equip',
     label: 'EQUIP',
-    sublabel: 'EXPERIENCE & QUALIFICATIONS',
-    description: 'Review professional experience, education, certifications, and career progression timeline.',
-    icon: '⚔',
+    sublabel: 'EDUCATION & RESUME',
+    description: 'My degree at NIT Rourkela, my resume, and the projects in order.',
     route: '/resume',
     characterId: 'akihiko',
     bgKey: 'promoGroup',
@@ -47,9 +43,8 @@ export const MENU_ITEMS: MenuItemConfig[] = [
   {
     id: 'experience',
     label: 'EXPERIENCE',
-    sublabel: 'PROFESSIONAL EXPERIENCE & ACHIEVEMENTS',
-    description: 'Explore industry AI engineering, open-source participation, hackathon leadership, scientific research, and pursuits.',
-    icon: '★',
+    sublabel: 'WORK, COMMUNITY & RESEARCH',
+    description: 'AI engineering at HoardSpace, open source, hackathons and research.',
     route: '/experience',
     characterId: 'mitsuru',
     bgKey: 'mainVisual',
@@ -57,19 +52,17 @@ export const MENU_ITEMS: MenuItemConfig[] = [
   {
     id: 'quest',
     label: 'QUEST',
-    sublabel: 'PROJECT ARCHIVE & MISSION DOSSIERS',
-    description: 'Inspect flagship software systems, AI orchestration tools, and independent research mission dossiers.',
-    icon: '✦',
+    sublabel: 'PROJECT ARCHIVE',
+    description: 'Seven project dossiers: the problem, the architecture, and what is still unfinished.',
     route: '/projects',
-    characterId: 'junpei',
+    characterId: 'shinjiro',
     bgKey: 'promoGroup',
   },
   {
     id: 'stats',
     label: 'STATS',
-    sublabel: 'DEVELOPER PERFORMANCE',
-    description: 'Analyze development metrics, contribution activity, language distribution, and growth indicators.',
-    icon: '◆',
+    sublabel: 'GITHUB ACTIVITY',
+    description: 'Live GitHub numbers and a calendar of what I built when.',
     route: '/stats',
     characterId: 'fuuka',
     bgKey: 'keyArt',
@@ -77,9 +70,8 @@ export const MENU_ITEMS: MenuItemConfig[] = [
   {
     id: 'social',
     label: 'SOCIAL LINK',
-    sublabel: 'COMMUNICATION',
-    description: 'Connect through social platforms, professional networks, and direct communication channels.',
-    icon: '♥',
+    sublabel: 'CONTACT',
+    description: 'Email me, or find me on GitHub, LinkedIn and X.',
     route: '/contact',
     characterId: 'yukari',
     bgKey: 'keyArt',
@@ -94,8 +86,7 @@ export const SYSTEM_MENU_ITEM: MenuItemConfig = {
   id: 'system',
   label: 'SYSTEM',
   sublabel: 'SETTINGS & AUDIO',
-  description: 'Configure audio preferences, visual settings, and system information for the portfolio interface.',
-  icon: '⚙',
+  description: 'Volume, sound effects, reduced motion and artwork intensity.',
   route: '/system',
   characterId: 'koromaru',
   bgKey: 'keyArt',

@@ -1,20 +1,31 @@
-import { useEffect, useCallback, type FC, type MouseEvent } from 'react';
+import { useEffect, useCallback, useRef, type FC, type MouseEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MusicControl } from '../hud/MusicControl';
+import { SeaOfSouls } from '../shared/SeaOfSouls';
 import { PERSONA_BACKGROUNDS } from '../../config/personaAssets';
+import { useExploration } from '../../hooks/useExploration';
+import { useFinePointer } from '../../hooks/useMotionAllowed';
+import { usePointerParallax } from '../../hooks/usePointerParallax';
 import '../../styles/title.css';
+
+const NAME_LINES = ['PRITESH', 'KUMAR JENA'];
+const ROLES = ['Full-stack developer', 'AI builder', 'NIT Rourkela'];
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 interface TitleScreenProps {
   visible: boolean;
   onEnter: () => void;
-  onOpenQuickProfile?: () => void;
 }
 
 export const TitleScreen: FC<TitleScreenProps> = ({
   visible,
   onEnter,
-  onOpenQuickProfile,
 }) => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  usePointerParallax(rootRef);
+  const { count, total } = useExploration();
+  const finePointer = useFinePointer();
+
   const handleEnter = useCallback(() => {
     onEnter();
   }, [onEnter]);
@@ -22,7 +33,7 @@ export const TitleScreen: FC<TitleScreenProps> = ({
   const handleScreenClick = useCallback(
     (e: MouseEvent<HTMLDivElement>) => {
       const target = e.target as HTMLElement | null;
-      if (target?.closest('button, a, .title-music-container, .title-quick-profile-wrap')) {
+      if (target?.closest('button, a, .title-music-container')) {
         return;
       }
       handleEnter();
@@ -36,7 +47,7 @@ export const TitleScreen: FC<TitleScreenProps> = ({
     const handleKey = (e: KeyboardEvent) => {
       if (document.querySelector('[role="dialog"]')) return;
       const target = e.target as HTMLElement | null;
-      if (target?.closest('.title-quick-profile-wrap, .title-music-container')) {
+      if (target?.closest('.title-music-container')) {
         return;
       }
       if (e.key === 'Enter' || e.key === ' ') {
@@ -52,6 +63,7 @@ export const TitleScreen: FC<TitleScreenProps> = ({
     <AnimatePresence>
       {visible && (
         <motion.div
+          ref={rootRef}
           className="title-screen"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -68,8 +80,17 @@ export const TitleScreen: FC<TitleScreenProps> = ({
               fetchPriority="high"
               decoding="async"
             />
+            <SeaOfSouls mode="overlay" moon={[0.86, 0.86]} horizon={0.2} intensity={0.85} motes={180} />
             <div className="title-bg-overlay" />
             <div className="title-bg-vignette" />
+            <motion.div
+              className="title-plane"
+              aria-hidden="true"
+              initial={{ x: '-110%' }}
+              animate={{ x: 0 }}
+              transition={{ delay: 0.15, duration: 0.9, ease: EASE }}
+            />
+            <div className="title-sweep" aria-hidden="true" />
             <div className="title-diagonal-slice" />
           </div>
 
@@ -87,66 +108,59 @@ export const TitleScreen: FC<TitleScreenProps> = ({
           {/* Main title typography & prompt */}
           <div className="title-content">
             <div className="title-main-text">
-              <motion.h1
-                className="title-name"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              >
-                PRITESH KUMAR JENA
-              </motion.h1>
-              <motion.p
-                className="title-subtitle"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.55, duration: 0.6 }}
-              >
-                FULL-STACK DEVELOPER &bull; AI BUILDER &bull; NIT ROURKELA
-              </motion.p>
+              <h1 className="title-name" aria-label="Pritesh Kumar Jena">
+                {NAME_LINES.map((line, li) => (
+                  <span className="title-name-line" key={line} aria-hidden="true">
+                    {Array.from(line).map((ch, ci) => (
+                      <motion.span
+                        key={`${ch}-${ci}`}
+                        className="title-name-char"
+                        initial={{ opacity: 0, y: '0.6em', rotateX: -80, skewX: -18 }}
+                        animate={{ opacity: 1, y: 0, rotateX: 0, skewX: 0 }}
+                        transition={{ delay: 0.45 + li * 0.18 + ci * 0.035, duration: 0.7, ease: EASE }}
+                      >
+                        {ch === ' ' ? '\u00A0' : ch}
+                      </motion.span>
+                    ))}
+                  </span>
+                ))}
+              </h1>
+              <ul className="title-roles" aria-label="Roles">
+                {ROLES.map((role, i) => (
+                  <motion.li
+                    key={role}
+                    className="title-role"
+                    initial={{ opacity: 0, x: -24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 1.0 + i * 0.09, duration: 0.5, ease: EASE }}
+                  >
+                    <span>{role}</span>
+                  </motion.li>
+                ))}
+              </ul>
             </div>
 
             <motion.div
               className="title-prompt"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.45 }}
+              transition={{ delay: 1.25, duration: 0.45 }}
             >
               <button
                 type="button"
                 className="title-prompt-box"
                 onClick={handleEnter}
-                aria-label="Press Enter or Click to initialize portfolio menu"
               >
                 <span className="title-prompt-text">
-                  PRESS ENTER TO INITIALIZE
+                  {count > 0 ? 'CONTINUE' : finePointer ? 'PRESS ENTER' : 'TAP TO START'}
+                  {count > 0 && (
+                    <span className="title-prompt-save">
+                      {count}/{total} <span className="sr-only">sections opened</span>
+                    </span>
+                  )}
                 </span>
               </button>
-              <div className="title-prompt-line" />
             </motion.div>
-
-            {onOpenQuickProfile && (
-              <motion.div
-                className="title-quick-profile-wrap"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5, duration: 0.45 }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <button
-                  type="button"
-                  className="title-quick-profile-btn"
-                  onClick={onOpenQuickProfile}
-                  aria-label="Open Quick Profile Recruiter Summary (/recruiter)"
-                >
-                  <span className="title-quick-profile-inner">
-                    <span className="title-quick-keycap" aria-hidden="true">CV</span>
-                    <span className="title-quick-label">QUICK PROFILE</span>
-                    <span className="title-quick-sub">RECRUITER DOSSIER</span>
-                    <span className="title-quick-arrow" aria-hidden="true">{'\u2197'}</span>
-                  </span>
-                </button>
-              </motion.div>
-            )}
           </div>
         </motion.div>
       )}

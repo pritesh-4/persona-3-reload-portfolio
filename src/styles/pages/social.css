@@ -1,461 +1,366 @@
-/* ================================================================
-   MIDNIGHT EDITORIAL ARCHIVE — PAGE 007 · SOCIAL LINK
-   Minimal communication terminal. Asymmetrical layout, dominant email action,
-   quiet secondary links, generous negative space for character silhouette.
-   ================================================================ */
+/* PAGE 007 · SOCIAL LINK: email first, then the profile plates */
 
 .p3r-social-screen {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 340px);
-  gap: 40px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  gap: 56px;
   width: 100%;
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
-  animation: p3r-social-enter 350ms var(--ease-out-expo);
 }
 
-@keyframes p3r-social-enter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Primary reading column */
 .p3r-social-main-column {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  width: 100%;
+  gap: 30px;
+  min-width: 0;
 }
 
-/* Dedicated Right Character Card */
-.p3r-social-portrait-card {
+.p3r-social-screen > .p3r-portrait {
+  height: 560px;
+}
+
+.p3r-social-hero {
   display: flex;
   flex-direction: column;
-  background: var(--ed-surface);
-  border: 1px solid var(--ed-divider);
-  position: relative;
-  overflow: hidden;
-  height: 360px;
-  margin-top: 12px;
+  gap: 14px;
 }
 
-.p3r-social-portrait-art-wrap {
-  flex: 1 1 0;
-  position: relative;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 65% 48%, #3c5068 0%, #243447 72%, #182433 100%);
-}
-
-.p3r-social-portrait-img {
-  position: absolute;
-  right: -10px;
-  bottom: 0;
-  height: 120%;
-  width: auto;
-  object-fit: contain;
-  object-position: bottom right;
-  mix-blend-mode: multiply;
-  opacity: 0.96;
-  pointer-events: none;
-}
-
-.p3r-social-portrait-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 16px;
-  background: var(--ed-elevated);
-  border-top: 1px solid var(--ed-divider);
-  font-family: var(--font-body);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
-  color: var(--ed-text-2);
-}
-
-.p3r-social-portrait-tag {
-  color: var(--ed-text-2);
-  font-weight: 500;
-}
-
-.p3r-social-portrait-arcana {
-  color: var(--ed-red);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ================================================================
-   1. EDITORIAL HERO — one expressive invitation
-   ================================================================ */
-.p3r-social-hero-plate {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 4px 0 0;
-}
-
-.p3r-social-hero-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.p3r-social-hero-tag {
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--ed-text-2);
-}
-
-.p3r-social-hero-heading {
+.p3r-social-heading {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 4.8vw, 4rem);
-  font-style: normal;
   font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--ed-text);
+  font-size: clamp(3rem, 7.4vw, 6.6rem);
   line-height: 1;
-  margin: 0;
+  color: var(--p3r-snow);
 }
 
-.p3r-social-hero-statement {
-  font-family: var(--font-body);
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: var(--ed-text-2);
-  margin: 0;
-  max-width: 560px;
-}
-
-/* ================================================================
-   2. DOMINANT EMAIL ACTION — The focal interactive plate
-   ================================================================ */
-.p3r-email-dominant-card {
+.p3r-email {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 24px;
-  background: var(--ed-surface);
-  border: 1px solid var(--ed-divider);
-  border-left: 3px solid var(--ed-red);
-  border-radius: 4px;
-  position: relative;
+  gap: 20px;
 }
 
-.p3r-email-card-header {
+.p3r-email-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
+  padding-right: 26px;
 }
 
-.p3r-email-card-tag {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--ed-text-2);
-}
-
-.p3r-email-card-status {
+.p3r-email-status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--ed-text-2);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--p3r-snow);
 }
 
-.p3r-email-card-status .p3r-status-dot.active {
-  width: 6px;
-  height: 6px;
+.p3r-live-dot {
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #8FCDA8;
+  background: #4cc38a;
+  animation: p3rLivePulse 1.8s ease-out infinite;
 }
 
-.p3r-email-address-row {
+@keyframes p3rLivePulse {
+  from { box-shadow: 0 0 0 0 rgba(76, 195, 138, 0.7); }
+  to { box-shadow: 0 0 0 11px rgba(76, 195, 138, 0); }
+}
+
+.p3r-email-address {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  background: var(--ed-elevated);
-  border: 1px solid var(--ed-divider);
-}
-
-.p3r-email-address-icon {
-  display: flex;
-  align-items: center;
-  color: var(--ed-cyan);
-  flex-shrink: 0;
-}
-
-.p3r-email-address-text {
-  font-family: var(--font-mono, monospace);
-  font-size: clamp(0.92rem, 1.8vw, 1.05rem);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--ed-text);
+  gap: 16px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3.3vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--p3r-snow);
   user-select: all;
-  overflow-wrap: break-word;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
-.p3r-email-actions-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.p3r-email-send-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--ed-bg);
-  background: var(--ed-text);
-  border: 1px solid var(--ed-text);
-  border-radius: 4px;
-  padding: 10px 18px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 160ms var(--ease-out-expo), border-color 160ms var(--ease-out-expo), color 160ms var(--ease-out-expo);
-}
-
-.p3r-email-send-button:hover {
-  background: var(--ed-cyan);
-  border-color: var(--ed-cyan);
-  color: var(--ed-bg);
-}
-
-.p3r-email-send-button:focus-visible {
-  outline: 2px solid var(--ed-cyan);
-  outline-offset: 2px;
-}
-
-.p3r-email-copy-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--ed-text);
-  background: transparent;
-  border: 1px solid var(--ed-divider-strong);
-  border-radius: 4px;
-  padding: 10px 16px;
-  cursor: pointer;
-  transition: background-color 160ms var(--ease-out-expo), border-color 160ms var(--ease-out-expo);
-}
-
-.p3r-email-copy-button:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--ed-text-2);
-}
-
-.p3r-email-copy-button:focus-visible {
-  outline: 2px solid var(--ed-cyan);
-  outline-offset: 2px;
-}
-
-.p3r-button-arrow {
-  display: inline-flex;
-  align-items: center;
-  line-height: 1;
+.p3r-email-address svg {
+  flex-shrink: 0;
+  color: var(--p3r-cyan);
 }
 
 .p3r-social-copy-toast {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
-  color: #8FCDA8;
-  padding: 8px 12px;
-  background: rgba(143, 205, 168, 0.08);
-  border: 1px solid rgba(143, 205, 168, 0.25);
-  border-radius: 4px;
-  animation: p3r-toast-in 200ms var(--ease-out-expo);
-}
-
-@keyframes p3r-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ================================================================
-   3. MINIMAL SECONDARY PROFILES — Clean linear index
-   ================================================================ */
-.p3r-social-minimal-channels {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 4px;
-}
-
-.p3r-channels-header {
-  display: flex;
-  align-items: center;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--ed-divider);
-}
-
-.p3r-channels-section-label {
+  gap: 10px;
+  align-self: flex-start;
+  padding: 8px 18px;
+  background: var(--p3r-cyan);
+  color: var(--p3r-ink);
   font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--ed-text-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  animation: p3rCascade 320ms var(--ease-out-expo);
 }
 
-.p3r-minimal-links-list {
+.p3r-social-links {
   display: flex;
   flex-direction: column;
+  gap: 16px;
 }
 
-.p3r-minimal-channel-link {
+.p3r-link-plates {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 14px;
+}
+
+.p3r-link-plate {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  padding: 14px 30px 15px 20px;
+  color: var(--p3r-snow);
+  text-decoration: none;
+  transition: color 140ms linear;
+}
+
+.p3r-link-plate::before,
+.p3r-link-plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: rgba(21, 88, 214, 0.42);
+  transform: skewX(-14deg);
+}
+
+.p3r-link-plate::after {
+  z-index: -1;
+  background: var(--p3r-snow);
+  box-shadow: -7px 5px 0 var(--ed-red);
+  transform: skewX(-14deg) scaleX(0);
+  transform-origin: left;
+  transition: transform 340ms var(--ease-out-expo);
+}
+
+.p3r-link-plate:is(:hover, :focus-visible) {
+  color: var(--p3r-ink);
+}
+
+.p3r-link-plate:is(:hover, :focus-visible)::after {
+  transform: skewX(-14deg) scaleX(1);
+}
+
+.p3r-link-plate:focus-visible {
+  outline: 2px solid var(--p3r-cyan);
+  outline-offset: 5px;
+}
+
+.p3r-link-plate-icon {
+  display: grid;
+  place-items: center;
+}
+
+.p3r-link-plate-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  min-width: 0;
+}
+
+.p3r-link-plate-name {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.p3r-link-plate-handle {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #9beefa;
+  overflow-wrap: anywhere;
+}
+
+.p3r-link-plate-purpose {
+  flex-basis: 100%;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #dbe7f7;
+}
+
+.p3r-link-plate:is(:hover, :focus-visible) :is(.p3r-link-plate-handle, .p3r-link-plate-purpose) {
+  color: #1c3a70;
+}
+
+.p3r-link-plate-arrow {
+  transition: transform 340ms var(--ease-out-expo);
+}
+
+.p3r-link-plate:hover .p3r-link-plate-arrow {
+  color: var(--p3r-red-deep);
+  transform: translate(6px, -6px);
+}
+
+@media (max-width: 960px) {
+  .p3r-social-screen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .p3r-social-screen > .p3r-portrait {
+    height: 320px;
+  }
+
+  .p3r-link-plate {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px 18px;
+  }
+
+  .p3r-link-plate-arrow {
+    display: none;
+  }
+}
+
+/* ============================================================
+   Social Link rank meter + RANK UP overlay
+   ============================================================ */
+.p3r-channels-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px;
-  text-decoration: none;
-  border-bottom: 1px solid var(--ed-divider);
-  transition: background-color 160ms var(--ease-out-expo);
 }
 
-.p3r-minimal-channel-link:hover {
-  background: rgba(25, 36, 50, 0.45);
-}
-
-.p3r-minimal-channel-link:focus-visible {
-  outline: 2px solid var(--ed-cyan);
-  outline-offset: -2px;
-}
-
-.p3r-channel-link-left {
-  display: flex;
+.p3r-link-rank {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-width: 0;
+  gap: 10px;
 }
 
-.p3r-channel-link-icon {
-  display: flex;
-  align-items: center;
-  color: var(--ed-text);
-  opacity: 0.85;
-  flex-shrink: 0;
+.p3r-link-rank-label {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--ed-cyan, var(--p3r-cyan));
 }
 
-.p3r-minimal-channel-link:hover .p3r-channel-link-icon {
-  opacity: 1;
-  color: var(--ed-cyan);
+.p3r-link-rank-pips {
+  display: inline-flex;
+  gap: 4px;
 }
 
-.p3r-channel-link-title-block {
+.p3r-link-rank-pip {
+  width: 14px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  transform: skewX(-24deg);
+  transition: background-color 300ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.p3r-link-rank-pip.is-on {
+  background: var(--p3r-cyan);
+  transform: skewX(-24deg) scaleY(1.25);
+}
+
+.p3r-rankup-region {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  pointer-events: none;
+}
+
+.p3r-rankup {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 50%, rgba(21, 88, 214, 0.45), rgba(3, 11, 25, 0.7) 60%);
+  perspective: 900px;
+}
+
+.p3r-rankup-card,
+.p3r-rankup-stars,
+.p3r-rankup-banner {
+  grid-area: 1 / 1;
+}
+
+.p3r-rankup-card {
+  width: 150px;
+  height: 230px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.p3r-channel-link-name-row {
-  display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
-  flex-wrap: nowrap;
+  background: linear-gradient(160deg, #f4f1dc, #d9cfa4);
+  border: 3px solid var(--p3r-ink);
+  outline: 2px solid #f4f1dc;
+  outline-offset: 4px;
+  color: var(--p3r-ink);
+  box-shadow: 0 0 60px rgba(55, 217, 242, 0.55);
+  transform-style: preserve-3d;
 }
 
-.p3r-channel-link-name {
-  font-family: var(--font-body);
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--ed-text);
-  white-space: nowrap;
+.p3r-rankup-arcana {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 1;
 }
 
-.p3r-channel-link-handle {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
-  color: var(--ed-cyan);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+.p3r-rankup-arcana-name {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  letter-spacing: 0.24em;
 }
 
-.p3r-channel-link-purpose {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  line-height: 1.4;
-  color: var(--ed-text-2);
-  white-space: normal;
+.p3r-rankup-stars {
+  position: relative;
+  width: 0;
+  height: 0;
 }
 
-.p3r-channel-link-arrow {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  color: var(--ed-text-2);
-  flex-shrink: 0;
-  transition: transform 160ms ease, color 160ms ease;
+.p3r-rankup-star {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  background: var(--p3r-cyan);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  transform-origin: center;
 }
 
-.p3r-minimal-channel-link:hover .p3r-channel-link-arrow {
-  transform: translate(2px, -2px);
-  color: var(--ed-cyan);
+.p3r-rankup-banner {
+  align-self: end;
+  margin-bottom: 18vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 34px 10px;
+  background: var(--p3r-white);
+  color: var(--p3r-ink);
+  box-shadow: 6px 6px 0 var(--p3r-red), 12px 12px 0 var(--p3r-cyan);
 }
 
-/* ================================================================
-   RESPONSIVE REFINEMENTS
-   ================================================================ */
-@media (max-width: 860px) {
-  .p3r-social-screen {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .p3r-social-portrait-card {
-    height: 260px;
-    max-width: 380px;
-  }
-
-  .p3r-social-main-column {
-    max-width: 100%;
-  }
+.p3r-rankup-banner span {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1;
 }
 
-@media (max-width: 540px) {
-  .p3r-email-dominant-card {
-    padding: 16px 18px;
-  }
-
-  .p3r-email-actions-bar {
-    flex-direction: column;
-  }
-
-  .p3r-email-send-button,
-  .p3r-email-copy-button {
-    width: 100%;
-    justify-content: center;
-  }
+.p3r-rankup-banner small {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: var(--p3r-red);
 }

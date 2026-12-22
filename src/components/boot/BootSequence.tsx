@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, type FC } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PERSONA_BACKGROUNDS, PERSONA_CHARACTERS } from '../../config/personaAssets';
+import { assetUrl } from '../../lib/assetUrl';
 import '../../styles/boot.css';
 
 interface BootSequenceProps {
@@ -25,7 +26,7 @@ export const BootSequence: FC<BootSequenceProps> = ({ onComplete }) => {
     const imagesToPreload = [
       PERSONA_BACKGROUNDS.keyArt.path,
       PERSONA_CHARACTERS.makoto.path,
-      '/assets/persona3/characters/thumbnails/makoto-yuki-thumb.webp',
+      assetUrl('/assets/persona3/characters/thumbnails/makoto-yuki-thumb.webp'),
     ];
 
     let loaded = 0;
@@ -131,7 +132,7 @@ export const BootSequence: FC<BootSequenceProps> = ({ onComplete }) => {
               >
                 <div
                   className="boot-progress-fill"
-                  style={{ width: `${progress}%` }}
+                  style={{ transform: `scaleX(${progress / 100})` }}
                 />
               </div>
               <span className="boot-status-text">

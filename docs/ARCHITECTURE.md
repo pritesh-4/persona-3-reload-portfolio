@@ -53,32 +53,22 @@ The $(x, y)$ position on the curve is:
 $$x(t) = (1-t)^2 x_0 + 2(1-t)t x_1 + t^2 x_2$$
 $$y(t) = (1-t)^2 y_0 + 2(1-t)t y_1 + t^2 y_2$$
 
-### B. Plate Orientation
+### B. Label Orientation
 
-Menu plates remain strictly horizontal ($\theta = 0^\circ$) with diagonal interior plate skew (`skewX(-14deg)`) to preserve sharp legibility across desktop and mobile viewports.
+Labels open like a fan: each is rotated by $(t - 0.5) \times 9^\circ$ around its left edge and skewed `skewX(-12deg)`. The active label sits on a white plate that wipes in behind it.
 
-### C. Responsive Scaling & Normalized Partial-Arc Architecture
+### C. Responsive Scaling
 
 A `ResizeObserver` monitors the stage container dimensions ($W_{\text{container}}, H_{\text{container}}$), scaling the normalized points:
 $$X_{\text{screen}} = x(t) \times \frac{W_{\text{container}}}{420}, \quad Y_{\text{screen}} = y(t) \times \frac{H_{\text{container}}}{700}$$
 
-#### Dual-Mode Responsive Geometry
+All 7 arc destinations are visible at every width; only the stage size, label size and the blue plane behind them change below $900\text{px}$. `SYSTEM` (`008`) stays on the HUD gear button, so the 7-label spacing holds.
 
-1. **Desktop Full Vertical Arc ($\ge 900\text{px}$)**:
-   - Seven primary arc destinations (`PERSONA`, `SKILL`, `EQUIP`, `EXPERIENCE`, `QUEST`, `STATS`, `SOCIAL LINK`) are positioned across the vertical quadratic Bézier span ($t_i = i / 6$).
-   - The eighth canonical section (`SYSTEM`, ID `008`) is mounted in a persistent compact HUD gear button on the main menu and internal page header so all 8 destinations remain accessible without altering the 7-plate arc spacing.
-   - Compact desktop typography and plate padding for $900\text{px} - 1279\text{px}$ ensure $\ge 20\text{px}$ vertical gap between neighboring plates with zero boundary clipping.
-   - The travelling red SVG selection marker follows the active destination smoothly along the curve.
+**Top HUD**: music and the gear sit top-left. Top-right (`CalendarHud`) holds the date, the moon (press it for the Dark Hour theme) and compendium progress. `MenuBriefing` describes the highlighted section on desktop.
 
-2. **Mobile & Tablet Partial-Arc Carousel ($< 900\text{px}$)**:
-   - For viewports $< 900\text{px}$ (including tablet portrait $768\times 1024$ and mobile screens down to $360\times 800$), the navigation switches to a focused partial-arc carousel.
-   - The active item is anchored at the curve apex ($t = 0.5$).
-   - Below $600\text{px}$, 3 plates are rendered (active apex + immediate neighbors at $t = 0.22$ and $0.78$); between $600\text{px}$ and $899\text{px}$, up to 5 plates are rendered.
-   - Vertical swipe gestures, keyboard arrow keys, and direct plate taps cycle items cleanly across all 7 arc entries.
+### D. Exploration Loop
 
-3. **Top HUD Controls (`MainMenu` & `TitleScreen`)**:
-   - Top-left holds `MusicControl` and the persistent `SYSTEM` (`008`) HUD gear button.
-   - Top-right displays the S.E.E.S. archive status telemetry (`08 SECTIONS`), live clock/Dark Hour moon toggle, and the keyboard/touch-accessible `QUICK PROFILE` shortcut (`/recruiter`), leaving the central canvas open for minimal typography (`MenuSectionIndicator`) and character artwork.
+`hooks/useExploration.ts` records which of the 8 sections this browser has opened (`localStorage`, `p3r_compendium_v1`). It drives the `NEW` tags on the menu, the dots on the header tabs and gear, the `CONTINUE n/8` title button, the footer's `NEXT` button (`lib/nextSection.ts`) and the `FullMoonFinale` dialog shown once at 8/8.
 
 ---
 
@@ -124,7 +114,7 @@ The interface uses strict CSS stacking context separation to achieve atmospheric
 | `z-index: 10`   | `CharacterBackdrop` (Character Cutout Stage)      | Focal character cutout aligned on right     |
 | `z-index: 20`   | `ArcNavigation`                                   | SVG guide path and slanted selection plates |
 | `z-index: 40`   | `ContextPanel`                                    | Selected command descriptions               |
-| `z-index: 50`   | `ProfileStatus`, `MusicControl`, `ControlHints`   | Surrounding HUD interface components        |
+| `z-index: 50`   | `ProfileStatus`, `MusicControl`                   | Surrounding HUD interface components        |
 | `z-index: 1000` | `BootSequence`                                    | Full-screen loading preloader               |
 | `z-index: 1500` | `SelectionModal`                                  | Focus modal for category overviews          |
 | `z-index: 3000` | `ScreenTransition`                                | High-velocity diagonal slash wipe           |

@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, lazy, Suspense, type FC } from 'react';
+import { useState, useCallback, useEffect, useRef, lazy, Suspense, type FC } from 'react';
 import { Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { BootSequence } from './components/boot/BootSequence';
 import { TitleScreen } from './components/title/TitleScreen';
@@ -7,7 +7,14 @@ import { CommandTerminal } from './components/terminal/CommandTerminal';
 import { DeveloperStatusPanel } from './components/hud/DeveloperStatusPanel';
 import { ScreenTransition } from './components/shared/ScreenTransition';
 import { P3RLoader } from './components/shared/P3RLoader';
+import { PageErrorBoundary } from './components/shared/PageErrorBoundary';
+import { AchievementToast, type AchievementToastData } from './components/hud/AchievementToast';
+import { FullMoonFinale } from './components/hud/FullMoonFinale';
+import { CustomCursor } from './components/shared/CustomCursor';
+import { registerVisit, COMPENDIUM_TOTAL } from './hooks/useExploration';
+import { ALL_MENU_DESTINATIONS } from './data/menuConfig';
 import { useAudioContext } from './hooks/useAudioContext';
+import { pageMetaFor } from './lib/pageMeta';
 import './styles/theme.css';
 import './App.css';
 
@@ -36,9 +43,6 @@ const SocialLinkPage = lazy(() =>
 const SystemPage = lazy(() =>
   import('./pages/SystemPage').then(m => ({ default: m.SystemPage }))
 );
-const RecruiterPage = lazy(() =>
-  import('./pages/RecruiterPage').then(m => ({ default: m.RecruiterPage }))
-);
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage }))
 );
@@ -48,7 +52,7 @@ export const App: FC = () => {
   const location = useLocation();
 
   const SESSION_BOOT_KEY = 'p3r_boot_completed';
-  // If visitor arrives directly at a deep link (/about, /skills, /recruiter, etc.)
+  // If visitor arrives directly at a deep link (/about, /skills, etc.)
   // or already completed/skipped boot in this session, skip boot sequence
   const isDirectInternal = location.pathname !== '/' && location.pathname !== '/menu';
   const [bootCompleted, setBootCompleted] = useState<boolean>(() => {
@@ -65,6 +69,43 @@ export const App: FC = () => {
 
   const { playBgm, playSfx } = useAudioContext();
 
+  // Two chained timers drive the page-wipe transition; track them so a fast
+  // re-click cannot queue a second navigation and an unmount clears them.
+  const transitionTimerRef = useRef<number | null>(null);
+  const settleTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (transitionTimerRef.current !== null) window.clearTimeout(transitionTimerRef.current);
+      if (settleTimerRef.current !== null) window.clearTimeout(settleTimerRef.current);
+    };
+  }, []);
+
+  // Compendium: the first visit to each section registers it and shows a toast.
+  const [finaleOpen, setFinaleOpen] = useState(false);
+  const [toast, setToast] = useState<AchievementToastData | null>(null);
+  useEffect(() => {
+    const count = registerVisit(location.pathname);
+    const dest = ALL_MENU_DESTINATIONS.find((d) => d.route === location.pathname);
+    if (!count || !dest) return;
+    // The last section gets the finale instead of a toast.
+    // Wait for the page wipe to clear. Not cleared on cleanup: the visit is
+    // already recorded, so a StrictMode re-run must not swallow the toast.
+    window.setTimeout(() => {
+      if (count === COMPENDIUM_TOTAL) setFinaleOpen(true);
+      else setToast({ id: Date.now(), label: dest.label, count, total: COMPENDIUM_TOTAL });
+    }, 700);
+  }, [location.pathname]);
+  const closeFinale = useCallback(() => setFinaleOpen(false), []);
+  const dismissToast = useCallback(() => setToast(null), []);
+
+  // Keep the tab title and description in step with the active route.
+  useEffect(() => {
+    const { title, description } = pageMetaFor(location.pathname);
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+  }, [location.pathname]);
+
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
@@ -79,10 +120,16 @@ export const App: FC = () => {
 
   const navigateWithTransition = useCallback(
     (targetPath: string) => {
+      // A wipe is already running; ignore the extra click instead of stacking.
+      if (transitionTimerRef.current !== null) return;
       setIsTransitioning(true);
-      setTimeout(() => {
+      transitionTimerRef.current = window.setTimeout(() => {
+        transitionTimerRef.current = null;
         navigate(targetPath);
-        setTimeout(() => setIsTransitioning(false), 260);
+        settleTimerRef.current = window.setTimeout(() => {
+          settleTimerRef.current = null;
+          setIsTransitioning(false);
+        }, 260);
       }, 300);
     },
     [navigate]
@@ -127,6 +174,8 @@ export const App: FC = () => {
 
   return (
     <div className="p3r-root-viewport">
+      {/* Keyed by path so leaving a broken page clears the error */}
+      <PageErrorBoundary key={location.pathname}>
       <Suspense fallback={<P3RLoader />}>
         <Routes>
           <Route
@@ -138,7 +187,6 @@ export const App: FC = () => {
                 <TitleScreen
                   visible={!isTransitioning}
                   onEnter={handleTitleEnter}
-                  onOpenQuickProfile={() => handleNavigateTo('/recruiter')}
                 />
               )
             }
@@ -238,19 +286,9 @@ export const App: FC = () => {
             }
           />
 
-          <Route
-            path="/recruiter"
-            element={
-              <RecruiterPage
-                onNavigate={handleNavigateTo}
-                onBackToMenu={handleBackToMenu}
-              />
-            }
-          />
-          <Route
-            path="/quick-profile"
-            element={<Navigate to="/recruiter" replace />}
-          />
+          {/* Retired quick profile page: old shared links land on PERSONA */}
+          <Route path="/recruiter" element={<Navigate to="/about" replace />} />
+          <Route path="/quick-profile" element={<Navigate to="/about" replace />} />
 
           <Route
             path="*"
@@ -263,8 +301,22 @@ export const App: FC = () => {
           />
         </Routes>
       </Suspense>
+      </PageErrorBoundary>
 
       <ScreenTransition active={isTransitioning} />
+
+      <AchievementToast toast={toast} onDone={dismissToast} />
+      {finaleOpen && (
+        <FullMoonFinale
+          total={COMPENDIUM_TOTAL}
+          onClose={closeFinale}
+          onContact={() => {
+            closeFinale();
+            if (location.pathname !== '/contact') handleNavigateTo('/contact');
+          }}
+        />
+      )}
+      <CustomCursor />
 
       <CommandTerminal
         isOpen={isCommandOpen}

@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo, type FC } from 'react';
 import { InternalPageLayout } from '../components/layout/InternalPageLayout';
 import { ArchiveIcon } from '../components/shared/ArchiveIcons';
+import { PlateTabs } from '../components/shared/PlateTabs';
 import {
   INVENTORY_ITEMS,
   INVENTORY_CATEGORIES,
@@ -49,7 +50,6 @@ export const ItemPage: FC<ItemPageProps> = ({ onNavigate, onBackToMenu }) => {
 
   const handleSelectCategory = useCallback(
     (catId: string) => {
-      playSfx('select');
       setSelectedCat(catId);
       const first =
         catId === 'ALL'
@@ -57,7 +57,7 @@ export const ItemPage: FC<ItemPageProps> = ({ onNavigate, onBackToMenu }) => {
           : INVENTORY_ITEMS.find((i) => i.category === catId) || INVENTORY_ITEMS[0];
       setSelectedItem(first);
     },
-    [playSfx]
+    []
   );
 
   return (
@@ -69,50 +69,38 @@ export const ItemPage: FC<ItemPageProps> = ({ onNavigate, onBackToMenu }) => {
       currentRoute="/tools"
       onNavigate={onNavigate}
       onBackToMenu={onBackToMenu}
-      customHint="HOVER OR SELECT ANY SKILL TO INSPECT ARCHITECTURAL NOTES & PROJECTS"
     >
       <div className="p3r-skill-screen">
-        {/* ================================================================
-            3-COLUMN ABILITY SELECTION INTERFACE
-            Left: Category Index | Centre: Skill Rows | Right: Live Inspector
-            ================================================================ */}
         <div className="p3r-skill-tri-layout">
-          {/* COLUMN 1: CATEGORY INDEX */}
-          <nav className="p3r-skill-cat-column" aria-label="Skill Categories">
-            <div className="p3r-cat-col-header">
-              <span className="p3r-cat-col-tag">Category Index</span>
-              <span className="p3r-cat-col-count">{filteredItems.length} skills</span>
-            </div>
-
-            <div className="p3r-cat-btn-list" role="tablist">
-              {INVENTORY_CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selectedCat === cat.id}
-                  className={`p3r-cat-tab-row ${selectedCat === cat.id ? 'active' : ''}`}
-                  onClick={() => handleSelectCategory(cat.id)}
-                  onMouseEnter={() => playSfx('hover')}
-                >
-                  <span className="p3r-cat-indicator" />
-                  <span className="p3r-cat-name">{cat.label}</span>
-                </button>
-              ))}
-            </div>
+          <nav className="p3r-skill-cats" aria-label="Skill Categories">
+            <PlateTabs
+              idBase="skill"
+              label="Category Index"
+              items={INVENTORY_CATEGORIES}
+              value={selectedCat}
+              onChange={handleSelectCategory}
+              layout="stack"
+            />
           </nav>
 
-          {/* COLUMN 2: SKILLS AND TECHNOLOGY LIST */}
-          <section className="p3r-skill-list-column" aria-label="Technologies List">
-            <div className="p3r-skill-list-header">
-              <span className="p3r-skill-list-title">Registered Competencies</span>
+          <section
+            className="p3r-skill-list"
+            id="skill-panel"
+            role="tabpanel"
+            aria-labelledby={`skill-tab-${selectedCat}`}
+          >
+            <div className="p3r-skill-list-head">
+              <h2 className="p3r-subhead">REGISTERED COMPETENCIES</h2>
+              <span className="p3r-skill-count">
+                <b>{filteredItems.length}</b> skills
+              </span>
             </div>
 
             <div
-              className="p3r-skill-rows-container"
+              key={selectedCat}
+              className="p3r-skill-rows p3r-cascade"
               role="listbox"
               aria-label="Skill list"
-              aria-live="polite"
             >
               {filteredItems.map((item) => (
                 <div
@@ -120,7 +108,7 @@ export const ItemPage: FC<ItemPageProps> = ({ onNavigate, onBackToMenu }) => {
                   role="option"
                   aria-selected={selectedItem.id === item.id}
                   tabIndex={0}
-                  className={`p3r-skill-item-row ${selectedItem.id === item.id ? 'selected' : ''}`}
+                  className={`p3r-skill-row ${selectedItem.id === item.id ? 'selected' : ''}`}
                   onClick={() => handleSelectItem(item)}
                   onMouseEnter={() => handleSelectItem(item, true)}
                   onFocus={() => handleSelectItem(item, true)}
@@ -157,59 +145,44 @@ export const ItemPage: FC<ItemPageProps> = ({ onNavigate, onBackToMenu }) => {
             </div>
           </section>
 
-          {/* COLUMN 3: LIVE ABILITY INSPECTOR */}
-          <aside className="p3r-skill-inspector-column" aria-label="Live Ability Inspector" aria-live="polite">
-            <div className="p3r-inspector-plate">
-              {/* Header Box */}
-              <div className="p3r-inspector-head">
-                <div className="p3r-inspector-meta-row">
-                  <span className="p3r-inspector-cat-tag">{selectedItem.categoryLabel}</span>
-                  <span className="p3r-inspector-verified-tag">Production Stack</span>
+          <aside className="p3r-skill-inspector" aria-label="Live Ability Inspector" aria-live="polite">
+            <div key={selectedItem.id} className="p3r-panel p3r-skill-sheet">
+              <span className="p3r-ghost p3r-skill-ghost" aria-hidden="true">{selectedItem.icon}</span>
+              <div className="p3r-stack p3r-cascade">
+                <h2 className="p3r-display">{selectedItem.name}</h2>
+                <div className="p3r-chips">
+                  <span className="p3r-chip p3r-chip--snow"><span>{selectedItem.categoryLabel}</span></span>
+                  <span className="p3r-chip"><span>Production Stack</span></span>
                 </div>
-                <div className="p3r-inspector-title-row">
-                  <span className="p3r-inspector-hero-icon" aria-hidden="true">{selectedItem.icon}</span>
-                  <h2 className="p3r-inspector-title">{selectedItem.name}</h2>
+                <div className="p3r-block">
+                  <h3 className="p3r-subhead">ACTUAL PURPOSE</h3>
+                  <p className="p3r-prose">{selectedItem.whatItIsUsedFor}</p>
                 </div>
-              </div>
-
-              {/* Inspector Content Sections */}
-              <div className="p3r-inspector-body">
-                {/* 1. ACTUAL PURPOSE */}
-                <div className="p3r-inspector-section">
-                  <h3 className="p3r-inspector-sec-label">Actual purpose</h3>
-                  <p className="p3r-inspector-text">{selectedItem.whatItIsUsedFor}</p>
+                <div className="p3r-block">
+                  <h3 className="p3r-subhead">IMPLEMENTATION NOTES</h3>
+                  <p className="p3r-prose">{selectedItem.flavorText}</p>
                 </div>
-
-                {/* 2. HOW IT HAS BEEN USED */}
-                <div className="p3r-inspector-section">
-                  <h3 className="p3r-inspector-sec-label">Implementation notes</h3>
-                  <p className="p3r-inspector-quote">{selectedItem.flavorText}</p>
-                </div>
-
-                {/* 3. RELEVANT PROJECTS */}
-                <div className="p3r-inspector-section">
-                  <h3 className="p3r-inspector-sec-label">Project deployments</h3>
-                  <div className="p3r-inspector-projects-wrap">
-                    {selectedItem.relevantProjects.map((proj, pIdx) => (
-                      <span key={pIdx} className="p3r-inspector-project-badge">
-                        {proj}
-                      </span>
+                <div className="p3r-block">
+                  <h3 className="p3r-subhead">PROJECT DEPLOYMENTS</h3>
+                  <ul className="p3r-chips">
+                    {selectedItem.relevantProjects.map((proj) => (
+                      <li key={proj} className="p3r-chip"><span>{proj}</span></li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
-
-                {/* 4. DOCUMENTATION LINK */}
                 {selectedItem.docsUrl && selectedItem.docsUrl !== '#' && (
-                  <div className="p3r-inspector-actions">
+                  <div className="p3r-acts">
                     <a
                       href={selectedItem.docsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p3r-inspector-doc-btn"
+                      className="p3r-act"
                       onClick={() => playSfx('confirm')}
                     >
-                      <span>Official documentation</span>
-                      <ArchiveIcon name="arrow-up-right" size={16} />
+                      <span>
+                        OFFICIAL DOCUMENTATION
+                        <ArchiveIcon name="arrow-up-right" size={16} />
+                      </span>
                     </a>
                   </div>
                 )}

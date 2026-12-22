@@ -28,11 +28,13 @@
   --p3r-cyan: #37D9F2;
   --p3r-ice: #F1F5FA;
   --p3r-mist: #A4B8CD;
+  --p3r-muted: #A4B8CD;   /* Secondary metadata text (alias of --p3r-mist) */
   --p3r-white: #F1F5FA;
   --p3r-snow: #FFFFFF;
   
   /* Accent System */
   --p3r-red: #F0195B;
+  --p3r-red-deep: #CF0F4A; /* white text on this clears 4.5:1 */
   --p3r-magenta: #f43f7a;
   --p3r-rose: #ff6b9d;
   --p3r-crimson: #dc143c;

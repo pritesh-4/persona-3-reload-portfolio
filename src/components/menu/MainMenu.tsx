@@ -1,15 +1,15 @@
-import { useState, useCallback, useEffect, type FC } from 'react';
-import { MENU_ITEMS } from '../../data/menuConfig';
+import { useState, useCallback, useEffect, useRef, type FC } from 'react';
+import { MENU_ITEMS, type MenuItemConfig } from '../../data/menuConfig';
 import { useMenuNavigation } from '../../hooks/useMenuNavigation';
 import { useAudioContext } from '../../hooks/useAudioContext';
 import { ArcNavigation } from './ArcNavigation';
-import { MenuSectionIndicator } from './MenuSectionIndicator';
-import { MenuStatusHud } from './MenuStatusHud';
-import { ControlHints } from '../hud/ControlHints';
-import { ThemeIndicator } from '../hud/ThemeIndicator';
+import { MenuBriefing } from './MenuBriefing';
+import { CalendarHud } from '../hud/CalendarHud';
 import { MusicControl } from '../hud/MusicControl';
 import { SystemGearButton } from '../hud/SystemGearButton';
 import { CharacterBackdrop } from '../shared/CharacterBackdrop';
+import { SeaOfSouls } from '../shared/SeaOfSouls';
+import { usePointerParallax } from '../../hooks/usePointerParallax';
 import { PERSONA_BACKGROUNDS, PERSONA_CHARACTERS } from '../../config/personaAssets';
 import { MENU_SECTION_ART_CONFIG, DARK_HOUR_THEME_OVERRIDE } from '../../config/menuArtConfig';
 import '../../styles/menu.css';
@@ -28,7 +28,7 @@ const PRELOAD_ASSETS = [
   PERSONA_CHARACTERS.aigis.path,
   PERSONA_CHARACTERS.akihiko.path,
   PERSONA_CHARACTERS.mitsuru.path,
-  PERSONA_CHARACTERS.junpei.path,
+  PERSONA_CHARACTERS.shinjiro.path,
   PERSONA_CHARACTERS.fuuka.path,
   PERSONA_CHARACTERS.yukari.path,
   PERSONA_CHARACTERS.koromaru.path,
@@ -40,6 +40,8 @@ export const MainMenu: FC<MainMenuProps> = ({
 }) => {
   const { playSfx, toggleBgm } = useAudioContext();
   const { activeIndex, activeItem, selectIndex } = useMenuNavigation();
+  const rootRef = useRef<HTMLDivElement>(null);
+  usePointerParallax(rootRef);
   const [isDarkHour, setIsDarkHour] = useState(() => {
     if (typeof window === 'undefined') return false;
     try {
@@ -72,12 +74,10 @@ export const MainMenu: FC<MainMenuProps> = ({
     [activeIndex, selectIndex, playSfx]
   );
 
-  const handleConfirm = useCallback(() => {
-    playSfx('confirm');
-    if (onNavigate) {
-      onNavigate(activeItem.route);
-    }
-  }, [activeItem, onNavigate, playSfx]);
+  const handleConfirm = useCallback(
+    (item: MenuItemConfig) => onNavigate?.(item.route),
+    [onNavigate]
+  );
 
   const handleToggleDarkHour = useCallback(() => {
     setIsDarkHour((prev) => {
@@ -117,13 +117,13 @@ export const MainMenu: FC<MainMenuProps> = ({
           return;
         }
         e.preventDefault();
-        handleConfirm();
+        handleConfirm(activeItem);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onBackToTitle, toggleBgm, handleConfirm, playSfx, isDarkHour]);
+  }, [onBackToTitle, toggleBgm, handleConfirm, activeItem, playSfx, isDarkHour]);
 
   // Determine current art direction configuration based on active section and Dark Hour state
   const artConfig =
@@ -155,6 +155,7 @@ export const MainMenu: FC<MainMenuProps> = ({
 
   return (
     <div
+      ref={rootRef}
       className={`p3r-main-menu-container ${isDarkHour ? 'p3r-dark-hour-active' : ''}`}
       role="main"
       aria-label="Main Portfolio Menu"
@@ -168,25 +169,24 @@ export const MainMenu: FC<MainMenuProps> = ({
         bgFilter={effectiveBgFilter}
         bgScale={effectiveBgScale}
         gradientOverlay={effectiveGradientOverlay}
+        atmosphere={
+          <SeaOfSouls mode="overlay" moon={[0.56, 0.8]} horizon={0.18} intensity={0.9} motes={200} />
+        }
       />
+
+      <div className="p3r-menu-plane" aria-hidden="true" />
+      <h1 className="sr-only">Main menu</h1>
 
       <div className="p3r-hud-top-left">
         <MusicControl variant="compact" className="p3r-music-toggle--inline" />
         {onNavigate && <SystemGearButton variant="menu" onNavigate={onNavigate} />}
       </div>
 
-      <MenuStatusHud
-        isDarkHour={isDarkHour}
-        onToggleDarkHour={handleToggleDarkHour}
-        onNavigate={onNavigate}
-      />
+      <div className="p3r-menu-status-hud">
+        <CalendarHud darkHourActive={isDarkHour} onToggleDarkHour={handleToggleDarkHour} />
+      </div>
 
-      <MenuSectionIndicator
-        item={activeItem}
-        index={activeIndex}
-        total={MENU_ITEMS.length}
-        isDarkHour={isDarkHour}
-      />
+      <MenuBriefing item={activeItem} />
 
       <ArcNavigation
         items={MENU_ITEMS}
@@ -195,9 +195,6 @@ export const MainMenu: FC<MainMenuProps> = ({
         onConfirm={handleConfirm}
         onHover={handleHover}
       />
-
-      <ControlHints />
-      <ThemeIndicator />
     </div>
   );
 };

@@ -81,7 +81,7 @@
 
 .p3r-cmd-tag-hint {
   font-family: var(--font-ui);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--p3r-muted);
 }
@@ -148,7 +148,7 @@
   color: var(--p3r-ice);
   padding: 4px 8px;
   font-family: var(--font-ui);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   cursor: pointer;
 }
@@ -189,7 +189,6 @@
     rgba(9, 38, 75, 0.9) 100%
   );
   border-color: var(--p3r-cyan);
-  border-left: 4px solid var(--p3r-red);
   transform: translateX(4px);
 }
 
@@ -237,7 +236,7 @@
 
 .p3r-cmd-item-badge {
   font-family: var(--font-ui);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   padding: 1px 6px;
   border-radius: 2px;
@@ -281,7 +280,7 @@
 
 .p3r-cmd-cat-tag {
   font-family: var(--font-ui);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   color: var(--p3r-muted);
 }
@@ -290,7 +289,7 @@
   font-family: var(--font-ui);
   font-size: 0.85rem;
   color: var(--p3r-cyan);
-  opacity: 0;
+  opacity: 0.35;
   transition: opacity 120ms ease;
 }
 
@@ -349,7 +348,7 @@
 
 .p3r-cmd-fhint {
   font-family: var(--font-ui);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--p3r-muted);
 }
@@ -364,7 +363,7 @@
 
 .p3r-cmd-footer-count {
   font-family: var(--font-ui);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   color: var(--p3r-cyan);
 }

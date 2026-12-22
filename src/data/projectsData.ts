@@ -1,3 +1,5 @@
+import { assetUrl } from '../lib/assetUrl';
+
 export type ProjectCategory = 'AI / ML' | 'SYSTEMS';
 
 /** One inspectable component in a QUEST architecture diagram. Coordinates are
@@ -60,11 +62,11 @@ export interface ProjectMission {
 export function getImplementationBadge(status: ProjectMission['implementationStatus']) {
   switch (status) {
     case 'VERIFIED IMPLEMENTED':
-      return { label: 'VERIFIED IMPLEMENTED', questClass: 'p3r-mstatus-implemented', recruiterClass: 'badge-implemented' };
+      return { label: 'VERIFIED IMPLEMENTED', questClass: 'p3r-mstatus-implemented' };
     case 'RESEARCH PROTOTYPE':
-      return { label: 'RESEARCH PROTOTYPE', questClass: 'p3r-mstatus-prototype', recruiterClass: 'badge-prototype' };
+      return { label: 'RESEARCH PROTOTYPE', questClass: 'p3r-mstatus-prototype' };
     default:
-      return { label: status, questClass: 'p3r-mstatus-concept', recruiterClass: 'badge-concept' };
+      return { label: status, questClass: 'p3r-mstatus-concept' };
   }
 }
 
@@ -443,11 +445,11 @@ export const PROJECTS_DATA: ProjectMission[] = [
     repoUrl: 'https://github.com/pritesh-4/Project_Zogan',
     screenshots: [
       {
-        src: '/assets/projects/zogan_detect.jpg',
+        src: assetUrl('/assets/projects/zogan_detect.jpg'),
         alt: 'PROJECT ZOGAN detection output — YOLO bounding box drawn around an elephant in daytime RGB footage'
       },
       {
-        src: '/assets/projects/zogan_hud.jpg',
+        src: assetUrl('/assets/projects/zogan_hud.jpg'),
         alt: 'PROJECT ZOGAN tracking HUD — ByteTrack overlay with per-target trajectory and risk telemetry'
       }
     ],
